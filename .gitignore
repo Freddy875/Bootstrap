@@ -1,0 +1,14 @@
+# Bootstrap descargado (ver README.md)
+bootstrap-*-dist/
+
+# Dependencias
+node_modules/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor y registros
+.vscode/
+*.log
