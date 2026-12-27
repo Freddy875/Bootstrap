@@ -4,7 +4,8 @@ Este es un proyecto de práctica: estamos aprendiendo a usar [Bootstrap](https:/
 
 ## Contenido
 
-- `index.html`: un "Hola, mundo" con un botón que muestra y oculta un mensaje.
+- `01 - Introducción/`: un "Hola, mundo" con un botón que muestra y oculta un mensaje.
+- `02 - Layout/`: los apuntes del libro "Cómo comunicarse con los demás", de Leil Lowndes, en una rejilla de 12 bloques (contenedores, filas, columnas, `col-auto` y breakpoints).
 
 ## Cómo verlo
 
@@ -14,11 +15,16 @@ Bootstrap no está incluido en el repositorio, así que primero hay que descarga
 2. Descomprímelos en esta carpeta, de modo que queden así:
 
    ```text
-   index.html
+   01 - Introducción/
+   └── index.html
+   02 - Layout/
+   ├── index.html
+   ├── estilos.css
+   └── favicon.svg
    bootstrap-5.3.9-dist/
    └── bootstrap-5.3.9-dist/
        ├── css/
        └── js/
    ```
 
-3. Abre `index.html` en el navegador.
+3. Abre en el navegador el `index.html` de la práctica que quieras ver.

@@ -1,0 +1,162 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE LAYOUT
+   Objetivo: dar color y tipografía. Las filas y columnas las hace
+   Bootstrap desde el HTML.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   PALETA DE COLORES
+   Tomada de la portada del libro. Para cambiar los colores de toda
+   la página basta con editar aquí.
+   ------------------------------------------------------------------ */
+:root {
+  --crema: #f8e5ca;
+  --crema-clara: #fff8ec;
+  --azul: #1b00b3;
+  --rosa: #e4327f;
+  --naranja: #e69f3f;
+  --violeta: #7a66f5;
+  --bermellon: #e66434;
+  --borde: #e3c79f;
+  --texto: #1d1452;
+}
+
+/* ------------------------------------------------------------------
+   COLOR DE CADA NÚMERO
+   Se repiten en orden: azul, rosa, naranja, violeta y bermellón.
+   ------------------------------------------------------------------ */
+.azul { background-color: var(--azul); color: #ffffff; }
+.rosa { background-color: var(--rosa); color: #ffffff; }
+.naranja { background-color: var(--naranja); color: var(--texto); }
+.violeta { background-color: var(--violeta); color: #ffffff; }
+.bermellon { background-color: var(--bermellon); color: var(--texto); }
+
+/* ------------------------------------------------------------------
+   BASE
+   Tipografía y colores generales.
+   ------------------------------------------------------------------ */
+body {
+  background-color: var(--crema);
+  color: var(--texto);
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.titulo,
+.capitulo-titulo,
+.indice {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+}
+
+.titulo {
+  font-size: clamp(2.25rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------------
+   BANNER
+   Franja azul de lado a lado; el contenido va dentro del container.
+   ------------------------------------------------------------------ */
+.banner {
+  background-color: var(--azul);
+  color: var(--crema);
+}
+
+.banner-icono {
+  width: clamp(4rem, 14vw, 9rem);
+}
+
+.boton-banner,
+.boton-banner:hover {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--naranja);
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.boton-banner:hover {
+  background-color: var(--crema);
+}
+
+/* ------------------------------------------------------------------
+   ÍNDICE
+   Los 12 números que llevan a cada bloque.
+   ------------------------------------------------------------------ */
+.indice {
+  display: block;
+  padding: 0.5rem 0;
+  border-radius: 0.375rem;
+  font-size: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.indice:hover,
+.indice:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   CAPÍTULOS
+   Cada bloque de la rejilla.
+   ------------------------------------------------------------------ */
+.capitulo {
+  padding: 1.5rem;
+  background-color: var(--crema-clara);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  scroll-margin-top: 1rem;
+}
+
+/* El capítulo elegido en el índice se resalta */
+.capitulo:target {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 2px var(--azul);
+}
+
+.capitulo-titulo {
+  margin-bottom: 1rem;
+  color: var(--azul);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.capitulo-titulo span:last-child {
+  padding-top: 0.35rem;
+}
+
+.numero {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  line-height: 2.75rem;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------
+   TÉCNICAS
+   details y summary abren y cierran el texto sin JavaScript.
+   ------------------------------------------------------------------ */
+.tecnica {
+  border-top: 1px solid var(--borde);
+}
+
+.tecnica summary {
+  padding: 0.75rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tecnica summary:hover {
+  color: var(--azul);
+  text-decoration: underline;
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}

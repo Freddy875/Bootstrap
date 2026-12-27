@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: LAYOUT CON BOOTSTRAP 5
+     Objetivo: mostrar un libro en una rejilla de 12 bloques usando
+     contenedores, filas, columnas, col-auto, breakpoints y columnas
+     anidadas.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo comunicarse con los demás | Layout con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       col-auto: la columna mide solo lo que ocupa su contenido (icono y
+       botón). col: la columna del título toma todo el espacio que sobra.
+       En celular el botón baja a su propia fila con col-12.
+       ------------------------------------------------------------------ -->
+  <header class="banner py-5 mb-4">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-auto">
+          <img class="banner-icono" src="favicon.svg" alt="">
+        </div>
+        <div class="col">
+          <h1 class="titulo">Cómo comunicarse con los demás</h1>
+          <p class="lead mb-1">Técnicas para tener éxito en las relaciones sociales y laborales</p>
+          <p class="mb-0">Apuntes del libro de Leil Lowndes</p>
+        </div>
+        <div class="col-12 col-md-auto">
+          <a class="btn boton-banner" href="#capitulo-1">Empezar a leer</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       ÍNDICE
+       12 enlaces, uno por bloque. Cada fila siempre suma 12:
+       col-3 = 4 por fila (celular), col-md-2 = 6 por fila (tableta),
+       col-lg-1 = los 12 en una sola fila (computadora).
+       ------------------------------------------------------------------ -->
+  <nav class="container pb-5" aria-label="Índice de capítulos">
+    <div class="row g-2">
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice azul" href="#capitulo-1" aria-label="1. Nadie sabrá lo que quieres si no lo dices">1</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice rosa" href="#capitulo-2" aria-label="2. Cautiva a todo el mundo sin decir una palabra">2</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice naranja" href="#capitulo-3" aria-label="3. Qué viene después de un “Hola”">3</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice violeta" href="#capitulo-4" aria-label="4. Utiliza tus conocimientos para sonar como un VIP">4</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice bermellon" href="#capitulo-5" aria-label="5. Obtén información interna para encajar en el grupo">5</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice azul" href="#capitulo-6" aria-label="6. Muestra a la otra persona que ambos son muy parecidos">6</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice rosa" href="#capitulo-7" aria-label="7. Cómo elogiar a alguien sin llegar a la adulación">7</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice naranja" href="#capitulo-8" aria-label="8. Llega directamente a sus corazones">8</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice violeta" href="#capitulo-9" aria-label="9. No hay que ser político para destacar en una fiesta">9</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice bermellon" href="#capitulo-10" aria-label="10. Cómo romper el techo de cristal más traicionero de todos">10</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice azul" href="#capitulo-11" aria-label="11. Conclusión">11</a></div>
+      <div class="col-3 col-md-2 col-lg-1"><a class="indice rosa" href="#capitulo-12" aria-label="12. Prueba esto">12</a></div>
+    </div>
+  </nav>
+
+  <!-- ------------------------------------------------------------------
+       REJILLA DE CAPÍTULOS
+       row crea la fila y g-4 el espacio entre bloques.
+       col-12 ocupa todo el ancho en celular; col-lg-N reparte las 12
+       columnas en computadora: 4+8, 8+4, 6+6, 8+4, 4+8 y 7+5.
+       ------------------------------------------------------------------ -->
+  <main class="container pb-5">
+    <div class="row g-4">
+
+      <!-- Fila: 4 + 8 = 12 columnas -->
+      <div class="col-12 col-lg-4">
+        <article class="capitulo h-100" id="capitulo-1">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero azul">1</span> <span>Nadie sabrá lo que quieres si no lo dices</span></h2>
+          <p>La comunicación es una de las claves del éxito: sin ella no podríamos convivir ni progresar como sociedad.</p>
+          <p>Parece sencillo decir lo que uno quiere o necesita, pero las inseguridades nos frenan. No hace falta una inmensa fuerza de voluntad para entablar una conversación interesante, sino aprender las técnicas adecuadas.</p>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-8">
+        <article class="capitulo h-100" id="capitulo-2">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero rosa">2</span> <span>Cautiva a todo el mundo sin decir una palabra</span></h2>
+          <p>Las primeras impresiones son muy poderosas y se quedan en la memoria de tus conocidos. Por eso conviene hacerlo bien desde el principio.</p>
+          <!-- Fila anidada: una rejilla nueva de 12 dentro de la columna -->
+          <div class="row gx-4">
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Ten una sonrisa radiante</summary>
+                <p>No sonrías de inmediato al saludar. Mira a la persona durante un segundo, asimila su personalidad y luego dedícale una sonrisa cálida. Al ser más lenta, resulta más sincera y personal.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Ojos pegajosos</summary>
+                <p>Mantén la mirada en la otra persona mientras hablan y, si tienes que apartarla, hazlo despacio, como si te costara. Parecerás más perspicaz y tu interlocutor se sentirá respetado.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Enamórales</summary>
+                <p>Imagina que tus ojos están adheridos a quien escucha, no a quien habla. Interésate de verdad por sus reacciones.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>La técnica del bebé adulto</summary>
+                <p>Trata a tu nuevo conocido como a un bebé que llega sonriendo a tus pies: recompénsalo con una sonrisa cordial y orienta todo tu cuerpo hacia él para mostrarle que es especial.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fila: 8 + 4 = 12 columnas -->
+      <div class="col-12 col-lg-8">
+        <article class="capitulo h-100" id="capitulo-3">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero naranja">3</span> <span>Qué viene después de un “Hola”</span></h2>
+          <p>Algunas personas disfrutan las conversaciones triviales y otras las desprecian. En ambos casos la clave es la escucha empática, que también recomienda Covey: interesarse de verdad por el interlocutor.</p>
+          <div class="row gx-4">
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Haz coincidir tu estado de ánimo</summary>
+                <p>Antes de hablar, observa la expresión facial de tu interlocutor. Para que esté más de acuerdo contigo, adapta tu ánimo a su tono de voz.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Prosaico con pasión</summary>
+                <p>Tus primeras palabras importan menos que tu comportamiento, tu ánimo y tu forma de expresarte: esas señales forman el 80 % de cómo te perciben. Muéstrate positivo, apasionado y empático.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Lleva siempre una prenda única</summary>
+                <p>Ponte algo inusual, dentro de lo razonable. Los desconocidos tendrán un motivo para acercarse a ti. Piensa en el cuello de tortuga de Steve Jobs.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Conoce a la persona que quieras</summary>
+                <p>Pide al anfitrión que te presente o que te comparta uno o dos datos sobre esa persona. Servirá para romper el hielo.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Entra en un grupo reducido</summary>
+                <p>Sitúate cerca del grupo y escucha. Cuando veas la oportunidad, interviene diciendo que no pudiste evitar oír el tema. Tras la sorpresa inicial, serás parte de la conversación.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <article class="capitulo h-100" id="capitulo-4">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero violeta">4</span> <span>Utiliza tus conocimientos para sonar como un VIP</span></h2>
+          <p>Estudios de la Fundación Carnegie señalan que alrededor del 85 % del éxito de una persona se debe a sus habilidades de comunicación.</p>
+          <div class="row gx-4">
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>¿Qué hace y qué no hace?</summary>
+                <p>Evita las preguntas que suenan a interrogatorio. En lugar de “¿a qué te dedicas?”, prueba con “¿en qué ocupas tu tiempo?”.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Ten lista tu respuesta a “¿a qué te dedicas?”</summary>
+                <p>Adapta el resumen de tus logros a cada persona, como quien ajusta su currículum a cada puesto. Piensa qué puede interesarle y cómo le beneficia tu experiencia.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Tu tesoro personal de palabras</summary>
+                <p>Busca sinónimos de las palabras que más usas y pruébalos en tu vida cotidiana. Quédate con los que te encajen y, en un par de meses, tu vocabulario habrá cambiado.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fila: 6 + 6 = 12 columnas -->
+      <div class="col-12 col-lg-6">
+        <article class="capitulo h-100" id="capitulo-5">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero bermellon">5</span> <span>Obtén información interna para encajar en el grupo</span></h2>
+          <p>Es posible que te encuentres rodeado de personas que usan su propia jerga laboral. Prepararte un poco cambia la conversación.</p>
+          <div class="row gx-4">
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Terapia Scramble</summary>
+                <p>Cada mes participa en una actividad que nunca hayas hecho: una conferencia, una exposición, un deporte o un acto benéfico. Llegarás a entender el 80 % de la jerga.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Aprende un poco de su jerga</summary>
+                <p>A quien no la conoce le parece un disparate, pero te hace sonar como un experto. Pide ayuda a un amigo que domine los términos: bastan pocas palabras.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Descubre los temas candentes</summary>
+                <p>Antes de presentarte a un grupo de profesionales, averigua qué se discute en su campo y aprovecha esos temas cuando llegue el momento.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Lee lo que ellos leen</summary>
+                <p>Suscríbete a un par de revistas de su sector para tener información de primera mano.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Conoce las costumbres de otro país</summary>
+                <p>Antes de viajar, infórmate de lo que se debe y no se debe hacer en esa cultura, para que tus cumplidos, regalos y gestos sean apropiados.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <article class="capitulo h-100" id="capitulo-6">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero azul">6</span> <span>Muestra a la otra persona que ambos son muy parecidos</span></h2>
+          <p>Elegimos a los demás según lo cómodos que nos sentimos con ellos y cuánto les agradamos. Nos gustan más las personas que comparten nuestros valores.</p>
+          <div class="row gx-4">
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Actúa como un coprotagonista</summary>
+                <p>Observa cómo se mueve y gesticula la otra persona, como si fuera tu instructor de baile, y trata de adaptarte. Se sentirá más cómoda contigo.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Haz que te sientan como de la familia</summary>
+                <p>Utiliza sus palabras, no las tuyas. Fíjate en qué adjetivos, sustantivos y verbos emplea e incorpora algunos a tu lenguaje.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Potencia tu imagen</summary>
+                <p>Conversa sobre los intereses de tu interlocutor y usa el lenguaje propio de ese ámbito.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Aprende a empatizar</summary>
+                <p>Un simple “sí” no invita a contar más. Frases como “Entiendo lo que dices” animan a seguir y muestran que escuchas para comprender, no para responder.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fila: 8 + 4 = 12 columnas -->
+      <div class="col-12 col-lg-8">
+        <article class="capitulo h-100" id="capitulo-7">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero rosa">7</span> <span>Cómo elogiar a alguien sin llegar a la adulación</span></h2>
+          <p>Un cumplido tiene más peso cuando viene de alguien a quien apenas conocemos. Pero uno mal empleado puede arruinar la relación, así que elige con cuidado.</p>
+          <div class="row gx-4">
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>La gloria de la vida</summary>
+                <p>Pocas cosas alegran tanto como oír un elogio dicho en tu ausencia. Habla bien de quien aprecias cuando no esté presente.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Actúa como una paloma mensajera</summary>
+                <p>Cuando alguien hable bien de otra persona, házselo llegar. Todo el mundo aprecia a quien trae buenas noticias.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Magnificencia implícita</summary>
+                <p>Salpica la conversación de comentarios positivos sobre la persona con la que hablas, como si se te escaparan.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Adulación accidental</summary>
+                <p>Conviértete en un halagador encubierto. La sorpresa será tan agradable que tu oyente ignorará por un momento lo que digas después.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Cumplidos extraordinarios</summary>
+                <p>Fíjate en algo único que te agrade de la persona. Al final de la charla, mírala a los ojos, di su nombre y haz un cumplido genuino. Si suena artificial, perderás su confianza.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <article class="capitulo h-100" id="capitulo-8">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero naranja">8</span> <span>Llega directamente a sus corazones</span></h2>
+          <p>Mucha gente te conocerá solo por teléfono o por mensajes. Haz que sepan quién eres realmente, incluso cuando no pueden verte.</p>
+          <div class="row gx-4">
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Gestos al hablar</summary>
+                <p>Imagina que eres la estrella de un programa de radio: como no te ven, expresa con la voz lo que serían señales no verbales. Que se oiga tu sonrisa.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Utiliza los nombres</summary>
+                <p>Decir el nombre de quien te escucha equivale al contacto visual en persona. La gente se involucra más cuando oye el suyo.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Haz que se alegren de haberte llamado</summary>
+                <p>Contesta con profesionalidad y, al identificar a quien llama, deja que una sonrisa se note en tu voz.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fila: 4 + 8 = 12 columnas -->
+      <div class="col-12 col-lg-4">
+        <article class="capitulo h-100" id="capitulo-9">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero violeta">9</span> <span>No hay que ser político para destacar en una fiesta</span></h2>
+          <p>Revisa la lista de invitados y llega un poco antes de lo habitual: así hablarás con la gente que te interesa y mostrarás puntualidad.</p>
+          <div class="row gx-4">
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Comer o relacionarse</summary>
+                <p>Nada debe interponerse en una buena conversación. Al llegar, decide: o comes y bebes, o te relacionas.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Haz una entrada inolvidable</summary>
+                <p>Detente en la puerta y recorre el lugar con la mirada. No se trata de lucirte, sino de ver dónde encajar y localizar a quien te interesa conocer.</p>
+              </details>
+            </div>
+            <div class="col-12">
+              <details class="tecnica">
+                <summary>Sé quien elige, no la elección</summary>
+                <p>No esperes a que se acerquen: da el primer paso. Es la proactividad de Covey, actuar en vez de reaccionar.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-8">
+        <article class="capitulo h-100" id="capitulo-10">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero bermellon">10</span> <span>Cómo romper el techo de cristal más traicionero de todos</span></h2>
+          <p>Incluso con las mejores intenciones, algunas cosas que decimos dejan una sensación negativa. Antes de señalar un error, vale la pena preguntarse si hace falta.</p>
+          <div class="row gx-4">
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>No veas ni escuches sus fallos</summary>
+                <p>Nunca recuerdes a la gente los momentos en los que no brilla. Un gran líder no señala los errores: enciende la luz para que otros aprendan a brillar.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Ayúdales a expresarse</summary>
+                <p>Si alguien hace una pausa larga en su historia, no reacciones de inmediato. Anímale a continuar y pregúntale qué pasó después.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Diles qué hay para ellos</summary>
+                <p>Cuando pidas un favor, explica qué ganas tú y cómo se beneficia la otra persona. Si después sale a relucir una agenda oculta, quedarás como un manipulador.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Deja que disfruten del favor</summary>
+                <p>Cuando le hagas un favor a un amigo, espera al menos un día entero antes de pedirle ayuda.</p>
+              </details>
+            </div>
+            <div class="col-12 col-md-6">
+              <details class="tecnica">
+                <summary>Favores, uno por uno</summary>
+                <p>Se sabe que te deben uno, así que ten paciencia. Permíteles disfrutar de que los ayudaste por amistad y evita el ojo por ojo inmediato.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Fila: 7 + 5 = 12 columnas -->
+      <div class="col-12 col-lg-7">
+        <article class="capitulo h-100" id="capitulo-11">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero azul">11</span> <span>Conclusión</span></h2>
+          <p>Nadie nace con técnicas de comunicación perfectas: las aprendemos y mejoramos al crecer. Cuida las primeras impresiones, haz que tus señales no verbales sean positivas y prepárate bien para las reuniones.</p>
+          <p>Si quieres que alguien te ayude:</p>
+          <ul class="mb-0">
+            <li>Hazle saber que también se beneficiará.</li>
+            <li>Si le hiciste un favor, no tengas prisa en que te lo devuelva.</li>
+            <li>Espera un tiempo: así conseguirás que quiera ayudarte.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <article class="capitulo h-100" id="capitulo-12">
+          <h2 class="capitulo-titulo d-flex gap-2"><span class="numero rosa">12</span> <span>Prueba esto</span></h2>
+          <p>Antes de entablar una conversación, evalúa el estado de ánimo de tu interlocutor:</p>
+          <ol class="mb-0">
+            <li>Escucha su voz para percibir su estado emocional.</li>
+            <li>Fíjate en sus expresiones faciales.</li>
+            <li>Haz coincidir tu tono de voz con su ánimo antes de empezar.</li>
+          </ol>
+        </article>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
