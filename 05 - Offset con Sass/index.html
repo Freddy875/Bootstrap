@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: OFFSET DE COLUMNAS CON SASS Y BOOTSTRAP
+     Objetivo: dejar columnas vacías a la izquierda con offset para
+     separar y centrar el contenido, sin escribir márgenes en CSS.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siete animales que entraron en la historia | Offset con Sass y Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Una sola hoja: Sass ya compiló Bootstrap junto con los estilos del cuaderno -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       CORREA CON HEBILLA
+       Adorno del cuaderno, fijo a la mitad del borde derecho.
+       ------------------------------------------------------------------ -->
+  <svg class="correa" viewBox="0 0 118 84" aria-hidden="true">
+    <defs>
+      <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74492a"/><stop offset=".55" stop-color="#563419"/><stop offset="1" stop-color="#3b2210"/></linearGradient>
+      <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d886"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a22"/></linearGradient>
+    </defs>
+    <path d="M118 14H12Q2 14 2 24V60Q2 70 12 70H118Z" fill="url(#piel)"/>
+    <path d="M118 20H14Q8 20 8 26V58Q8 64 14 64H118" fill="none" stroke="#c9a24a" stroke-width="2" stroke-dasharray="5 4"/>
+    <circle cx="20" cy="42" r="4" fill="#1e120a"/>
+    <rect x="40" y="5" width="42" height="74" rx="9" fill="none" stroke="url(#oro)" stroke-width="7"/>
+    <path d="M32 42H80" stroke="url(#oro)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="94" y="9" width="13" height="66" rx="3" fill="#4a2c15"/>
+  </svg>
+
+  <div class="tapa">
+
+    <!-- ------------------------------------------------------------------
+         BANNER
+         col-lg-8 offset-lg-2: 2 columnas vacías + 8 de texto = 10, y
+         sobran 2 a la derecha. Por eso queda centrado.
+         ------------------------------------------------------------------ -->
+    <header class="banner container-fluid">
+      <div class="row">
+        <div class="col-12 col-lg-8 offset-lg-2">
+          <img class="banner__huella" src="assets/img/favicon.svg" alt="">
+          <h1 class="banner__titulo">Siete animales que entraron en la historia</h1>
+          <p class="fs-4 mb-4">Cuaderno de campo: animales famosos</p>
+        </div>
+      </div>
+      <!-- Un cuadro por capítulo: 4 por fila en celular y los 7 en una fila desde tableta -->
+      <nav class="row" aria-label="Índice de capítulos">
+        <div class="col-12 col-lg-10 offset-lg-1">
+          <div class="row justify-content-center g-2 g-lg-3">
+            <div class="col-3 col-md">
+              <a class="miniatura" href="#capitulo-1" aria-label="Capítulo 1: Koko">
+                <img class="recorte recorte--koko" src="assets/img/koko.jpg" alt="">
+                1
+              </a>
+            </div>
+            <div class="col-3 col-md">
+              <a class="miniatura" href="#capitulo-2" aria-label="Capítulo 2: Copito de Nieve">
+                <img class="recorte recorte--copito" src="assets/img/copito.jpg" alt="">
+                2
+              </a>
+            </div>
+            <div class="col-3 col-md">
+              <a class="miniatura" href="#capitulo-3" aria-label="Capítulo 3: Dolly">
+                <img class="recorte recorte--dolly" src="assets/img/dolly.jpg" alt="">
+                3
+              </a>
+            </div>
+            <div class="col-3 col-md">
+              <a class="miniatura" href="#capitulo-4" aria-label="Capítulo 4: Cher Ami">
+                <img class="recorte recorte--cher-ami" src="assets/img/cher-ami.jpg" alt="">
+                4
+              </a>
+            </div>
+            <div class="col-3 col-md">
+              <a class="miniatura" href="#capitulo-5" aria-label="Capítulo 5: Ham">
+                <img class="recorte recorte--ham" src="assets/img/ham.jpg" alt="">
+                5
+              </a>
+            </div>
+            <div class="col-3 col-md">
+              <a class="miniatura" href="#capitulo-6" aria-label="Capítulo 6: Laika">
+                <img class="recorte recorte--laika" src="assets/img/laika.jpg" alt="">
+                6
+              </a>
+            </div>
+            <div class="col-3 col-md">
+              <a class="miniatura" href="#capitulo-7" aria-label="Capítulo 7: Paul">
+                <img class="recorte recorte--paul" src="assets/img/paul.jpg" alt="">
+                7
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ------------------------------------------------------------------
+           REJILLA DE ANIMALES
+           Tres filas de bloques de 4 columnas, con la foto arriba y el texto
+           abajo. En computadora (lg):
+             Fila 1: 2 vacías + 4 + 4     (y sobran 2)
+             Fila 2: 4 + 4 + 4 = 12       (sin offset)
+             Fila 3: 2 vacías + 4 + 4     (y sobran 2)
+           offset-lg-2 va solo en el primer bloque de la fila: recorre también
+           al que sigue, y por eso las filas quedan como ladrillos.
+           En tableta van de 2 en 2 (col-md-6).
+           ------------------------------------------------------------------ -->
+      <section class="hoja">
+        <div class="hoja__papel container-fluid">
+
+          <div class="row gx-lg-5">
+            <article class="animal col-12 col-md-6 col-lg-4 offset-lg-2" id="capitulo-1">
+              <figure class="foto">
+                <img class="recorte recorte--koko" src="assets/img/koko.jpg" alt="Gorila de pelaje oscuro que junta las manos frente al pecho">
+                <figcaption class="foto__pie">Fig. 1 — Koko (ilustración)</figcaption>
+              </figure>
+              <p class="hoja__etiqueta">Capítulo 1</p>
+              <h2 class="hoja__titulo animal__titulo">Koko, la gorila que «hablaba» con signos</h2>
+              <ul class="ps-4">
+                <li>Nació el 4 de julio de 1971 en el zoológico de San Francisco y murió en 2018.</li>
+                <li>Francine Patterson le enseñó la Lengua de Signos Americana a partir de 1972.</li>
+                <li>Los científicos cuestionan que mostrara sintaxis y gramática reales.</li>
+              </ul>
+            </article>
+            <article class="animal col-12 col-md-6 col-lg-4" id="capitulo-2">
+              <figure class="foto foto--derecha">
+                <img class="recorte recorte--copito" src="assets/img/copito.jpg" alt="Gorila de pelaje blanco y piel rosada junto a unas rocas con cascada">
+                <figcaption class="foto__pie">Fig. 2 — Copito de Nieve (ilustración)</figcaption>
+              </figure>
+              <p class="hoja__etiqueta">Capítulo 2</p>
+              <h2 class="hoja__titulo animal__titulo">Copito de Nieve, el gorila albino</h2>
+              <ul class="ps-4">
+                <li>Fue capturado en 1966 en Río Muni, Guinea Ecuatorial, cuando unos agricultores mataron a su madre. Llegó al Zoo de Barcelona el 1 de noviembre de ese año.</li>
+                <li>Es el único gorila albino del que se tiene constancia.</li>
+                <li>Murió por eutanasia el 24 de noviembre de 2003, a los 39 años aproximadamente, por un cáncer de piel.</li>
+                <li>Hoy su historia se revisa también desde el «expolio colonial».</li>
+              </ul>
+              <p class="hoja__fuentes">Fuentes: <a href="https://zoobarcelona.cat/es/copito-de-nieve">Zoo de Barcelona</a>, <a href="https://www.elnacional.cat/es/barcelona/veinte-anos-sin-copito-nieve-gorila-albino-convirtio-icono-barcelona_1127033_102.html">El Nacional</a>, <a href="https://www.elperiodico.com/es/barcelona/20261031/60-anos-llegada-gorila-albino-copito-barcelona-colonialismo-135932485">El Periódico</a></p>
+            </article>
+          </div>
+
+          <div class="row gx-lg-5">
+            <article class="animal col-12 col-md-6 col-lg-4" id="capitulo-3">
+              <figure class="foto">
+                <img class="recorte recorte--dolly" src="assets/img/dolly.jpg" alt="Oveja blanca con una etiqueta amarilla en la oreja, en un prado">
+                <figcaption class="foto__pie">Fig. 3 — Dolly (ilustración)</figcaption>
+              </figure>
+              <p class="hoja__etiqueta">Capítulo 3</p>
+              <h2 class="hoja__titulo animal__titulo">La oveja Dolly, el primer mamífero clonado</h2>
+              <ul class="ps-4">
+                <li>Nació el 5 de julio de 1996 en el Instituto Roslin de Edimburgo.</li>
+                <li>Fue el primer mamífero clonado a partir de una célula adulta.</li>
+                <li>Sus creadores fueron Ian Wilmut y Keith Campbell. Murió el 14 de febrero de 2003, a los seis años.</li>
+                <li>Está disecada en el Museo Nacional de Escocia.</li>
+              </ul>
+              <p class="hoja__fuentes">Fuente: <a href="https://es.wikipedia.org/wiki/Oveja_Dolly">Wikipedia</a></p>
+            </article>
+            <article class="animal col-12 col-md-6 col-lg-4" id="capitulo-4">
+              <figure class="foto foto--derecha">
+                <img class="recorte recorte--cher-ami" src="assets/img/cher-ami.jpg" alt="Paloma gris con cuello verde y morado junto a una medalla">
+                <figcaption class="foto__pie">Fig. 4 — Cher Ami (ilustración)</figcaption>
+              </figure>
+              <p class="hoja__etiqueta">Capítulo 4</p>
+              <h2 class="hoja__titulo animal__titulo">Cher Ami, la paloma del Batallón Perdido</h2>
+              <ul class="ps-4">
+                <li>Fue una paloma mensajera del Ejército de EE. UU. que voló durante la Ofensiva Meuse-Argonne, en octubre de 1918.</li>
+                <li>Recibió la Distinguished Service Cross y la Croix de Guerre.</li>
+                <li>El Smithsonian confirmó con ADN que era macho. Su efecto real en el rescate es discutido.</li>
+              </ul>
+            </article>
+            <!-- El tercero queda solo en tableta: offset-md-3 lo centra y offset-lg-0 lo quita -->
+            <article class="animal col-12 col-md-6 col-lg-4 offset-md-3 offset-lg-0" id="capitulo-5">
+              <figure class="foto">
+                <img class="recorte recorte--ham" src="assets/img/ham.jpg" alt="Chimpancé con traje espacial y casco dentro de una cápsula">
+                <figcaption class="foto__pie">Fig. 5 — Ham (ilustración)</figcaption>
+              </figure>
+              <p class="hoja__etiqueta">Capítulo 5</p>
+              <h2 class="hoja__titulo animal__titulo">Ham, el chimpancé astronauta</h2>
+              <ul class="ps-4">
+                <li>El 31 de enero de 1961 se convirtió en el primer chimpancé en el espacio, en un vuelo suborbital con un cohete Mercury-Redstone.</li>
+                <li>Su nombre era un acrónimo de Holloman Aero Med.</li>
+                <li>Su vuelo ayudó a preparar el de Alan Shepard.</li>
+              </ul>
+              <p class="hoja__fuentes">Fuente: <a href="https://www.nasa.gov/history/a-brief-history-of-animals-in-space/">NASA</a></p>
+            </article>
+          </div>
+
+          <div class="row gx-lg-5">
+            <article class="animal col-12 col-md-6 col-lg-4 offset-lg-2" id="capitulo-6">
+              <figure class="foto foto--derecha">
+                <img class="recorte recorte--laika" src="assets/img/laika.jpg" alt="Perra blanca y café con arnés espacial junto a una cápsula de metal">
+                <figcaption class="foto__pie">Fig. 6 — Laika (ilustración)</figcaption>
+              </figure>
+              <p class="hoja__etiqueta">Capítulo 6</p>
+              <h2 class="hoja__titulo animal__titulo">Laika, la perra del Sputnik 2</h2>
+              <ul class="ps-4">
+                <li>Viajó en el Sputnik 2 el 3 de noviembre de 1957.</li>
+                <li>Durante décadas, la versión oficial fue que murió al sexto día.</li>
+                <li>En 2002 se reveló que murió entre cinco y siete horas después del despegue, por estrés y sobrecalentamiento.</li>
+              </ul>
+            </article>
+            <article class="animal col-12 col-md-6 col-lg-4" id="capitulo-7">
+              <figure class="foto">
+                <img class="recorte recorte--paul" src="assets/img/paul.jpg" alt="Pulpo sobre dos cajas transparentes con las banderas de Alemania y España">
+                <figcaption class="foto__pie">Fig. 7 — Paul (ilustración)</figcaption>
+              </figure>
+              <p class="hoja__etiqueta">Capítulo 7</p>
+              <h2 class="hoja__titulo animal__titulo">El pulpo Paul, el oráculo del Mundial</h2>
+              <ul class="ps-4">
+                <li>Vivía en el acuario Sea Life de Oberhausen, Alemania.</li>
+                <li>Acertó los siete partidos de Alemania en el Mundial de 2010 y la final, en la que España venció a Holanda.</li>
+                <li>Murió de causas naturales el 26 de octubre de 2010, a los tres años.</li>
+              </ul>
+              <p class="hoja__fuentes">Fuentes: <a href="https://www.europapress.es/epsocial/responsables/noticia-pulpo-paul-muere-acuario-oberhausen-20101026125306.html">Europa Press</a>, <a href="https://cadenaser.com/ser/2010/10/26/deportes/1288049290_850215.html">Cadena SER</a>, <a href="https://www.excelsior.com.mx/espectaculos/que-paso-con-paul-pulpo-que-predijo-resultados-mundial-sudafrica-2010">Excélsior</a></p>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           COMPARACIÓN
+           col-lg-8 offset-lg-2: el mismo centrado que usa el banner.
+           ------------------------------------------------------------------ -->
+      <section class="hoja">
+        <div class="hoja__papel container-fluid">
+          <div class="row">
+            <div class="col-12 col-lg-8 offset-lg-2">
+              <h2 class="hoja__titulo">Comparación rápida</h2>
+              <div class="table-responsive">
+                <table class="table mb-0">
+                  <thead>
+                    <tr><th scope="col">Animal</th><th scope="col">Hito</th><th scope="col">Año</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Koko</th><td>Signos con humanos</td><td>1972 en adelante</td></tr>
+                    <tr><th scope="row">Copito de Nieve</th><td>Único gorila albino conocido</td><td>1966</td></tr>
+                    <tr><th scope="row">Dolly</th><td>Primer mamífero clonado de célula adulta</td><td>1996</td></tr>
+                    <tr><th scope="row">Cher Ami</th><td>Mensajero del Batallón Perdido</td><td>1918</td></tr>
+                    <tr><th scope="row">Ham</th><td>Primer chimpancé en el espacio</td><td>1961</td></tr>
+                    <tr><th scope="row">Laika</th><td>Primer animal en órbita</td><td>1957</td></tr>
+                    <tr><th scope="row">Paul</th><td>Pronósticos del Mundial</td><td>2010</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           CONCLUSIÓN
+           col-lg-6 offset-lg-3: 3 vacías + 6 de texto + 3 que sobran.
+           ------------------------------------------------------------------ -->
+      <section class="hoja">
+        <div class="hoja__papel container-fluid">
+          <div class="row">
+            <div class="col-12 col-lg-6 offset-lg-3">
+              <h2 class="hoja__titulo">Conclusión</h2>
+              <p class="mb-0">Estos animales ocupan lugares distintos: la ciencia, la guerra, la exploración espacial y el espectáculo. Dos de ellos, Laika y Ham, sirvieron a programas humanos; otros se hicieron famosos por azar. Casi todos muestran cómo una buena historia a veces avanza más rápido que los hechos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

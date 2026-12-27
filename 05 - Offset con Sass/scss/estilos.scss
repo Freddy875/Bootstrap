@@ -1,0 +1,229 @@
+// ==================================================================
+// PRÁCTICA: OFFSET DE COLUMNAS CON SASS Y BOOTSTRAP
+// Objetivo: cambiar las variables de Bootstrap con Sass para que use
+// el estilo de mi Cuaderno de campo. El offset va en el HTML.
+// Para compilar: npm install (una vez) y después npm run sass
+// ==================================================================
+@use "variables" as v;
+@use "mixins" as m;
+
+// ------------------------------------------------------------------
+// BOOTSTRAP
+// with cambia sus variables antes de compilarlo, así que no hay que
+// sobrescribir sus estilos después.
+// ------------------------------------------------------------------
+@use "bootstrap/scss/bootstrap" as bs with (
+  $body-bg: v.$escritorio,
+  $body-color: v.$tinta,
+  $link-color: v.$tinta,
+  $link-hover-color: v.$cuero,
+  $font-family-base: v.$letra-texto,
+  $font-size-base: 1.1875rem,
+  $line-height-base: 1.5,
+  $headings-font-family: v.$letra-titulo,
+  $headings-font-weight: 700,
+  $table-color: v.$tinta,
+  $table-bg: transparent,
+  $table-border-color: v.$tinta
+);
+
+// ------------------------------------------------------------------
+// TAPA DE CUERO
+// Envuelve toda la página. A la derecha deja espacio para la correa.
+// ------------------------------------------------------------------
+.tapa {
+  position: relative;
+  padding: 2rem 3.25rem 2rem 1.25rem;
+  @include m.textura("ffffff", "0.02", "2", linear-gradient(v.$cuero-claro, v.$cuero 30%, v.$cuero-oscuro));
+
+  // Costura dorada
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0.5rem;
+    border: 3px dashed v.$dorado;
+    border-radius: 14px;
+    pointer-events: none;
+  }
+
+  // media-breakpoint-up es un mixin de Bootstrap: desde lg en adelante
+  @include bs.media-breakpoint-up(lg) {
+    margin: 1.75rem;
+    padding: 3rem 7rem 3rem 3.5rem;
+    border-radius: 22px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+
+    &::before {
+      inset: 1.125rem;
+    }
+  }
+}
+
+// ------------------------------------------------------------------
+// CORREA CON HEBILLA
+// Se queda fija a la mitad del borde derecho de la ventana.
+// ------------------------------------------------------------------
+.correa {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  z-index: 10;
+  width: 46px;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+
+  @include bs.media-breakpoint-up(lg) {
+    width: 118px;
+  }
+}
+
+// ------------------------------------------------------------------
+// BANNER
+// Título dorado grabado en el cuero y un cuadro por capítulo.
+// ------------------------------------------------------------------
+.banner {
+  position: relative;
+  padding: 1.5rem 0 3rem;
+  color: v.$hoja;
+  text-align: center;
+
+  &__huella {
+    width: 5.5rem;
+  }
+
+  &__titulo {
+    margin: 0.5rem 0;
+    color: v.$dorado-claro;
+    font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+    line-height: 1.1;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7);
+    text-wrap: balance;
+  }
+}
+
+.miniatura {
+  display: block;
+  padding: 0.375rem 0.375rem 0;
+  background-color: v.$hoja;
+  border-radius: 4px;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.55);
+  color: v.$tinta;
+  font-family: v.$letra-titulo;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    outline: 3px solid v.$dorado-claro;
+    outline-offset: 3px;
+  }
+}
+
+// ------------------------------------------------------------------
+// RECORTE CUADRADO DE LAS FOTOS
+// Lo usan los cuadros del banner y la rejilla. @each crea una clase por
+// animal a partir del mapa $recortes.
+// ------------------------------------------------------------------
+.recorte {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: sepia(0.3);
+
+  @each $animal, $posicion in v.$recortes {
+    &--#{$animal} {
+      object-position: $posicion;
+    }
+  }
+}
+
+// ------------------------------------------------------------------
+// HOJA
+// Papel sepia con la esquina inferior izquierda arrancada: en el corte
+// se ve el cuero de la tapa.
+// ------------------------------------------------------------------
+.hoja {
+  position: relative;
+  margin-bottom: 2.5rem;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__papel {
+    position: relative;
+    padding: 2rem 1.25rem 7rem;
+    clip-path: m.esquina-arrancada();
+    box-shadow: inset 0 0 70px rgba(90, 50, 15, 0.5);
+    text-shadow: 0 0 0.6px rgba(27, 23, 18, 0.6);
+    @include m.textura("fff6e0", "0.011", "2.4", radial-gradient(ellipse at 50% 45%, v.$hoja 0%, v.$hoja-media 62%, v.$borde-quemado 100%));
+
+    @include bs.media-breakpoint-up(lg) {
+      padding: 3.5rem 2.5rem 5rem;
+    }
+  }
+
+  &__etiqueta {
+    margin-bottom: 0;
+    color: v.$tinta-suave;
+    font-size: 1.0625rem;
+  }
+
+  // El subrayado es un trazo de tinta en SVG
+  &__titulo {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='12' viewBox='0 0 300 12'%3E%3Cpath d='M2 7C50 3 100 11 150 5S250 3 298 8' fill='none' stroke='%231b1712' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / min(300px, 100%) 12px no-repeat;
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  &__fuentes {
+    margin-bottom: 0;
+    color: v.$tinta-suave;
+    font-size: 1.0625rem;
+  }
+}
+
+// ------------------------------------------------------------------
+// ANIMAL
+// Cada bloque de la rejilla: foto arriba y texto abajo.
+// ------------------------------------------------------------------
+.animal {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: 1.5rem;
+
+  &__titulo {
+    font-size: 1.75rem;
+  }
+}
+
+// ------------------------------------------------------------------
+// FOTO PEGADA EN LA HOJA
+// ------------------------------------------------------------------
+.foto {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 0.75rem 0.5rem;
+  background-color: v.$fibra;
+  box-shadow: 0 6px 12px rgba(60, 30, 5, 0.45);
+  transform: rotate(-1.5deg);
+
+  &--derecha {
+    transform: rotate(1.5deg);
+  }
+
+  &__pie {
+    padding-top: 0.375rem;
+    color: v.$tinta-suave;
+    font-size: 1.0625rem;
+    text-align: center;
+  }
+}

@@ -1,0 +1,43 @@
+// ==================================================================
+// VARIABLES DEL CUADERNO DE CAMPO
+// Objetivo: guardar en un solo lugar los colores, letras y medidas de
+// mi sistema de diseño. El guion bajo del nombre indica que este
+// archivo no se compila solo: lo usa estilos.scss.
+// ==================================================================
+
+// ------------------------------------------------------------------
+// COLORES
+// El dorado solo va sobre el cuero; la tinta, solo sobre el papel.
+// ------------------------------------------------------------------
+$escritorio: #140d07;
+$cuero-oscuro: #33200f;
+$cuero: #5c3a1e;
+$cuero-claro: #74492a;
+$hoja: #ead6a6;
+$hoja-media: #dcbf86;
+$borde-quemado: #b48a4e;
+$fibra: #f2e4c0;
+$tinta: #1b1712;
+$tinta-suave: #3a2e20;
+$dorado: #c9a24a;
+$dorado-claro: #e8c873;
+
+// ------------------------------------------------------------------
+// LETRAS
+// ------------------------------------------------------------------
+$letra-titulo: "Kalam", cursive;
+$letra-texto: "Patrick Hand", cursive;
+
+// ------------------------------------------------------------------
+// RECORTE DE LAS FOTOS
+// Mapa de Sass: qué parte de cada foto se ve en su cuadro.
+// ------------------------------------------------------------------
+$recortes: (
+  "koko": 50% 25%,
+  "copito": 62% 50%,
+  "dolly": 85% 38%,
+  "cher-ami": 55% 8%,
+  "ham": 45% 35%,
+  "laika": 12% 50%,
+  "paul": 52% 50%
+);
