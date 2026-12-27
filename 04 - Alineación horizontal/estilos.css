@@ -1,0 +1,132 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE ALINEACIÓN HORIZONTAL
+   Objetivo: dar color y tipografía. La posición de cada bloque la da
+   Bootstrap con justify-content desde el HTML.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   PALETA DE COLORES
+   Tomada de la portada. Para cambiar los colores de toda la página
+   basta con editar aquí.
+   ------------------------------------------------------------------ */
+:root {
+  --amarillo: #f4c945;
+  --verde: #52762c;
+  --verde-oscuro: #263a14;
+  --letra: #fffdf3;
+}
+
+/* ------------------------------------------------------------------
+   TIPOGRAFÍA
+   Letra a mano en los títulos y una sencilla para leer.
+   ------------------------------------------------------------------ */
+body {
+  background-color: var(--amarillo);
+  color: var(--verde-oscuro);
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.titulo,
+.capitulo-titulo {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  text-wrap: balance;
+}
+
+.titulo {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+}
+
+.capitulo-titulo {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+/* ------------------------------------------------------------------
+   BANNER
+   ------------------------------------------------------------------ */
+.banner {
+  background-color: var(--verde-oscuro);
+  color: var(--letra);
+}
+
+.titulo {
+  color: var(--amarillo);
+}
+
+.banner-icono {
+  width: clamp(8rem, 16vw, 12rem);
+}
+
+/* ------------------------------------------------------------------
+   FRANJA DEL TÍTULO
+   Banda verde de lado a lado con el nombre de cada capítulo.
+   ------------------------------------------------------------------ */
+.franja {
+  background-color: var(--verde);
+  color: var(--letra);
+}
+
+/* ------------------------------------------------------------------
+   BLOQUES DE TEXTO
+   ------------------------------------------------------------------ */
+.bloque {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background-color: var(--verde-oscuro);
+  color: var(--letra);
+  border-radius: 0.5rem;
+}
+
+.bloque > :last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------
+   CITAS
+   Las frases marcadas como cita en los apuntes.
+   ------------------------------------------------------------------ */
+.cita {
+  padding: 0.75rem 1rem;
+  background-color: var(--verde);
+  border-radius: 0.375rem;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   ÍNDICE
+   Los cuadros numerados que llevan a cada capítulo.
+   ------------------------------------------------------------------ */
+.indice {
+  display: block;
+  padding: 0.5rem 0;
+  background-color: var(--verde-oscuro);
+  color: var(--amarillo);
+  border-radius: 0.375rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.indice:hover,
+.indice:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   NÚMERO DEL CAPÍTULO
+   El círculo que acompaña a cada título.
+   ------------------------------------------------------------------ */
+.numero {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--amarillo);
+  border-radius: 50%;
+  color: var(--verde-oscuro);
+  font-size: 1.75rem;
+  line-height: 3rem;
+  text-align: center;
+}

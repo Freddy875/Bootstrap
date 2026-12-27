@@ -6,6 +6,8 @@ Este es un proyecto de práctica: estamos aprendiendo a usar [Bootstrap](https:/
 
 - `01 - Introducción/`: un "Hola, mundo" con un botón que muestra y oculta un mensaje.
 - `02 - Layout/`: los apuntes del libro "Cómo comunicarse con los demás", de Leil Lowndes, en una rejilla de 12 bloques (contenedores, filas, columnas, `col-auto` y breakpoints).
+- `03 - Contenedor fluido/`: los apuntes de "La sabiduría del Bhagavad-Gita" en franjas de ancho completo (`container-fluid`), con los títulos alineados verticalmente (`align-self`).
+- `04 - Alineación horizontal/`: los apuntes de "Mi primer millón" en bloques lado a lado, alineados al centro con `justify-content-center`.
 
 ## Cómo verlo
 
@@ -18,6 +20,14 @@ Bootstrap no está incluido en el repositorio, así que primero hay que descarga
    01 - Introducción/
    └── index.html
    02 - Layout/
+   ├── index.html
+   ├── estilos.css
+   └── favicon.svg
+   03 - Contenedor fluido/
+   ├── index.html
+   ├── estilos.css
+   └── favicon.svg
+   04 - Alineación horizontal/
    ├── index.html
    ├── estilos.css
    └── favicon.svg

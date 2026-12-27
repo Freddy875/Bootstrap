@@ -1,0 +1,120 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE CONTENEDOR FLUIDO
+   Objetivo: dar color y tipografía. El ancho completo, las columnas
+   y la alineación vertical las hace Bootstrap desde el HTML.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   PALETA DE COLORES
+   Tomada de la portada. Para cambiar los colores de toda la página
+   basta con editar aquí.
+   ------------------------------------------------------------------ */
+:root {
+  --morado: #673bae;
+  --naranja: #e67637;
+  --flama: #f2c546;
+  --crema: #fffbf2;
+  --rosa: #ec707a;
+  --vino: #9a2537;
+  --tinta: #240f47;
+}
+
+/* ------------------------------------------------------------------
+   COLOR DE CADA FRANJA
+   Fondo y color de letra que se lee bien encima.
+   ------------------------------------------------------------------ */
+.morado { background-color: var(--morado); color: var(--crema); }
+.vino { background-color: var(--vino); color: var(--crema); }
+.naranja { background-color: var(--naranja); color: var(--tinta); }
+.flama { background-color: var(--flama); color: var(--tinta); }
+.rosa { background-color: var(--rosa); color: var(--tinta); }
+.crema { background-color: var(--crema); color: var(--tinta); }
+
+/* ------------------------------------------------------------------
+   TIPOGRAFÍA
+   Letra a mano en los títulos y una sencilla para leer.
+   ------------------------------------------------------------------ */
+body {
+  background-color: var(--morado);
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.titulo,
+.capitulo-titulo,
+.tecnica {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  text-wrap: balance;
+}
+
+.titulo {
+  font-size: clamp(3rem, 5vw, 7rem);
+  line-height: 1;
+}
+
+.capitulo-titulo {
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.tecnica {
+  font-size: 1.6rem;
+}
+
+/* ------------------------------------------------------------------
+   CITAS
+   Las frases marcadas como cita en los apuntes.
+   ------------------------------------------------------------------ */
+.cita {
+  padding-left: 1rem;
+  border-left: 3px solid currentColor;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   ICONO DEL BANNER
+   Es el mismo SVG del favicon; crece con la pantalla.
+   ------------------------------------------------------------------ */
+.banner-icono {
+  width: clamp(9rem, 22vw, 20rem);
+}
+
+/* ------------------------------------------------------------------
+   ÍNDICE
+   Los cuadros numerados que llevan a cada capítulo.
+   ------------------------------------------------------------------ */
+.franja-indice {
+  background-color: var(--tinta);
+}
+
+.indice {
+  display: block;
+  padding: 0.5rem 0;
+  border-radius: 0.375rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.indice:hover,
+.indice:focus-visible {
+  outline: 3px solid var(--crema);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   NÚMERO DEL CAPÍTULO
+   El círculo que acompaña a cada título.
+   ------------------------------------------------------------------ */
+.numero {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--tinta);
+  border-radius: 50%;
+  color: var(--crema);
+  font-size: 1.75rem;
+  line-height: 3rem;
+  text-align: center;
+}

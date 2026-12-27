@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: CONTENEDOR FLUIDO Y ALINEACIÓN VERTICAL
+     Objetivo: usar container-fluid para ocupar todo el ancho de la
+     pantalla y alinear los títulos verticalmente dentro de su columna.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La sabiduría del Bhagavad-Gita | Contenedor fluido con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       container-fluid ocupa el 100 % del ancho en cualquier pantalla.
+       El título es una fila con tres columnas, cada una a otra altura:
+       align-self-xl-start = arriba, align-self-xl-center = en medio y
+       align-self-xl-end = abajo. flex-xl-nowrap las deja en una sola
+       línea. En celular y tableta se apilan.
+       ------------------------------------------------------------------ -->
+  <header class="container-fluid morado px-4 px-lg-5 py-5">
+    <div class="row g-4 g-lg-5">
+      <div class="col-12 col-md-auto">
+        <img class="banner-icono" src="favicon.svg" alt="">
+      </div>
+      <div class="col-12 col-md d-flex flex-column">
+        <h1 class="titulo row flex-xl-nowrap align-content-center flex-grow-1 mb-4">
+          <span class="col-12 col-xl-auto align-self-xl-start">La sabiduría</span>
+          <span class="col-12 col-xl-auto align-self-xl-center">del</span>
+          <span class="col-12 col-xl-auto align-self-xl-end">Bhagavad-Gita</span>
+        </h1>
+        <p class="lead mb-0">Decisiones simples, cambios poderosos</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       ÍNDICE
+       Un cuadro por capítulo; al hacer clic te lleva a él.
+       col-3 = 4 por fila (celular). col-md, sin número, reparte el ancho
+       en partes iguales: todos en una sola fila desde tableta.
+       ------------------------------------------------------------------ -->
+  <nav class="container-fluid franja-indice px-4 px-lg-5 py-4" aria-label="Índice de capítulos">
+    <div class="row g-2">
+      <div class="col-3 col-md"><a class="indice naranja" href="#capitulo-1" aria-label="1. ¿Cómo enfrentar nuestros miedos?">1</a></div>
+      <div class="col-3 col-md"><a class="indice crema" href="#capitulo-2" aria-label="2. Balance emocional de la dualidad de la vida">2</a></div>
+      <div class="col-3 col-md"><a class="indice vino" href="#capitulo-3" aria-label="3. Karma y emociones: el equilibrio de la existencia">3</a></div>
+      <div class="col-3 col-md"><a class="indice flama" href="#capitulo-4" aria-label="4. Mantén la calma: domina tus pensamientos y emociones">4</a></div>
+      <div class="col-3 col-md"><a class="indice rosa" href="#capitulo-5" aria-label="5. Devoción y amor: nuestro camino hacia la espiritualidad">5</a></div>
+      <div class="col-3 col-md"><a class="indice crema" href="#capitulo-6" aria-label="6. Escapar de tus problemas nunca es la solución">6</a></div>
+      <div class="col-3 col-md"><a class="indice morado" href="#capitulo-7" aria-label="7. Conclusión">7</a></div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         Cada capítulo es un container-fluid con su propio color de fondo.
+         En computadora hay tres columnas (4 + 4 + 4 = 12): título y dos de
+         texto. align-self solo mueve la columna del título: arriba (start),
+         en medio (center) o abajo (end) respecto a la altura del texto.
+         ------------------------------------------------------------------ -->
+    <section class="container-fluid naranja px-4 px-lg-5 py-5" id="capitulo-1">
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-lg-4 align-self-lg-start">
+          <h2 class="capitulo-titulo d-flex gap-3 mb-0"><span class="numero">1</span> <span>¿Cómo enfrentar nuestros miedos?</span></h2>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>El miedo es una de las 5 emociones básicas que sentimos a diario. Se desencadena debido a situaciones nuevas o conflictos internos, y por lo tanto es natural que pueda paralizarnos o impedirnos que podamos llevar a cabo nuestras tareas necesarias. Superar los miedos y aprender a lidiar con nuestra propia ambivalencia es importante para cumplir con los compromisos y tener una vida más plena.</p>
+          <p>Dave Asprey en su libro Game Changers menciona que superar el miedo requiere energía.</p>
+          <p>El Bhagavad Gita, uno de los textos sagrados más importantes de la cultura hinduista, nos enseña a superar nuestros miedos y dudas como primera lección. El libro cuenta con la historia de Arjuna, un guerrero que debe librar una batalla contra un ejército en el que luchan sus amigos, parientes y maestros, y duda sobre si hacerlo o no, mientras se llena de miedo. Krishna, el conductor de su carruaje, y uno de los dioses hindúes más conocidos, lo alinea y le enseña, hasta que Arjuna encuentra el coraje y el entendimiento para ir al combate.</p>
+          <p>Uno de los argumentos más importantes del Bhagavad Gita es la trascendencia del alma. El temor a la muerte, la enfermedad o el sufrimiento es una experiencia común que, en ocasiones, impide a las personas perseguir sus deseos más profundos. La filosofía del texto sagrado sostiene que el alma es eterna e inmune a las influencias terrenales.</p>
+          <p>La idea anterior se comparte con lo que menciona Mark Manson sobre recordar que la mayoría de nuestra vida será aburrida y eso está bien, sobre recordar que moriremos como una forma de enfocar nuestras energías solo en las cosas que nos agregan valor para ser feliz.</p>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>No es necesario participar en ninguna religión para que seamos conscientes de que, independientemente de nuestras preocupaciones y precauciones, la muerte es ineludible desde el instante en que venimos al mundo. Como tenemos conocimiento de esto, podemos apreciar aún más cada momento que se nos concede como un regalo. Si reconocemos que la muerte es inevitable, ¿acaso el miedo puede evitarla? Aunque el temor puede impulsarnos a actuar con prudencia y evitar riesgos innecesarios, solo pospone lo ineludible. Por lo tanto, es preferible tener coraje de seguir nuestros deseos y buscar una vida más plena y satisfactoria.</p>
+          <blockquote class="cita">En la serie de Trollhunters de Guillermo del Toro se dice que el miedo te mantiene atento. Y el miedo es solo el antecedente del valor.</blockquote>
+          <p>Uno de los consejos que propone el Bhagavad Gita para superar el miedo y las dudas es actuar sin apego a los resultados. Si cumplimos nuestro deber, actuando con ética y siguiendo nuestros valores, sin obsesionarnos por lo que queremos conseguir, abrimos la puerta a una felicidad más profunda. Al liberarnos de las preocupaciones, podemos enfocarnos con un compromiso renovado, disfrutando no sólo de la meta, sino también del viaje que nos lleva hasta aquí.</p>
+          <p>Recuerda que Covey también nos invita a actuar según nuestros valores.</p>
+          <p>Es sabido que los miedos y las dudas aparecen cuando imaginamos un futuro negativo y perjudicial. Tenemos que controlar esos pensamientos porque las emociones que generan no nos protegen, sino que nos detienen y nos ocasionan malestar. Una de las maneras más rápidas de evitar la propagación de esta ansiedad es meditar, es decir, retraer los sentidos que nos alimentan más este tipo de ideas. La meditación según el Bhagavad Gita nos guía hacia un estado de paz y equilibrio que potencia nuestro rendimiento y bienestar en todos los aspectos de la vida.</p>
+          <blockquote class="cita">Podemos superar el miedo y las dudas actuando sin apego a los resultados, enfocándonos en cumplir nuestro deber éticamente y siguiendo nuestros valores.</blockquote>
+          <p>Recuerda que Séneca decía que sufrimos más de lo que imaginamos que de la realidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-fluid crema px-4 px-lg-5 py-5" id="capitulo-2">
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-lg-4 align-self-lg-center">
+          <h2 class="capitulo-titulo d-flex gap-3 mb-0"><span class="numero">2</span> <span>Balance emocional de la dualidad de la vida</span></h2>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>El Bhagavad Gita nos enseña una lección valiosa para la vida cotidiana: cómo lidiar con el conflicto emocional.</p>
+          <p>En nuestra vida, a menudo nos enfrentamos a decisiones difíciles o situaciones en las que nos sentimos divididos entre lo que deberíamos hacer y nuestros sentimientos al respecto. La clave aquí es entender que la dualidad, es decir, la sensación de conflicto entre lo correcto y lo que queremos hacer, es una parte normal de la vida.</p>
+          <p>En el Gita se nos dice que el mundo material es cambiante y temporal, mientras que nuestra verdadera esencia es eterna y espiritual. Esto significa que nuestras emociones y deseos a menudo nos confunden, pero no debemos dejarnos llevar por ellos. La lección que podemos aprender es la importancia del desapego y la acción desinteresada: hacer lo correcto y cumplir con nuestros deberes sin preocuparnos demasiado por los resultados o las recompensas. Esta lección se conoce en los textos sagrados como “dharma”.</p>
+          <blockquote class="cita">El Bhagavad Gita nos invita a recordar que si bien la vida es efímera, tenemos una esencia espiritual eterna, lo que nos brinda consuelo y confianza en medio de las incertidumbres de la vida.</blockquote>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>La enseñanza del Bhagavad Gita va más allá de simplemente lidiar con la dualidad: también nos invita a buscar la armonía interior a través de la conexión con lo divino. Reconocer que nuestras acciones son una ofrenda al todo cósmico y que estamos interconectados con el universo nos permite trascender la dualidad y encontrar un sentido más profundo en nuestras experiencias.</p>
+          <p>Al practicar la meditación y la reflexión, podemos nutrir nuestra conexión espiritual y cultivar una perspectiva más elevada, permitiéndonos abrazar la totalidad de la existencia con serenidad y comprensión. Así, al integrar esta sabiduría en nuestras vidas cotidianas, no solo enfrentamos las dualidades con seguridad, sino que también avanzamos hacia un estado de ser más pleno y consciente.</p>
+          <p>Al aplicar esto en la vida cotidiana, podemos reducir el estrés y la ansiedad al aceptar que no siempre podemos controlar todo. Podemos tomar decisiones basadas en nuestros principios y valores, y luego soltar el resultado. Es el primer paso para encontrar la paz interior y vivir una vida más equilibrada.</p>
+          <p>El texto anterior nos recuerda la plegaria de la serenidad: aceptar las cosas que no puedes cambiar, ten el valor de cambiar las que sí se pueden y ten la sabiduría para conocer la diferencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-fluid vino px-4 px-lg-5 py-5" id="capitulo-3">
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-lg-4 align-self-lg-end">
+          <h2 class="capitulo-titulo d-flex gap-3 mb-0"><span class="numero">3</span> <span>Karma y emociones: el equilibrio de la existencia</span></h2>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>El karma es el concepto hinduista más conocido a nivel general. Muchos lo asocian con un castigo por las malas acciones, pero en las filosofías que admiten la reencarnación, es más complejo que eso: “karma” significa acción en sánscrito, pero implica también los resultados de los actos que uno realiza.</p>
+          <p>En un universo justo como una balanza, que devuelve exactamente las consecuencias de lo que cada uno hizo o decidió no hacer, cada acción tiene sus resultados. Las personas, a medida que se encarnan en varias vidas, tienen deseos que generan acciones, que a su vez entregan un fruto. Así, olvidan su esencia y corren detrás del placer, de la riqueza y la suerte, huyendo del dolor, de la enfermedad, de la muerte.</p>
+          <p>A lo largo de estas vivencias relacionadas con la encarnación, el ser humano desarrolla apegos hacia otras personas, animales, lugares y bienes. Ese apego a la vez produce amor o alegría, pero también miedo a la pérdida, preocupación, ira o tristeza. Es muy fácil que nuestra mente se nuble por la intensidad de sentimientos semejantes, sobre todo si existe una gran dosis de apego. Por eso, las decisiones basadas únicamente en impulsos emocionales suelen traer consecuencias negativas.</p>
+          <blockquote class="cita">Todas nuestras acciones tienen consecuencias, por eso es conveniente tomar decisiones liberándose de los apegos y de las ataduras emocionales.</blockquote>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>El Bhagavad Gita deja claro que todo lo que percibimos con los sentidos es cambiante y está sujeto a la pérdida, incluso algo tan cercano como el propio cuerpo. Apegarse a las cosas, a las personas e incluso a los resultados de nuestros esfuerzos puede traer alegría por un rato, pero traerá un dolor aún mayor cuando se pierda. Por eso no debemos definir nuestra identidad en base a las cosas que no son parte de nuestra esencia.</p>
+          <p>Por eso las escrituras sagradas proponen que el camino de la acción es el mejor, pero sin apego por los frutos de los actos. Aquel que puede vivir de esta manera, actuando sin expectativas de recompensas, llevará a cabo sus acciones sin la necesidad de esperar los frutos en esta vida o la próxima. Cada acción tiene sus consecuencias, pero quien está libre de este anhelo no requeriría reencarnar para cosechar lo que se ha sembrado.</p>
+          <blockquote class="cita">Haz el bien sin mirar a quién</blockquote>
+          <p>En un plano más terrenal, actuar sin esperar los resultados, solo teniendo el deber de la ética como una guía, ayuda a vivir con menos preocupaciones, miedos y ansiedad. Ayuda a celebrar las victorias sin excederse ni confiarse, y sobrellevar las derrotas y pérdidas sin desesperarse.</p>
+          <blockquote class="cita">Decídete por lo correcto, no por lo fácil</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-fluid flama px-4 px-lg-5 py-5" id="capitulo-4">
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-lg-4 align-self-lg-start">
+          <h2 class="capitulo-titulo d-flex gap-3 mb-0"><span class="numero">4</span> <span>Mantén la calma: domina tus pensamientos y emociones</span></h2>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>Dominar los pensamientos y gestionar adecuadamente las emociones permite utilizar la mente como un instrumento, y no ser dominado por ella.</p>
+          <p>Según el Bhagavad Gita es importante reconocer el valor de la voluntad humana y la capacidad de las personas para elegir cómo querer vivir y actuar en consecuencia. Uno de los pilares de esta decisión es el control de la propia mente.</p>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>El autocontrol es clave para el dominio personal y para tomar decisiones que combinen lo mejor de la racionalidad con las emociones más positivas. El primer paso es lo que aprendimos hasta ahora: comprender que nada es para siempre, que el apego traerá sufrimiento, y que hay que actuar de manera ética, pero sin esperar el resultado.</p>
+          <p>El Bhagavad Gita propone cuatro técnicas para calmar la mente y las emociones; todas ellas se basan en comprender la naturaleza cambiante de los pensamientos y en nuestra capacidad para observarlos y dominarlos.</p>
+        </div>
+      </div>
+
+      <!-- Cuatro técnicas: 1 por fila en celular, 2 en tableta y 4 en computadora -->
+      <ol class="row gx-lg-5 gy-4 list-unstyled my-4">
+        <li class="col-12 col-md-6 col-lg-3">
+          <h3 class="tecnica">1. Meditación</h3>
+          <p>Este hábito ayuda a entrenar la mente para enfocarse en el presente y así soltar los pensamientos y emociones que ya no son útiles. Es la clave para alcanzar la paz y la felicidad. En el Bhagavad Gita se propone hacerlo de la siguiente manera: sentarse con la espalda recta en el piso, con una almohada o en una silla. Entonces cerrar los ojos y concentrar la mente en una imagen que brinde paz. Si bien es complicado comenzar por meditar mucho tiempo, lo importante es tener constancia y paciencia. Al principio no será tan fácil focalizarse, pero se pueden poner metas cortas, como hacerlo durante 5 minutos. Si los pensamientos persisten una solución es observarlos y verlos pasar sin involucrarse con ellos, para evitar que produzcan emociones negativas.</p>
+        </li>
+        <li class="col-12 col-md-6 col-lg-3">
+          <h3 class="tecnica">2. La respiración consciente</h3>
+          <p>Una práctica que ayuda a calmarse y a centrar la atención. La respiración es un puente entre el cuerpo y la mente, puede usarse para alcanzar la liberación de los pensamientos.</p>
+        </li>
+        <li class="col-12 col-md-6 col-lg-3">
+          <h3 class="tecnica">3. La autoobservación</h3>
+          <p>Examinarnos a nosotros mismos ayuda a reconocer los pensamientos y emociones que causan estrés y ansiedad. Una vez que se reconocen estos pensamientos y emociones, se pueden soltar o transformar.</p>
+        </li>
+        <li class="col-12 col-md-6 col-lg-3">
+          <h3 class="tecnica">4. La acción desinteresada</h3>
+          <p>Actuar sin pensar en las recompensas que podemos recibir ayuda a conectar con el propósito superior de la vida y a trascender el ego.</p>
+        </li>
+      </ol>
+
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-md-6">
+          <p>Estos ejercicios son beneficiosos: traen paz, alegría y serenidad. Si se realizan por la mañana permiten empezar el día con mayor energía, ya que en vez de dispersarse en preocupaciones, la mente permanece bajo el propio control. De esta manera, no solo tendremos mayor productividad, sino que nos sentiremos repletos de tranquilidad y consciencia.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <blockquote class="cita">Uno mismo es el amigo de sí mismo, y uno mismo es el enemigo de sí mismo. La mente, bien controlada, puede ser tu mayor aliado, mientras que si no la dominas ella lo hará contigo.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-fluid rosa px-4 px-lg-5 py-5" id="capitulo-5">
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-lg-4 align-self-lg-center">
+          <h2 class="capitulo-titulo d-flex gap-3 mb-0"><span class="numero">5</span> <span>Devoción y amor: nuestro camino hacia la espiritualidad</span></h2>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>En el Bhagavad Gita, la entrega emocional y el amor se exploran profundamente como caminos esenciales hacia la conexión espiritual. El concepto de “Bhakti” o devoción se destaca como una relación amorosa y devota a lo divino. Si este compromiso es sincero, será un medio efectivo para superar obstáculos y alcanzar la realización espiritual.</p>
+          <p>Este concepto se puede aplicar en nuestra vida cotidiana, al nutrir relaciones basadas en el amor, la compasión y el servicio desinteresado. La devoción no se limita solo a lo divino, ya que también podemos ser devotos en nuestras relaciones humanas. Al amar y servir a los demás con sinceridad, podemos experimentar una mayor conexión con el mundo que nos rodea.</p>
+          <p>Con el fin de actuar con desapego, una de las propuestas del Bhagavad Gita es entregar el fruto de los actos a Dios. Esto podría traducirse como poner lo mejor de cada acción, pero dejar en sus manos el resultado. La meditación y las prácticas espirituales ayudan a controlar la mente y gestionar las emociones, porque aumentan la confianza y la sensación de seguridad.</p>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>Una forma de acción desinteresada accesible para todas las personas son las acciones solidarias, en especial cuando se hacen por alguien que no tiene la capacidad de devolver el favor. La generosidad es una virtud importante para el Gita, ya que genera actos positivos. Aliviar las circunstancias de los que sufren, cuidar el planeta, escuchar a alguien que lo necesita, entre otras, son formas de actuar sin apegos, sin buscar nuestro beneficio, y a la vez, sentirnos útiles y provechosos.</p>
+          <p>Para el Bhagavad Gita los actos desinteresados son acciones que no atan, que no generan apegos y por lo tanto no producirán después miedo, angustia o ira. Ayudan a los demás, son compatibles con todos los creadores del mundo, y además nos hacen personas más felices, más abiertas y menos apegadas a lo perecedero.</p>
+          <blockquote class="cita">El sabio es aquel que actúa para la prosperidad del mundo. Cultivar la solidaridad y actuar desinteresadamente te hará una persona más feliz.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-fluid crema px-4 px-lg-5 py-5" id="capitulo-6">
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-lg-4 align-self-lg-end">
+          <h2 class="capitulo-titulo d-flex gap-3 mb-0"><span class="numero">6</span> <span>Escapar de tus problemas nunca es la solución</span></h2>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>Si bien para el Bhagavad Gita cada acción tiene consecuencias, uno podría pensar que de acuerdo a las enseñanzas de paz lo mejor es nunca hacer nada y que el propio destino quede en las manos del azar. Sin embargo, no es así; su filosofía incita a actuar de manera responsable, es decir, cumpliendo las normas de la ética y respetando los compromisos asumidos, pero de manera desapegada.</p>
+          <p>Una idea que comparte con Covey sobre cumplir las promesas es una forma de hacer depósitos en las cuentas bancarias emocionales de la gente.</p>
+          <p>Dejar de actuar en el mundo es una solución utópica para muchas personas, que imaginan que serán felices viviendo en la naturaleza sin ataduras, lejos de la oficina, la familia y la ciudad. Esto no es lo que propone el Gita.</p>
+          <blockquote class="cita">Recuerda que en Star Wars: Rebels el personaje de Kanan renunció a ser un Jedi pensando que la galaxia continuaría sin él, pero se dio cuenta de que no podía darle la espalda mientras gente inocente sufría por el imperio.</blockquote>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>Se puede y se sugiere renunciar a los actos que sean destructivos, como las relaciones inmorales o las adicciones que nos debilitan, pero sin nunca dejar de lado el rol social que cada uno tiene. Cada persona tiene un papel en el mundo y debe cumplirlo para que la comunidad humana funcione mejor. Salirse de la sociedad no es el camino que propone este texto sagrado.</p>
+          <blockquote class="cita">Irte a vivir a la cima de una montaña no soluciona las cosas. Mejor, sé parte del mundo, actuando correctamente y de forma desapegada, para convertirlo en un lugar mejor.</blockquote>
+          <p>Ser desapegado no significa abandonar a los seres queridos, regalar nuestras posesiones materiales y rechazar las relaciones amorosas. Esta actitud entendida en el contexto del Gita es actuar por el deber o la responsabilidad sin estar pendiente del resultado: hacer las cosas con la mejor actitud, con ánimo y voluntad, pero no preocuparnos en exceso por lo que ocurra después.</p>
+          <p>Esta manera de vivir elimina las angustias y deja más espacio para el amor, para el disfrute de los momentos y para el entusiasmo por las tareas cotidianas. Además trae alivio inmediato para las preocupaciones, mejora la capacidad de tomar decisiones y sirve como brújula en la vida cuando no sabemos cómo reaccionar a algún suceso.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-fluid morado px-4 px-lg-5 py-5" id="capitulo-7">
+      <div class="row gx-lg-5 gy-4">
+        <div class="col-12 col-lg-4 align-self-lg-center">
+          <h2 class="capitulo-titulo d-flex gap-3 mb-0"><span class="numero">7</span> <span>Conclusión</span></h2>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>El Bhagavad Gita es un texto sagrado que contiene miles de años de sabiduría. Su enseñanza principal es que centrarnos en nuestras acciones y deberes, con sinceridad y desapego, liberándonos de la obsesión con los resultados, hará que podamos experimentar una vida más equilibrada y significativa.</p>
+          <p>A lo largo del texto hemos aprendido que se pueden superar los miedos y las dudas reflexionando sobre la trascendencia del alma, comprendiendo que no somos este cuerpo para siempre y que la mente fabrica escenarios dolorosos que la mayoría de las veces no se cumplen.</p>
+          <p>Reflexionamos sobre la dualidad del cuerpo y del alma, y cómo esta última confunde su experiencia en la tierra con la verdad. Por eso, identificarse con nuestra parte inmortal y perdurable nos confiere más tranquilidad, ya que sabemos que ninguna circunstancia podrá afectarnos.</p>
+          <p>También aprendimos que cada acción tiene una consecuencia, y que las personas nos apegamos a sus resultados. Esto produce amor en el mejor de los casos, pero también miedo ante las pérdidas, angustia e ira. Estos sentimientos nos dominan fácilmente, con lo cual es importante actuar tomando distancia de ellos.</p>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <p>Aprendimos que es necesario controlar la mente para que ella no nos controle, y que una técnica eficaz para hacerlo es meditar. Si bien es difícil, con constancia y paciencia se puede dominar esta técnica.</p>
+          <p>Otro punto importante ha sido el amor y la devoción como formas de crecer espiritualmente y desarrollarnos como personas. La generosidad es una virtud importante, y actuar desinteresadamente nos hace más felices.</p>
+          <p>Por último, aprendimos la diferencia entre renunciamiento y desapego. No es necesario dejarlo todo atrás y escapar a la naturaleza. La acción correcta sin esperar nada a cambio nos libera de preocupaciones, angustia o expectativas irreales, lo cual nos trae más calma y menos ansiedad.</p>
+          <p>Todos estos aprendizajes nos ayudan a desarrollarnos como personas, a sentirnos mejor con nosotros mismos y a tomar mejores decisiones para nuestros trabajos, nuestros seres queridos y nuestra vida en general.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

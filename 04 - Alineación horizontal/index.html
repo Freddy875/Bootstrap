@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: ALINEACIÓN HORIZONTAL CON JUSTIFY-CONTENT
+     Objetivo: alinear todos los bloques al centro de la página, lado
+     a lado y con la misma altura.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi primer millón | Alineación horizontal con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       justify-content-center pone el icono y el título juntos en el centro.
+       col-lg-auto: cada columna mide solo lo que ocupa su contenido.
+       ------------------------------------------------------------------ -->
+  <header class="banner py-5">
+    <div class="container">
+      <div class="row justify-content-center align-items-center text-center text-lg-start g-4">
+        <div class="col-12 col-lg-auto">
+          <img class="banner-icono" src="favicon.svg" alt="">
+        </div>
+        <div class="col-12 col-lg-auto">
+          <h1 class="titulo">Mi primer millón</h1>
+          <p class="lead mb-0">Los emprendimientos que cambiaron la vida de 7 magnates</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       ÍNDICE
+       Un cuadro por capítulo; al hacer clic te lleva a él.
+       col-3 = 4 por fila (celular). col-md, sin número, reparte el ancho
+       en partes iguales: todos en una sola fila desde tableta.
+       ------------------------------------------------------------------ -->
+  <nav class="container py-4" aria-label="Índice de capítulos">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="row g-2">
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-1" aria-label="1. Walt Disney, el pionero de los dibujos animados">1</a></div>
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-2" aria-label="2. Andrew Carnegie, el magnate del acero">2</a></div>
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-3" aria-label="3. Larry Page y la revolución de Google">3</a></div>
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-4" aria-label="4. Simón Borrero, el transformador del delivery">4</a></div>
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-5" aria-label="5. Martha Stewart, de la cocina al mundo">5</a></div>
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-6" aria-label="6. J.K. Rowling, el éxito a través de la magia">6</a></div>
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-7" aria-label="7. Mateo Salvatto: comunicación, solidaridad y negocios">7</a></div>
+          <div class="col-3 col-md"><a class="indice" href="#capitulo-8" aria-label="8. Conclusión">8</a></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         Todos usan la misma fila: dos bloques de 5 columnas (5 + 5 = 10).
+         justify-content-center reparte las 2 que sobran: 1 a cada lado, y
+         por eso todos los bloques quedan sobre las mismas líneas.
+         Para probar otra alineación cambia center por start, end, between,
+         around o evenly.
+         h-100 da la misma altura a los dos bloques. En celular se apilan.
+         ------------------------------------------------------------------ -->
+    <section id="capitulo-1">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">1</span> <span>Walt Disney, el pionero de los dibujos animados</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Walter Elias Disney nació el 5 de diciembre de 1901 en Chicago, Estados Unidos, es uno de los emblemas de nuestros tiempos. Dibujante y soñador, conocido por su ambición y perfeccionismo, supo construir un imperio de dibujos animados con personajes que llevan un siglo de vigencia.</p>
+              <p>Con apenas 7 años, Walt vendía sus dibujos a los vecinos, y su primer empleo fue a los 15, cuando se desempeñó como repartidor de periódicos y comerciante en la estación del ferrocarril. Su vida cambió cuando ingresó como aprendiz a la agencia publicitaria Pesmen-Rubin y conoció a Ub Iwerks, animador y técnico de efectos especiales con el que fundó su primera empresa: la Iwerks-Disney Commercial Artists.</p>
+              <p>Sin embargo, Disney todavía no estaba preparado para ese emprendimiento y abandonó ese proyecto por un empleo seguro. Dos años después volvió a intentarlo, convocando a Iwerks una vez más para el estudio Laugh-O-Gram Films, donde dieron vida a cortometrajes infantiles como Cenicienta y el Gato con botas.</p>
+              <p>Pero la empresa colapsó casi de inmediato cuando su principal cliente quebró y ni siquiera pagó los cortometrajes ya realizados. Disney podría conseguir trabajo en cualquier agencia del país. Pero no quería perder al grupo de brillantes animadores que habían convocado. Junto con su hermano Roy, viajaron juntos a Hollywood y fundó lo que pronto se conocería como Walt Disney Studio. En vez de seguir buscando clientes, decidió empezar con personajes originales, aunque hoy olvidados, como la pequeña Alice y Oswald, el conejo de la suerte.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>El camino hacia su primer millón empezó de la mano de un personaje creado junto a su gran amigo Iwerks: Mickey Mouse. A principios de la década de 1920, el cine aún era mudo, pero en 1928 las primeras películas con sonido hicieron su debut. Walt vio en esta tecnología una gran oportunidad para utilizar todo lo aprendido en la última década a través de experimentos que no tuvieron éxito. Aunque el ahora famoso ratón ya había aparecido en un par de cortometrajes mudos, alcanzó el éxito casi de inmediato cuando Disney incorporó el sonido en la película Steamboat Willie.</p>
+              <p>Los cortos animados se convirtieron en los productos más taquilleros de Disney. Pero Disney soñaba con más y unos pocos años después empezó la producción de su primer largometraje animado. A pesar de las súplicas de su hermano y esposa para que reconsiderara, Disney logró convencer a inversionistas y hasta hipotecó su casa para recaudar el millón de dólares que necesitaba para financiar la película. En 1937 Walt Disney Studio estrenó su primer largometraje, Blanca Nieves y los 7 enanos, el cual no solo recuperó su elevado presupuesto sino que también recaudó 8 millones de dólares en Estados Unidos.</p>
+              <p>Este éxito marcó el debut de la primera princesa de Disney. Durante casi un siglo “Blancanieves” ha sido reestrenada en cines para nuevas generaciones y lanzada en diversos formatos de video doméstico.</p>
+              <blockquote class="cita">A pesar de enfrentar varios fracasos en la juventud, Walt Disney no se rindió y apostó por el riesgo: la creación de personajes originales y la tecnología entonces novedosa del cine sonoro. Finalmente, la audacia de hipotecar su casa para financiar Blanca Nieves y los siete enanos, que no solo recuperó su inversión sino que la multiplicó más de mil veces su retorno.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulo-2">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">2</span> <span>Andrew Carnegie, el magnate del acero</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Bill Gates, Jeff Bezos y Carlos Slim son algunos de los empresarios que se llevaron todas las miradas en las últimas décadas como celebridades del mundo de los negocios, pero en busca de los orígenes de este fenómeno es posible remontarse al siglo XIX y encontrar a Andrew Carnegie, un empresario que, a base de una determinación de acero, se convirtió en un pilar de la industria estadounidense.</p>
+              <p>Carnegie nació en Escocia, hijo de un tejedor. En 1848, con 13 años de edad, emigró con su familia a Estados Unidos y ese mismo año consiguió su primer empleo, cambiando los carretes de hilo en una fábrica de tejidos de algodón. El adolescente trabajaba 12 horas por día, seis días a la semana.</p>
+              <p>5 años después se convirtió en telegrafista en la Pennsylvania Railroad Company. Allí escaló posiciones hasta llegar a la superintendencia de la división de Pittsburgh. Sus ingresos dieron lugar al ahorro y la inversión, donde Carnegie se mostró por demás astuto ya que sus inversiones más importantes giraron en torno a la industria del ferrocarril, un rubro en pleno crecimiento y que ofrecía enormes dividendos.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>La guerra puede ser un factor de caída o de crecimiento, y hacer lectura del conflicto bélico se traduce en éxito o fracaso. Carnegie ensayó un paso audaz cuando comenzó la guerra civil estadounidense, en 1865: invirtió en bonos del ferrocarril y logró acumular un capital significativo por la importancia que tuvo este medio de transporte durante la contienda.</p>
+              <p>La ambición no tenía límite y el sueño americano estaba a la vuelta de la esquina. El hito que convirtió a este inmigrante escocés en parte de la historia grande de Estados Unidos ocurrió en 1889, cuando su empresa, Carnegie Steel, se fusionó con la Federal Steel Company para el nacimiento de la United States Steel Corporation. Fue la primera corporación de ese país con una capitalización de mercado de más de mil millones de dólares.</p>
+              <blockquote class="cita">Andrew Carnegie comenzó su camino en la adolescencia como obrero inmigrante en Estados Unidos en el siglo XIX. Su habilidad para percibir la oportunidad en plena crisis e invertir en tiempos de guerra lo catapultó de empresario a magnate.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulo-3">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">3</span> <span>Larry Page y la revolución de Google</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>El universo de la tecnología ha tenido un crecimiento exponencial en las últimas décadas. Aquellos que supieron insertarse en esta industria de manera exitosa tuvieron la posibilidad de obtener grandes ganancias. Pero pocos lograron lo que Larry Page.</p>
+              <p>Hijo de docentes universitarios vinculados con la informática, el joven Larry comenzó su carrera como emprendedor en el rubro de la tecnología con algunas ventajas sobre sus competidores. Su gran inspiración fue Nikola Tesla, un inventor, ingeniero mecánico e ingeniero eléctrico que logró descubrimientos que cambiaron el mundo durante el siglo XIX y aun así murió en la pobreza.</p>
+              <p>Page se mudó a Stanford luego de terminar sus estudios universitarios y se asoció con Sergey Brin en 1998 para fundar BackRub, un motor de búsqueda en internet que competía con las estrellas de ese momento, Yahoo y Altavista. Los jóvenes emprendedores no contaban con el capital necesario para iniciar la empresa, pero supieron transmitir su idea con pasión y convencimiento y no les tomó demasiado tiempo reunir ese primer millón de dólares entre familiares, amigos e inversores.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>¿Cuál era la idea de Page y Brin? Si bien ya existían otros buscadores, estos programadores lograron diferenciarse de la competencia con un sistema de algoritmos que ordenaba las páginas de internet según su popularidad y calidad del contenido.</p>
+              <blockquote class="cita">Básicamente nuestra meta es tomar la mayor cantidad de información y hacerla accesible y útil.</blockquote>
+              <p>Internet estaba recibiendo un caudal enorme de material y la incipiente compañía desarrolló el mejor motor de búsqueda del mercado. El único problema era el nombre: BackRub pasó a tener un nombre que hoy es parte de nuestro idioma: Google.</p>
+              <p>Actualmente Google procesa hasta 1000 millones de peticiones de búsqueda diarias y factura más de 135,000 millones de dólares. Pero eso no detiene al gigante. Page mantiene la visión en el futuro e invirtió para absorber otras compañías en el grupo Google, hoy llamado Alphabet. Al igual que Nikola Tesla, el pionero del internet siempre dirige su atención hacia nuevos horizontes.</p>
+              <blockquote class="cita">Larry Page creó un algoritmo revolucionario para transformar las búsquedas en Internet. Pero la genialidad no siempre se convierte en éxito. Si Page logró obtener el millón de dólares necesario para financiar Google fue gracias a simplificar el mensaje, haciéndolo irresistiblemente claro y convincente para los inversores.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulo-4">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">4</span> <span>Simón Borrero, el transformador del delivery</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Una de las empresas que mayor crecimiento tuvo en América Latina durante la última década es Rappi, la plataforma tecnológica que ofrece servicios de entrega a domicilio de una gran variedad de productos. Y el genio de esta idea se llama Simón Borrero.</p>
+              <p>Nacido en Bogotá, Colombia, en 1983, Borrero se graduó como ingeniero industrial, pero su alma de emprender lo llevó a construir un negocio propio. En 2015 fundó Rappi, la empresa cuyo crecimiento todavía no alcanzó su techo. Se trata del primer “unicornio” de Colombia, dicho de otro modo, la primera compañía que consigue una valoración de mil millones de dólares sin cotizar en la bolsa de valores.</p>
+              <p>El ascenso de Rappi convirtió al soñador cafetero en un líder e influencer para los emprendedores de toda la región. ¿Cuáles fueron las claves de su éxito?</p>
+              <p>En primer lugar, Borrero supo analizar y comprender el mercado gracias a su experiencia previa en Grability, una plataforma de comercio electrónico que le permitía a los consumidores comprar productos de supermercados de una manera más conveniente y eficiente. Allí detectó un problema y un deseo de los consumidores: la adquisición de los productos en línea era complicada y los productos tardaban una eternidad en llegar al destino. Los supermercados no contaban con las herramientas para resolver estos inconvenientes.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Borrero identificó esta necesidad y creó una prueba piloto para entregar productos en menos de 60 minutos. La eficiencia fue validada y logró acceder a la aceleradora norteamericana Y Combinator. Las inversiones llegaron rápidamente desde Silicon Valley y otras partes del mundo. En un abrir y cerrar de ojos Rappi se transformó en un boom en el mercado y Borrero en un empresario multimillonario.</p>
+              <p>El emprendedor sudamericano también supo adaptarse a los cambios del mercado para expandirse de Bogotá a otras ciudades de Colombia. Y luego llegó a México, Brasil, Uruguay, Chile, Perú y Argentina. La oferta de servicios adicionales, como la entrega de dinero en efectivo, agilización de trámites bancarios y las recargas de saldo en los teléfonos celulares ayudaron a la consolidación de Rappi en la región.</p>
+              <blockquote class="cita">América Latina tiene su propia cuna de emprendedores exitosos. Simón Borrero es uno de los máximos exponentes a partir de la creación de Rappi. La plataforma tecnológica cambió el negocio del delivery en la región y es una fuente de riqueza que aún se encuentra en crecimiento.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulo-5">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">5</span> <span>Martha Stewart, de la cocina al mundo</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>A lo largo de la historia las mujeres tuvieron menos oportunidades que los hombres para emprender sus propios negocios, una realidad que de a poco está cambiando gracias a historias como la de Martha Stewart: una empresaria exitosa que supo ganar y perder y que se mantiene como un gran ejemplo para futuras emprendedoras.</p>
+              <p>Desde muy pequeña Martha Stewart se mostró muy hábil para el aprendizaje de las tareas del hogar. La cocina, la jardinería y la decoración eran sus puntos fuertes y les sacó el máximo provecho posible.</p>
+              <p>Su primer empleo fue como modelo, un trabajo que le sirvió para aprender a moverse frente a las cámaras y en 1976 lanzó su primer emprendimiento: una empresa de catering junto a una amiga, que tenía las oficinas en el sótano de su casa de Los Ángeles. Stewart estudió a los grandes chefs del momento y ofreció un servicio impecable en el que sus propios dotes como anfitriona eran la frutilla de la torta.</p>
+              <p>El primer millón de Stewart llegó cuando los famosos de Hollywood descubrieron el modesto servicio de catering y la convirtieron en un fenómeno, tanto que en 1982 publicó el libro “Entertaining”, que escribió junto a Elizabeth Hawes y contaba con recetas de cocina e imágenes ilustrativas. El libro vendió más de 500,000 copias a lo largo de la década y marcó el inicio de un verdadero imperio.</p>
+              <p>Pronto la emprendedora de catering se convirtió en una referencia para las mujeres en relación a las tareas del hogar. La habilidad de Martha fue la de construir una empresa alrededor de sí misma. Su popularidad la llevó a escribir artículos en periódicos y a aparecer en programas de televisión de gran audiencia.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Martha Stewart es un gran ejemplo de cómo construir una marca personal sólida. Ella no solo vendió productos o servicios, sino que supo convertir su propio nombre y estilo de vida en un sinónimo de confianza, calidad y buen gusto.</p>
+              <p>La ambición de Stewart no conocía límites y su visión le permitió expandirse hacia los medios audiovisuales. En 1993 firmó un contrato con CBS para tener su propio programa, un show que tuvo un éxito rotundo y la convirtió en una gran estrella de la cadena de televisión.</p>
+              <p>El mayor revés de la carrera de Stewart llegó en 2003. Luego de una acusación por una operación de bolsa que realizó con información privilegiada, la referente tuvo que dejar la dirección de su empresa y fue condenada a 5 meses de cárcel y 2 años de libertad condicional.</p>
+              <p>Y ni siquiera este fue el final de su historia. Luego de su etapa carcelaria, que hoy se toma casi a modo de broma, Martha vendió su compañía por 350 millones de dólares. Sin embargo, aún es parte de proyectos exitosos vinculados con la difusión de sus conocimientos a través de plataformas digitales y de programas de televisión como la millonaria franquicia “El aprendiz”.</p>
+              <blockquote class="cita">Martha Stewart es un perfecto ejemplo femenino del arquetipo del emprendedor exitoso. Construyó una carrera alrededor de su personalidad y sus habilidades, que convirtió en una compañía propia que vendió en 350 millones de dólares.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulo-6">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">6</span> <span>J.K. Rowling, el éxito a través de la magia</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Los libros y las películas de Harry Potter marcaron a una generación de jóvenes y siguen maravillando a personas alrededor del mundo, pocos conocen la historia de la mujer que le dio vida a este personaje mágico.</p>
+              <p>Joanne Rowling nació en Inglaterra en 1985 y mostró dotes imaginativos desde muy pequeña. Inventó cuentos de hadas para compartir con sus compañeros del colegio y sus calificaciones mostraban su inclinación hacia la lengua y la literatura.</p>
+              <p>Sus primeros trabajos fueron como investigadora y secretaria. Luego se mudó a Portugal para desempeñarse como profesora de inglés. Allí se casó y tuvo una hija, pero tuvo que regresar a Reino Unido para vivir con su hermana después de una violenta separación. Quedó en bancarrota.</p>
+              <p>Rowling cayó en depresión y años después reconoció que contempló la posibilidad de suicidio. Según sus palabras llegó a ser todo lo pobre que se pudo ser sin llegar a vivir en la calle. Pero su capacidad imaginativa siempre estuvo ahí y empezó a escribir una novela para niños en trenes y cafés cada vez que tenía un momento libre.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Para Rowling la escritura se convirtió en una catarsis, una fuente para escapar de la realidad que le había tocado vivir. En una entrevista que tuvo en 2008 dijo:</p>
+              <blockquote class="cita">Quería que Harry Potter fuera una persona como todos nosotros: alguien que comete errores y que tiene que aprender las lecciones por las malas. Sin embargo, destacaba entre la multitud por su capacidad para el amor y la determinación.</blockquote>
+              <p>El libro fue rechazado entre varios agentes literarios hasta que una empleada de Editorial Bloomsbury leyó la obra y le gustó tanto que se la mostró a su jefe. Gracias a esa mujer Harry Potter y la Piedra Filosofal salió a la luz con una tirada inicial de 1000 copias en 1997. De boca en boca el libro fue recomendado como lectura inicial para iniciar a los jóvenes en la literatura y dos años después vendió los derechos cinematográficos de sus primeras 3 novelas por un millón de libras esterlinas.</p>
+              <p>Luego de 27 años, ya se vendieron más de 500 millones de copias de los libros de Harry Potter, convirtiendo a J.K. Rowling en multimillonaria. Su capacidad literaria y perseverancia la llevaron al éxito, pero su crecimiento y vigencia hablan de una persona que supo extraer de allí todas las posibilidades y líneas de negocio.</p>
+              <blockquote class="cita">J.K. Rowling alcanzó el éxito y la fortuna después de tocar fondo. Tras superar la pobreza y la depresión, la escritora canalizó su sufrimiento en un mundo de fantasías a través de Harry Potter y explotó todas sus posibilidades para convertirse en multimillonaria.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulo-7">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">7</span> <span>Mateo Salvatto: comunicación, solidaridad y negocios</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Con solo 24 años, Mateo Salvatto es un ejemplo vivo de que el éxito no tiene edad y puede llegar a cualquier emprendedor que sepa cómo explotar sus habilidades en los negocios.</p>
+              <p>El joven argentino creó una aplicación apenas terminó el colegio secundario, a los 17 años de edad. Háblalo es una app gratuita que utilizan más de 350 mil personas con problemas de comunicación alrededor del mundo. Pacientes con sordera, parálisis cerebral, afasia o trastorno del espectro autista encontraron en esa app una solución a muchos problemas. Por eso Háblalo fue traducido a 40 idiomas, se utiliza en 65 países y es la aplicación más inclusiva del mundo.</p>
+              <p>A los 17 años Salvatto no era un emprendedor. Solo era un adolescente fanático de la tecnología, que quería ayudar a su madre en su trabajo como intérprete y traductora de lenguaje de signos en Argentina. Pero el éxito de la aplicación despertó en él las habilidades de negocios que no conocía y rápidamente aprendió a monetizar su proyecto y hacerlo rentable.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Con un discurso convincente, Salvatto vendió sus servicios a empresas de primera línea como Samsung, Banco Santander, Nespresso, Remax y hasta la policía de Buenos Aires. Su éxito partió de un discurso muy convincente basado en las oportunidades económicas que podían tener las empresas al utilizar la aplicación que permitía la inclusión de un importante porcentaje de la comunidad.</p>
+              <p>Sin embargo, el joven no se quedó con eso y aprovechó la oportunidad para fundar Asteroid, la empresa que permitió gestionar a Háblalo y desarrollar nuevas aplicaciones inclusivas. Hoy es millonario por los ingresos que percibe de sus emprendimientos, además de sus roles como asesor, conferencista y ahora también escritor.</p>
+              <p>La organización británica One Young World, que todos los años elige a un emprendedor entre candidatos de 190 países, distinguió en 2023 a Salvatto como el emprendedor mundial del año.</p>
+              <blockquote class="cita">Mateo Salvatto es un joven que llegó al éxito antes de convertirse en emprendedor. Con solo 17 años creó la aplicación que lo hizo millonario y luego mostró habilidades en los negocios para seguir creciendo.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capitulo-8">
+      <div class="franja py-3">
+        <h2 class="container capitulo-titulo d-flex justify-content-center gap-3 mb-0"><span class="numero">8</span> <span>Conclusión</span></h2>
+      </div>
+      <div class="container py-5">
+        <div class="row justify-content-center g-4">
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Los prejuicios no sirven para analizar el mundo de los negocios, ni para predecir el éxito empresarial. Los emprendedores que se convirtieron en magnates multimillonarios provienen de lugares diversos, con historias distintas. Tampoco la edad es un condicionante, o el género que quizás lo fue en otras épocas.</p>
+              <p>Repasemos algunos ejemplos paradigmáticos. Walt Disney, un emblema de la cultura occidental en el siglo XX a partir de dibujos animados. También Andrew Carnegie, el obrero inmigrante que llegó a construir un imperio en Estados Unidos con sus inversiones en la industria del hierro y el acero durante el siglo XIX. Y Larry Page, el líder de la computación y programación, fundador de Google.</p>
+              <p>Analizamos a las mujeres que rompieron los estándares establecidos y los límites del patriarcado para imponerse como grandes empresarias. Martha Stewart convirtió su talento para los quehaceres hogareños en una industria prolífica a través de publicaciones editoriales y programas televisivos. La escritora británica J.K. Rowling pasó por la pobreza y la depresión hasta que el mundo conoció a Harry Potter.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5">
+            <div class="bloque h-100">
+              <p>Por último señalamos dos casos exitosos de emprendedores latinoamericanos que todavía dan que hablar por el mundo de los negocios, y tienen margen para crecer. El colombiano Simón Borrero revolucionó el concepto del delivery con la creación de la aplicación Rappi, que expandió sus servicios innovadores por toda la región. Y con solo 17 años, el argentino Simón Borrero se encontró con la oportunidad de desarrollar su negocio antes de pensar en sí mismo como emprendedor, y reaccionó con valentía e ingenio para dar el siguiente paso.</p>
+              <p>Y algo más que tienen en común estas personas es que todos obtuvieron su millón al crear algo. Disney creó películas inolvidables, J.K. Rowling creó un mundo mágico mediante sus libros, Martha creó una marca a partir de su imagen en las actividades del hogar, Page el motor de búsqueda más popular en el mundo, finalmente Borrero y Salvatto crearon una aplicación. Eso nos enseña que para emprender se debe de pensar en crear algo y venderlo por todo el mundo. Como dice Fredy Vega, CEO de Platzi:</p>
+              <blockquote class="cita">Crear no tiene nada que ver con ser bueno, solo tiene que ver con crear.</blockquote>
+              <p>La capacidad de innovar, la perseverancia y la visión para ver más allá de las circunstancias actuales son los verdaderos motores del éxito empresarial. Estas historias inspiradoras nos invitan a adoptar una mentalidad abierta y a reconocer el potencial ilimitado de la creatividad humana.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
