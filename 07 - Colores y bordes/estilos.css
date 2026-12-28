@@ -1,0 +1,128 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE COLORES Y BORDES
+   Objetivo: dar tipografía, tamaños y el agua del fondo. Los colores
+   y los bordes redondeados los pone Bootstrap desde el HTML.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   TIPOGRAFÍA
+   Letra a mano en los títulos y una sencilla para leer.
+   ------------------------------------------------------------------ */
+body {
+  background-color: #06283d;
+  color: #f1f7fa;
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.titulo,
+.capitulo-titulo,
+.indice,
+.numero {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+}
+
+.titulo {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.capitulo-titulo {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------------
+   PECERA
+   El canvas ocupa toda la ventana y se queda fijo detrás del contenido.
+   El degradado es el agua: más clara arriba y más oscura abajo.
+   ------------------------------------------------------------------ */
+#pecera {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#12708f, #0b4a68 45%, #06283d);
+}
+
+/* ------------------------------------------------------------------
+   BURBUJAS
+   El círculo y la orilla son clases de Bootstrap: rounded-circle y
+   border. Aquí solo va el brillo.
+   ------------------------------------------------------------------ */
+#burbujas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burbuja {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.85) 0 9%, rgba(190, 235, 250, 0.2) 24%);
+}
+
+.titulo,
+.capitulo-titulo,
+.lead {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* ------------------------------------------------------------------
+   ÍNDICE
+   Los cuadros numerados que llevan a cada capítulo.
+   ------------------------------------------------------------------ */
+.indice {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.indice:hover,
+.indice:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   CAPÍTULOS
+   Aquí solo van los tamaños: los colores y los bordes redondeados son
+   clases de Bootstrap en el HTML.
+   ------------------------------------------------------------------ */
+.numero {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+  line-height: 3rem;
+  text-align: center;
+}
+
+.columna-grande {
+  padding: 1rem;
+}
+
+.brote {
+  padding: 1.25rem;
+}
+
+/* Tercer nivel: columnas dentro de una columna ya anidada */
+.hoja {
+  padding: 1rem;
+}
+
+@media (min-width: 992px) {
+  .columna-grande,
+  .brote {
+    padding: 1.5rem;
+  }
+}

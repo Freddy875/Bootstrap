@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: COLORES Y BORDES DE BOOTSTRAP
+     Objetivo: usar los colores (primary, secondary, success, danger,
+     warning, info, light, dark y white) y los bordes redondeados de
+     Bootstrap, sobre un fondo animado que se mueve con el mouse.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agilidad emocional | Colores y bordes con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       PEZ DORADO
+       pez.js dibuja el pez en el canvas y crea las burbujas en el div:
+       cada una es un círculo de Bootstrap (rounded-circle y border).
+       ------------------------------------------------------------------ -->
+  <canvas id="pecera" aria-hidden="true"></canvas>
+  <div id="burbujas" aria-hidden="true"></div>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       min-vh-100 le da el alto de la pantalla, para dejar agua libre al pez.
+       ------------------------------------------------------------------ -->
+  <header class="container min-vh-100 d-flex flex-column justify-content-center py-5">
+    <div class="row">
+      <div class="col-12 col-md-8 col-lg-6">
+        <h1 class="titulo">Agilidad emocional</h1>
+        <p class="lead">Apuntes del libro de Susan David</p>
+        <p>Mueve el mouse y el pez te sigue. Haz clic en el agua para que suelte burbujas, y tócalas para reventarlas.</p>
+        <button class="btn btn-warning rounded-pill" id="pausa" type="button">Pausar animación</button>
+      </div>
+    </div>
+    <nav class="mt-5" aria-label="Índice de capítulos">
+      <div class="row g-2">
+        <div class="col"><a class="indice text-bg-warning rounded-start-4" href="#capitulo-1" aria-label="1. Introducción">1</a></div>
+        <div class="col"><a class="indice text-bg-primary" href="#capitulo-2" aria-label="2. Afronta tus emociones, incluso las negativas">2</a></div>
+        <div class="col"><a class="indice text-bg-success" href="#capitulo-3" aria-label="3. Salga de sus pensamientos para crear distancia y perspectiva">3</a></div>
+        <div class="col"><a class="indice text-bg-danger" href="#capitulo-4" aria-label="4. Camina hacia el porqué estableciendo objetivos de querer, no de tener">4</a></div>
+        <div class="col"><a class="indice text-bg-info rounded-end-4" href="#capitulo-5" aria-label="5. Conclusión">5</a></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container pb-5">
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         Cada capítulo usa un color afuera y otro adentro.
+         text-bg-primary, text-bg-success, etc. ponen el color de fondo y el
+         color de letra que se lee bien encima. white usa bg-white text-dark.
+
+         Bordes según el lugar de cada bloque:
+           rounded-start-4  izquierda     rounded-end-4     derecha
+           rounded-top-4    arriba        rounded-bottom-4  abajo
+           rounded-circle   números       rounded-0         sin redondear
+
+         Las filas anidadas son las mismas de la práctica 06: 4 + 8 y, dentro
+         de la columna de 8, otra row con sus propias 12 columnas.
+         ------------------------------------------------------------------ -->
+    <!-- Capítulo 1: warning afuera y dark adentro, con secondary en el tercer nivel -->
+    <section class="row g-4 mb-5" id="capitulo-1">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-warning">1</span>
+        <h2 class="capitulo-titulo">Introducción</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-warning">
+          <div class="row g-3">
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-top-4 text-bg-dark">El rasgo de carácter del que estoy más orgulloso, y probablemente también más afortunado de tener, es que soy increíblemente estable mentalmente. La vida puede arrojarnos un montón de adversidades, y aun así no se debe perder la perspectiva. Susan David acuñó un nombre para esta capacidad: agilidad emocional, que es la capacidad de observar y adaptar las emociones a lo que la situación requiere.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-dark">Susan David es psicóloga de Harvard e investigadora de largo plazo.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-dark">Al igual que yo, Fern el Jaguar, es una aprendiz de largo plazo.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-dark">Ayuda a las personas a alcanzar la plenitud y felicidad (por lo que comparte la mentalidad del Dr. Tim Sharp, el Dr. Feliz de la felicidad, y de Simón Cohen de plenitud).</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-dark">Condensó un libro sobre años de investigación, coaching, charlas y experiencias de consultoría.</p>
+            </div>
+            <div class="col-12">
+              <div class="brote rounded-0 text-bg-dark">
+                <p>Elaboró un proceso de 3 pasos, para ayudarnos a dejar que nuestras emociones apoyen nuestros resultados, en vez de que los dicten.</p>
+                <!-- Tercer nivel: otra fila anidada, 4 + 4 + 4 -->
+                <div class="row g-3">
+                  <div class="col-12 col-md-4">
+                    <p class="hoja h-100 mb-0 rounded-start-4 text-bg-secondary">1. Enfrenta tus verdaderos sentimientos, no ignores los incómodos.</p>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <p class="hoja h-100 mb-0 rounded-0 text-bg-secondary">2. Despréndete de las emociones para ver tus verdaderas opciones.</p>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <p class="hoja h-100 mb-0 rounded-end-4 text-bg-secondary">3. Utiliza tus valores fundamentales para establecer objetivos que reflejen tu verdadero yo.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-dark">Ese tercer consejo se relaciona con lo que dice Covey sobre escribir sobre tus valores e ideologías.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-dark">Nada en la vida sale como queremos, pero ¿qué pasaría si eso no fuera un gran problema? ¿Qué pasaría si de hecho fuera divertido?</p>
+            </div>
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-bottom-4 text-bg-dark">Otra idea que también comparte con Covey es sobre ser proactivo, de actuar en vez de reaccionar, como el ejemplo del taxi. Si quieres tomar un taxi y alguien te lo gana posiblemente te sientas frustrado, pero si eres proactivo asumirás las responsabilidades y aceptarás que no puedes cambiar el pasado. Así que actúa y pide otro taxi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 2: primary afuera y light adentro -->
+    <section class="row g-4 mb-5" id="capitulo-2">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-primary">2</span>
+        <h2 class="capitulo-titulo">Afronta tus emociones, incluso las negativas</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-primary">
+          <div class="row g-3">
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-top-4 text-bg-light">Susan David, al igual que yo, Fern el Jaguar, somos personas optimistas. Tendemos a tragarnos los malos sentimientos, a restarles importancia y a sonreír a pesar del dolor. Aunque este enfoque supera al drama, no es perfecto. El optimismo forzado no puede mantenerse, lo que significa que sólo es una solución temporal para un problema permanente.</p>
+            </div>
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">Susan cita como ejemplo el estudio longitudinal de Mills, donde investigadores estudiaron las fotografías de una fundación de mujeres, determinando quiénes sonreían genuinamente y quiénes lo fingían mediante el análisis de las expresiones faciales. Luego siguieron la vida de las mujeres durante décadas. El resultado es que las que sonreían de verdad tenían mejores relaciones, más control sobre sus emociones y un mayor nivel de satisfacción vital.</p>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Incluso las emociones negativas pueden tener consecuencias positivas, siempre que las afrontes directamente y saques conclusiones adecuadas. Así que no sonrías cuando no te apetezca. Solo porque tengas un día difícil en el trabajo no significa que la vida no sea buena en ese momento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 3: success afuera y white adentro -->
+    <section class="row g-4 mb-5" id="capitulo-3">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-success">3</span>
+        <h2 class="capitulo-titulo">Salga de sus pensamientos para crear distancia y perspectiva</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-success">
+          <div class="row g-3">
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-start-4 bg-white text-dark">Reconocer tus emociones a medida que ocurren es un precursor para decidir conscientemente cómo vas a manejarlas. Sin embargo, no es fácil: es un hábito que requiere práctica. La parte práctica, la capacitación que tendrás que ejercitar regularmente, es la atención plena. Aunque ser demasiado consciente puede ser un problema, darse cuenta de las emociones te permite salir y conseguir algo de espacio.</p>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-end-4 bg-white text-dark">Sobre ser consciente se refiere a esos momentos en los que analizamos demasiado nuestras emociones, y en la parte de dar espacio significa reconocer esas emociones sin juzgarlas, observar lo que sientes sin ser dominado por ello.</p>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-start-4 bg-white text-dark">Lo que también me recordó un consejo de Mark Manson en su libro El sutil arte de que te importe un carajo: si todas tus emociones importan, nada importa. Si dejas que todas tus emociones te dominen nunca serás feliz.</p>
+            </div>
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-end-4 bg-white text-dark">Ya sea una emoción, una sensación física, el comentario de un amigo o un acontecimiento exterior, cualquier cosa que puedas observar atentamente sin juzgarla te ayudará a actuar de forma más profunda. Un estudio en Harvard realizó un seguimiento de 16 personas antes y después de un curso de meditación de 8 semanas. Observaron cambios positivos y físicos en las regiones del cerebro relacionadas con la memoria, la gestión del estrés, la empatía y la identidad. Otras formas de desarrollar la atención plena son escribir un diario (recomendable el libro El método Bullet Journal), el ejercicio y los test de personalidad.</p>
+            </div>
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-bottom-4 bg-white text-dark">Si quieres ver el poder de las emociones identificadas, selecciona un objeto de tu casa; la próxima vez que estés enfadado lánzale ese enfado. Grítale a tu almohada. Además de reducir el enfado, te mostrará una perspectiva nueva, más lúdica, de tus sentimientos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 4: danger afuera y light adentro, con secondary en el tercer nivel -->
+    <section class="row g-4 mb-5" id="capitulo-4">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-danger">4</span>
+        <h2 class="capitulo-titulo">Camina hacia el porqué estableciendo objetivos de querer, no de tener</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-danger">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">Nuestros cerebros son máquinas poderosas de distorsión (recomendable el libro Mil cerebros). Obligados a forzar una historia de nuestra vida en una narrativa que funcione en todo momento, ajustan los hechos a la ficción para dar sentido al mundo y evitar que nos volvamos locos.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Todo lo anterior me recordó cómo Pamela Valdés, CEO de Musa y Beek, al contar cómo presentó su aplicación de Beek, una app de libros en español, a varios empresarios y fue rechazada, siempre se volvía a contar la historia de cómo sería si la hubieran aceptado, hasta que finalmente fue aceptada. Ese es el poder de las historias.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">Uno de los mayores errores mentales es el resultado de un fenómeno llamado contagio del comportamiento. La influencia social es lo que hace que sigamos ciertos comportamientos simplemente porque estamos cerca de alguien que hace lo mismo. Puede ser la proximidad física o la relación psicológica a través de los medios de comunicación.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Eso se relaciona con lo que dice Lowndes de que tendemos a relacionarnos mejor con las personas que comparten la misma ideología que nosotros. Y otra lectura, que se llama Razones para borrar tus redes sociales, sobre cómo a veces lo que vemos en redes puede hacer que reduzcamos nuestros niveles de empatía.</p>
+            </div>
+            <div class="col-12">
+              <div class="brote rounded-0 text-bg-light">
+                <p>Se habla mucho sobre la fijación de objetivos, pero se asume que los objetivos que elegimos reflejan lo que realmente queremos. David distingue los objetivos que tenemos y los que queremos.</p>
+                <!-- Tercer nivel: otra fila anidada, 6 + 6 -->
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <p class="hoja h-100 mb-0 rounded-start-4 text-bg-secondary">Los objetivos de “tener que” son los que marcan los demás en forma de presión, por ejemplo, si tu médico te dice que tienes que perder peso.</p>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <p class="hoja h-100 mb-0 rounded-end-4 text-bg-secondary">Los objetivos de querer son los que uno se fija por convicción y tras una curiosa reflexión sobre sus verdaderos valores.</p>
+                  </div>
+                </div>
+                <p class="mt-3 mb-0">Un ejercicio para aclarar los objetivos que quieres alcanzar es escribir una carta a tu futuro yo. Dile a la persona que quieres ser dentro de 5, 10 o 15 años quién eres ahora y surgirá un camino.</p>
+              </div>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">Nuevamente esto se relaciona con lo que dice Covey sobre establecer objetivos y establecer tus valores fundamentales, y en pensar en qué dirían en tu funeral si murieras el día de hoy.</p>
+            </div>
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Otro ejemplo es el test del epitafio de Tim Ferriss, que dice: cuando se presenta una oportunidad, considera la pregunta de si serías feliz si tu epitafio tuviera algo que ver con ese proyecto. Si la respuesta es no, probablemente significa que no es muy importante para ti. Pensar en tu epitafio, por más extraño que suene, es una buena forma de cortar con todo el ruido y obligarse a mirar tu trabajo desde una perspectiva ampliada, donde se puede ver lo que realmente importa.</p>
+            </div>
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-bottom-4 text-bg-light">Al igual que aparecerse y salir ayuda a adaptarse emocionalmente a las circunstancias siempre cambiantes, aclarar los objetivos deseados y contrastarlos con las acciones ayuda a dirigir el rumbo a pesar de la incertidumbre de la vida; en eso consiste la agilidad emocional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 5: info afuera y dark adentro -->
+    <section class="row g-4" id="capitulo-5">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-info">5</span>
+        <h2 class="capitulo-titulo">Conclusión</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-info">
+          <div class="row g-3">
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-4 text-bg-dark">El futuro es incierto, lo que nos causa problemas imaginarios, pero problemas al fin y al cabo. Problemas a los que hay que hacer frente. Eso también se relaciona con la frase de Covey sobre que el problema no es el problema en sí, sino tu reacción ante él.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="pez.js"></script>
+</body>
+</html>
