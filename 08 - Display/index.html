@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: DISPLAY
+     Objetivo: usar las clases d-none, d-flex, d-block y d-inline-block
+     de Bootstrap. Con un breakpoint (d-md-block) el cambio empieza
+     desde ese tamaño de pantalla.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sal | Display con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       SAL
+       sal.js dibuja aquí los granos que caen y la sal que se acumula.
+       ------------------------------------------------------------------ -->
+  <canvas id="granos" aria-hidden="true"></canvas>
+  <canvas id="monton" aria-hidden="true"></canvas>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       d-flex: pone el título y el salero en la misma línea.
+       d-block: un span es inline; así el subtítulo baja a su propia línea.
+       d-none d-md-block: el salero grande se oculta en celular y aparece
+       desde tableta. El chico hace lo contrario: d-block d-md-none.
+       ------------------------------------------------------------------ -->
+  <header class="container min-vh-100 d-flex align-items-center justify-content-between gap-4 py-5">
+    <div>
+      <img class="salero d-block d-md-none mb-4" src="salero.svg" alt="">
+      <h1 class="titulo">Sal
+        <span class="subtitulo d-block">Historia de la única piedra comestible</span>
+      </h1>
+      <p class="lead mt-3">Apuntes del libro de Mark Kurlansky</p>
+      <p>Pasa el mouse por la sal que se junta abajo para barrerla.</p>
+
+      <!-- d-inline-block: los cuadros van en línea, pero con ancho y alto -->
+      <nav class="mb-4" aria-label="Índice de capítulos">
+        <a class="cuadro d-inline-block" href="#capitulo-1" aria-label="1. Introducción">1</a>
+        <a class="cuadro d-inline-block" href="#capitulo-2" aria-label="2. Los celtas eran un pueblo muy rico, pero pocos saben que su éxito se basaba en la sal">2</a>
+        <a class="cuadro d-inline-block" href="#capitulo-3" aria-label="3. Al restringir el comercio y atacar sus salinas, Gran Bretaña desencadenó la guerra revolucionaria americana">3</a>
+        <a class="cuadro d-inline-block" href="#capitulo-4" aria-label="4. La extracción de salmuera provocó el hundimiento de viviendas y el hundimiento de las vías férreas, pero el impuesto sobre los daños resultantes sólo potenció a los grandes actores">4</a>
+        <a class="cuadro d-inline-block" href="#capitulo-5" aria-label="5. Conclusión">5</a>
+      </nav>
+
+      <button class="btn btn-outline-light" id="pausa" type="button">Pausar animación</button>
+    </div>
+    <img class="salero d-none d-md-block" src="salero.svg" alt="">
+  </header>
+
+  <main class="container">
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         d-flex flex-column: título arriba y texto abajo en celular.
+         flex-lg-row: título a la izquierda y texto a la derecha.
+         El número y el título también van juntos con d-flex.
+         ------------------------------------------------------------------ -->
+    <section class="d-flex flex-column flex-lg-row gap-4 gap-lg-5 mb-5" id="capitulo-1">
+      <div class="col-lg-4 d-flex align-items-start gap-3">
+        <span class="cuadro d-inline-block">1</span>
+        <h2 class="capitulo-titulo">Introducción</h2>
+      </div>
+      <div class="d-flex flex-column flex-grow-1 gap-3">
+        <p class="bloque d-block mb-0">Pocas personas se dan cuenta de que cuando regamos generosamente nuestras palomitas con sal, estamos consumiendo dos compuestos volátiles y peligrosos. Por supuesto, esto sólo ocurre cuando estos elementos, sodio y cloro, están solos. Juntos forman el cloruro de sodio —la sal de mesa—, uno de los componentes esenciales de la vida humana.</p>
+        <p class="bloque d-block mb-0">El papel vital de este mineral no solo se limita a la química de nuestro cuerpo, sino que se extiende a lo largo de la historia de la humanidad. La sal fue el primer bien de comercio internacional y un bien tan preciado que se utilizaba como una antigua forma de moneda. Cuando la descubrimos como medio para preservar nuestros alimentos del deterioro, la deseamos aún más.</p>
+        <p class="bloque d-block mb-0">Puede que este libro no te cambie la vida, pero la próxima vez que estés en una cena y tomes un salero, dale sabor a las cosas con tus conocimientos.</p>
+      </div>
+    </section>
+
+    <section class="d-flex flex-column flex-lg-row gap-4 gap-lg-5 mb-5" id="capitulo-2">
+      <div class="col-lg-4 d-flex align-items-start gap-3">
+        <span class="cuadro d-inline-block">2</span>
+        <h2 class="capitulo-titulo">Los celtas eran un pueblo muy rico, pero pocos saben que su éxito se basaba en la sal</h2>
+      </div>
+      <div class="d-flex flex-column flex-grow-1 gap-3">
+        <p class="bloque d-block mb-0">Hace muchos años se encontró en una mina de montañas, cerca de la frontera con Austria, un cuerpo perfectamente conservado, salado como un bacalao. Descansando cerca de la ciudad de Salzburgo, que se traduce como castillo de sal, el cuerpo fue vestido de forma vistosa y se identificó como un antiguo minero de la sal, que databa de alrededor del año 400 a.C. Este cadáver bien conservado demostró posteriormente ser un antiguo celta.</p>
+        <p class="bloque d-block mb-0">Los historiadores griegos y romanos, que derivan su nombre de la palabra griega “hal”, que significa sal, describen a los celtas como hombres enormes y aterradores vestidos con telas brillantes. Dado que los guardianes de su cultura, los druidas, no guardaban registros escritos, sabemos poco sobre ellos. Pero sí sabemos que prosperaban con la sal.</p>
+        <p class="bloque d-block mb-0">En la época del minero salado, el territorio celta abarcaba enormes zonas europeas. Los celtas se enriquecieron mucho con el comercio de sal y sus productos salados, incluido el jamón curado en sal.</p>
+        <p class="bloque d-block mb-0">También fueron responsables de desarrollar técnicas innovadoras para la extracción del preciado mineral. Por ejemplo, descubrieron la ventaja de utilizar herramientas mineras de bronce en lugar de las de hierro. ¿Quién iba a pensar que el bronce no se oxida? Los celtas, por lo visto.</p>
+        <p class="bloque d-block mb-0">Por desgracia, a pesar de su éxito como innovadores, astutos comerciantes, ingenieros y formidables guerreros, su tiempo en la historia siguió su curso y finalmente fueron dominados por las fuerzas romanas de Julio César en el año 50 a.C.</p>
+      </div>
+    </section>
+
+    <section class="d-flex flex-column flex-lg-row gap-4 gap-lg-5 mb-5" id="capitulo-3">
+      <div class="col-lg-4 d-flex align-items-start gap-3">
+        <span class="cuadro d-inline-block">3</span>
+        <h2 class="capitulo-titulo">Al restringir el comercio y atacar sus salinas, Gran Bretaña desencadenó la guerra revolucionaria americana</h2>
+      </div>
+      <div class="d-flex flex-column flex-grow-1 gap-3">
+        <p class="bloque d-block mb-0">Tras la caída del imperio romano, Venecia y Génova siguieron siendo influyentes en el negocio de la sal. Con el tiempo, surgieron nuevas rutas comerciales hacia la India y el nuevo mundo.</p>
+        <p class="bloque d-block mb-0">Sin embargo, como entre los primeros colonos de América había pescadores autosuficientes, empezaron a depender cada vez menos del comercio de sal. Comenzaron a cosecharla por sí mismos. Por supuesto, los británicos no querían colonos autosuficientes. Para ello abarataron la sal británica en un esfuerzo por perjudicar a los negocios locales. También surgieron aumentos en impuestos de sal e impulsaron los aranceles punitivos para controlar aún más el mercado. Las discusiones se convirtieron en conflictos que finalmente estallaron en la guerra revolucionaria americana en 1775.</p>
+        <p class="bloque d-block mb-0">Para debilitar aún más a los rebeldes, Gran Bretaña cortó por completo las exportaciones de sal a las colonias. Al final los colonos se impusieron. América fue reconocida como nación independiente en 1783, pero todo empezó con la sal.</p>
+        <p class="bloque d-block mb-0">La sal siguió desempeñando un papel en los jóvenes Estados Unidos. A pesar de haber reconocido la independencia de los colonos, Gran Bretaña restringió inicialmente el comercio estadounidense. Esto inspiró un nuevo conflicto, en el que los británicos intentaron destruir todas las salinas recién creadas en América. Pero los colonos eran astutos. Habían construido salinas y canales encubiertos para facilitar el transporte de sal.</p>
+        <p class="bloque d-block mb-0">Una vez finalizada la guerra en 1815, las ciudades construidas cerca de las salinas se convirtieron en focos de prosperidad y crecimiento.</p>
+      </div>
+    </section>
+
+    <section class="d-flex flex-column flex-lg-row gap-4 gap-lg-5 mb-5" id="capitulo-4">
+      <div class="col-lg-4 d-flex align-items-start gap-3">
+        <span class="cuadro d-inline-block">4</span>
+        <h2 class="capitulo-titulo">La extracción de salmuera provocó el hundimiento de viviendas y el hundimiento de las vías férreas, pero el impuesto sobre los daños resultantes sólo potenció a los grandes actores</h2>
+      </div>
+      <div class="d-flex flex-column flex-grow-1 gap-3">
+        <p class="bloque d-block mb-0">Cheshire, en el noroeste de Inglaterra, ya cosechaba sal en los manantiales de salmuera antes de la conquista romana. Siglos más tarde, este tipo particular de sal se convirtió en la sal de Liverpool, un manjar único.</p>
+        <p class="bloque d-block mb-0">Este prestigio creó un auge en la industria regional, pero la excesiva extracción y transporte de la misma que se produjo tuvo un impacto adverso en el medio ambiente. En 1880, cerca del 90% de toda la sal británica procedía del condado de Cheshire.</p>
+        <p class="bloque d-block mb-0">El aire de Cheshire estaba constantemente negro por el humo del carbón. Aparecieron enormes sumideros que se tragaron secciones enteras de la ciudad. Los prados y los pastos desaparecieron del paisaje. Hacia finales del siglo XVIII un lago de más de 100 acres surgió de repente cerca de Northwich. El hundimiento que provocó causó estragos en las líneas del ferrocarril y los puentes. Las tuberías de agua, alcantarillado y tuberías de gas se rompieron continuamente.</p>
+        <p class="bloque d-block mb-0">En 1891, Cheshire creó un impuesto fijo destinado a compensar todo el daño que la industria de la sal había generado. Este impuesto paralizó a muchos de los pequeños productores, obligándolos a abandonar el negocio, mientras que las grandes empresas que podían permitírselo empezaron a dominar.</p>
+        <p class="bloque d-block mb-0">Los campeones históricos de la industria, como Francia y Gran Bretaña, se fueron quedando atrás poco a poco, a medida que los actores más industriales, como Estados Unidos, Alemania y China, se convertían en los nuevos líderes del mercado, que siguen siendo hoy en día.</p>
+      </div>
+    </section>
+
+    <section class="d-flex flex-column flex-lg-row gap-4 gap-lg-5 mb-5" id="capitulo-5">
+      <div class="col-lg-4 d-flex align-items-start gap-3">
+        <span class="cuadro d-inline-block">5</span>
+        <h2 class="capitulo-titulo">Conclusión</h2>
+      </div>
+      <div class="d-flex flex-column flex-grow-1 gap-3">
+        <p class="bloque d-block mb-0">Mark Kurlansky hace un gran trabajo en aderezar lo que podría ser una narración aburrida sobre un producto común y corriente, convirtiéndolo en una lectura deliciosa.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="sal.js"></script>
+</body>
+</html>

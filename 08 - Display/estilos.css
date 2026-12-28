@@ -1,0 +1,137 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE DISPLAY
+   Objetivo: dar color y tipografía. Los display (none, flex, block e
+   inline-block) son clases de Bootstrap en el HTML.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   PALETA DE COLORES
+   Tomada de la portada: negro, blanco y grises de mármol. El rojo solo
+   aparece al barrer la sal.
+   ------------------------------------------------------------------ */
+:root {
+  --negro: #0b0b0b;
+  --blanco: #ffffff;
+  --marmol: #dcdcdc;
+  --rojo: #a3121c;
+}
+
+/* ------------------------------------------------------------------
+   BASE
+   sal.js agrega la clase barrida al body cuando se quita la sal. El
+   espacio de abajo evita que el montón tape el final del texto.
+   ------------------------------------------------------------------ */
+body {
+  padding-bottom: 8rem;
+  background-color: var(--negro);
+  color: var(--blanco);
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.7;
+  transition: background-color 0.5s;
+}
+
+body.barrida {
+  background-color: var(--rojo);
+}
+
+/* ------------------------------------------------------------------
+   TIPOGRAFÍA
+   Letra a mano en los títulos y una sencilla para leer.
+   ------------------------------------------------------------------ */
+.titulo,
+.capitulo-titulo,
+.cuadro {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+}
+
+.titulo {
+  font-size: clamp(7rem, 22vw, 17rem);
+  line-height: 0.85;
+}
+
+.subtitulo {
+  margin-top: 1.5rem;
+  color: var(--marmol);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.capitulo-titulo {
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.2;
+}
+
+/* ------------------------------------------------------------------
+   SAL
+   Los granos van detrás del texto y el montón adelante. Con
+   pointer-events: none se puede hacer clic a través de los dos.
+   ------------------------------------------------------------------ */
+#granos,
+#monton {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#granos {
+  z-index: -1;
+}
+
+#monton {
+  z-index: 2;
+}
+
+/* ------------------------------------------------------------------
+   SALERO
+   Se agita con una animación corta; en pausa se detiene.
+   ------------------------------------------------------------------ */
+.salero {
+  width: clamp(9rem, 28vw, 22rem);
+  animation: agitar 0.9s ease-in-out infinite alternate;
+}
+
+.en-pausa .salero {
+  animation-play-state: paused;
+}
+
+@keyframes agitar {
+  from { transform: rotate(-3deg) translateY(-4px); }
+  to { transform: rotate(4deg) translateY(6px); }
+}
+
+/* ------------------------------------------------------------------
+   CUADROS NUMERADOS
+   Un enlace es inline y no respeta width ni height. Con d-inline-block
+   en el HTML ya se le puede dar tamaño y sigue en la misma línea.
+   ------------------------------------------------------------------ */
+.cuadro {
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  background-color: var(--blanco);
+  border-radius: 0.375rem;
+  color: var(--negro);
+  font-size: 1.75rem;
+  line-height: 3.25rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+a.cuadro:hover,
+a.cuadro:focus-visible {
+  outline: 3px solid var(--marmol);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+   BLOQUES DE TEXTO
+   Son transparentes para que también cambien cuando el fondo es rojo.
+   ------------------------------------------------------------------ */
+.bloque {
+  padding: 1.25rem 1.5rem;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.5rem;
+}
