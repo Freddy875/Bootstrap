@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: EMBEBIDOS
+     Objetivo: insertar contenido de otro sitio con iframe y usar ratio
+     de Bootstrap para que conserve su proporción en cualquier pantalla.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ellos preguntan, tú respondes | Embebidos con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       flex-column apila en celular; flex-md-row los pone lado a lado.
+       ------------------------------------------------------------------ -->
+  <header class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 py-5">
+    <div>
+      <h1 class="titulo">Ellos preguntan, tú respondes</h1>
+      <p class="lead">Un enfoque revolucionario para las ventas entrantes, el marketing de contenidos y el consumidor digital actual</p>
+      <p>Apuntes del libro de Marcus Sheridan</p>
+    </div>
+    <img class="globos" src="globos.svg" alt="">
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       ÍNDICE
+       Una etiqueta por capítulo, con su número y su título, más la del
+       video. Van 1 por fila en celular, 2 en tableta y 3 en computadora.
+       ------------------------------------------------------------------ -->
+  <nav class="container pb-5" aria-label="Índice de capítulos">
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4"><a class="indice d-block h-100 text-bg-primary" href="#capitulo-1">1. Introducción</a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a class="indice d-block h-100 text-bg-success" href="#capitulo-2">2. Para conectar con los consumidores, las empresas deben encontrar y resolver sus miedos</a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a class="indice d-block h-100 text-bg-warning" href="#capitulo-3">3. Las empresas deben centrarse en cuatro aspectos concretos en el proceso de creación de contenidos</a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a class="indice d-block h-100 text-bg-danger" href="#capitulo-4">4. Los contenidos educativos atraen a los consumidores</a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a class="indice d-block h-100 text-bg-info" href="#capitulo-5">5. Conclusión</a></div>
+      <div class="col-12 col-md-6 col-lg-4"><a class="indice d-block h-100 text-bg-secondary" href="#video">Video del episodio</a></div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         Cada capítulo es una conversación. La pregunta ocupa 7 columnas a la
+         izquierda y la respuesta 9 a la derecha: 3 vacías (offset) + 9 = 12.
+         La pregunta lleva un color de Bootstrap distinto por capítulo, el
+         mismo de su número en el índice; las respuestas usan text-bg-dark.
+         ------------------------------------------------------------------ -->
+    <section class="row gy-5 mb-5 pb-4" id="capitulo-1">
+      <div class="col-11 col-lg-7">
+        <h2 class="globo pregunta text-bg-primary capitulo-titulo mb-0">1. Introducción</h2>
+      </div>
+      <div class="col-11 offset-1 col-lg-9 offset-lg-3">
+        <div class="globo respuesta text-bg-dark">
+          <p>En un mundo de empresas digitales, monopolios de mercado y consumidores acelerados, cada vez es más difícil destacar entre los demás. Llegar a los anuncios digitales, a los anuncios de televisión o a los gritos en la radio no es nada nuevo bajo el sol.</p>
+          <p>Además, las investigaciones sugieren que estas estrategias se están volviendo ineficaces e incluso son molestas para los consumidores. Al fin y al cabo, ¿quién quiere oír hablar de tus productos cuando está intentando reproducir una canción o ver la historia de Instagram de alguien?</p>
+          <p>Está más claro que nunca que el comportamiento de los consumidores está cambiando. Tienen acceso a múltiples fuentes de suministro, por lo que sus expectativas crecen constantemente. Con una competencia de mercado tan intensa, las empresas tienen que ser creativas con sus estrategias de venta.</p>
+          <p><em>They Ask You Answer</em> interviene para ayudar a los empresarios y vendedores a adaptarse a estos cambios adoptando la filosofía que sitúa a los consumidores en el centro de su negocio. Este innovador enfoque se estructura en una serie de valiosas lecciones.</p>
+          <p>Entre ellas, aquí están tres de mis favoritas:</p>
+          <ol>
+            <li>Los consumidores se comprometen cuando se abordan sus temores.</li>
+            <li>Hay cuatro factores que hay que tener en cuenta a la hora de crear contenidos.</li>
+            <li>Eduque a sus consumidores para que acudan a su empresa.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="row gy-5 mb-5 pb-4" id="capitulo-2">
+      <div class="col-11 col-lg-7">
+        <h2 class="globo pregunta text-bg-success capitulo-titulo mb-0">2. Para conectar con los consumidores, las empresas deben encontrar y resolver sus miedos</h2>
+      </div>
+      <div class="col-11 offset-1 col-lg-9 offset-lg-3">
+        <div class="globo respuesta text-bg-dark">
+          <p>En el entorno empresarial actual, conocer a su público es el billete ganador. ¿Por qué? Porque los clientes no quieren perder tiempo buscando soluciones, sino que quieren que la solución venga a ellos.</p>
+          <p>Además, esperan que adivines cuáles son sus miedos.</p>
+          <p>Hoy en día, el 70% de los clientes toman la decisión de compra antes de ponerse en contacto con la empresa. Este porcentaje tan elevado llama la atención sobre una realidad contundente: los consumidores tienen acceso a un mar de información y no necesitan ser convencidos para comprar.</p>
+          <p>Las reseñas, los vídeos explicativos y el contenido de su sitio web ya son suficientes. Además, la decisión de compra se basa en la necesidad. <strong>Por lo tanto, lo que le queda a la empresa es abordar lo que podría salir mal. Solucionar los miedos aumentará las ventas.</strong></p>
+          <p>Para ello, dé prioridad a los contenidos informativos. Los temores que quieres abordar son:</p>
+          <ul>
+            <li>¿Es la talla adecuada?</li>
+            <li>¿Se enviará a tiempo?</li>
+            <li>¿Cuáles son los costes de mantenimiento?</li>
+            <li>¿Vale la pena el dinero?</li>
+          </ul>
+          <p>Asegure a los clientes que no les están estafando.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row gy-5 mb-5 pb-4" id="capitulo-3">
+      <div class="col-11 col-lg-7">
+        <h2 class="globo pregunta text-bg-warning capitulo-titulo mb-0">3. Las empresas deben centrarse en cuatro aspectos concretos en el proceso de creación de contenidos</h2>
+      </div>
+      <div class="col-11 offset-1 col-lg-9 offset-lg-3">
+        <div class="globo respuesta text-bg-dark">
+          <p>El primer factor y el más determinante para cualquier cliente potencial es el <strong>precio</strong>. La gente tiene presupuestos limitados para ciertos artículos, así que lo mejor es fijar un precio conveniente para ambas partes. Asegúrese de que el coste refleje una verdadera relación calidad-precio.</p>
+          <p>El segundo factor es la <strong>honestidad</strong>. La mayoría de las personas prefieren pagar un poco más en un sitio web seguro antes que comprar en una fuente poco fiable. Muestre los pros y los contras de sus productos y escriba descripciones objetivas.</p>
+          <p>Utilice la <strong>comparación</strong> a su favor. Compare uno de sus productos con el de la competencia destacando aquello que los diferencia. A la gente le encanta hacer buenos tratos, así que si puede demostrar que sus artículos realmente son mejores, usted gana.</p>
+          <p>El último aspecto son las <strong>reseñas</strong>. Permita que los clientes tomen decisiones basándose en recomendaciones de otros como ellos. Es mucho más probable que alguien compre si otra persona con la que se identifica también lo hizo.</p>
+          <p>Sea sincero con sus productos y permita tanto las buenas como las malas críticas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="row gy-5 mb-5 pb-4" id="capitulo-4">
+      <div class="col-11 col-lg-7">
+        <h2 class="globo pregunta text-bg-danger capitulo-titulo mb-0">4. Los contenidos educativos atraen a los consumidores</h2>
+      </div>
+      <div class="col-11 offset-1 col-lg-9 offset-lg-3">
+        <div class="globo respuesta text-bg-dark">
+          <p>Según Backlinko, el 14% de las búsquedas en Google son preguntas. Este hecho puede convertirse fácilmente en una gran oportunidad para un sitio web. En lugar de dejar que usuarios o competidores respondan esas consultas, su empresa puede asumir esa misión.</p>
+          <p>Una empresa que no solo se centra en vender, sino que también ofrece información útil para su público, atrae la atención de más personas. Además, mientras educa al público, puede presentar sus productos como soluciones a los problemas tratados.</p>
+          <p>A los consumidores les gustan las fuentes fiables y las soluciones cómodas. <strong>Al integrar contenido educativo en su plataforma de venta, puede aumentar el tráfico, las ventas y el reconocimiento de marca.</strong></p>
+          <p>Por lo tanto, procure incluir contenidos educativos en su sitio web para aprovechar estas ventajas.</p>
+          <p>Puede hacerlo así:</p>
+          <ol>
+            <li>Utilice herramientas y extensiones para detectar las mayores dudas, lagunas y problemas de su sector.</li>
+            <li>Identifique las preguntas frecuentes que hacen sus clientes potenciales.</li>
+            <li>Cree contenido educativo y promocional que responda a esas inquietudes.</li>
+            <li>Contrate especialistas o hágalo usted mismo si domina el tema.</li>
+            <li>Convierta su web en una fuente confiable antes que en solo un catálogo de ventas.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="row gy-5" id="capitulo-5">
+      <div class="col-11 col-lg-7">
+        <h2 class="globo pregunta text-bg-info capitulo-titulo mb-0">5. Conclusión</h2>
+      </div>
+      <div class="col-11 offset-1 col-lg-9 offset-lg-3">
+        <div class="globo respuesta text-bg-dark">
+          <p>El libro es una guía de referencia para quienes desean intensificar sus estrategias de marketing digital. Abarca aspectos esenciales para triunfar en el entorno online nutriendo a los clientes con información útil.</p>
+          <p>Los valiosos consejos de Sheridan enriquecen la perspectiva del lector en materia de ventas entrantes, marketing educativo y audiencias digitales.</p>
+          <p>Aplicar las estrategias sugeridas reduce el desperdicio de dinero, tiempo y energía creativa, permitiendo un uso más eficiente de los recursos.</p>
+          <p>La metodología <strong>They Ask, You Answer</strong> impulsa una mentalidad de crecimiento y fomenta un enfoque más rentable del marketing de contenidos.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ------------------------------------------------------------------
+       EMBEBIDO
+       ratio hace que el iframe ocupe todo el ancho de su columna y
+       ratio-16x9 calcula el alto, por eso ya no lleva width ni height.
+       También existen ratio-1x1, ratio-4x3 y ratio-21x9.
+       ------------------------------------------------------------------ -->
+  <section class="text-bg-secondary py-5" id="video">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 offset-lg-1">
+          <h2 class="capitulo-titulo mb-3">Video del episodio</h2>
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden text-bg-dark">
+            <iframe
+              src="https://www.youtube.com/embed/gDbeKWGDwmM?si=XSZfgS_tvaCWMGhI"
+              title="Episodio 109: Ellos preguntan, tú respondes, de Marcus Sheridan"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <!-- Por si el video no carga, por ejemplo al abrir el archivo con doble clic -->
+          <a class="btn btn-light mt-3" href="https://youtu.be/gDbeKWGDwmM">Ver el video en YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

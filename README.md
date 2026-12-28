@@ -12,6 +12,7 @@ Este es un proyecto de práctica: estamos aprendiendo a usar [Bootstrap](https:/
 - `06 - Columnas anidadas/`: los apuntes de "Las empresas sociales", de Muhammad Yunus, con filas dentro de columnas (hasta tres niveles), los colores de Bootstrap y bordes redondeados.
 - `07 - Colores y bordes/`: los apuntes de "Agilidad emocional", de Susan David, con los colores (`text-bg-*`) y bordes (`rounded-*`) de Bootstrap. El fondo es un pez dorado animado que sigue al mouse y suelta burbujas.
 - `08 - Display/`: los apuntes de "Sal", de Mark Kurlansky, con `d-none`, `d-flex`, `d-block` y `d-inline-block`. Cae sal que se acumula abajo; al barrerla con el mouse, el fondo cambia a rojo.
+- `09 - Embebidos/`: los apuntes de "Ellos preguntan, tú respondes", de Marcus Sheridan, en forma de conversación, con contenido embebido que conserva su proporción (`ratio`).
 
 ## Cómo verlo
 
@@ -60,6 +61,11 @@ Bootstrap no está incluido en el repositorio, así que primero hay que descarga
    ├── estilos.css
    ├── sal.js
    ├── salero.svg
+   └── favicon.svg
+   09 - Embebidos/
+   ├── index.html
+   ├── estilos.css
+   ├── globos.svg
    └── favicon.svg
    bootstrap-5.3.9-dist/
    └── bootstrap-5.3.9-dist/

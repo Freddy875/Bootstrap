@@ -1,0 +1,94 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE EMBEBIDOS
+   Objetivo: dar tipografía y la forma de los globos. Los colores y el
+   tamaño del video los ponen las clases de Bootstrap.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   TIPOGRAFÍA
+   Letra a mano en los títulos y una sencilla para leer.
+   ------------------------------------------------------------------ */
+body {
+  background-color: #eeeced; /* gris de la portada */
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.titulo,
+.capitulo-titulo,
+.indice {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  text-wrap: balance;
+}
+
+.titulo {
+  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+  line-height: 1;
+}
+
+.capitulo-titulo {
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+}
+
+/* ------------------------------------------------------------------
+   BANNER E ÍNDICE
+   ------------------------------------------------------------------ */
+.globos {
+  width: clamp(13rem, 32vw, 25rem);
+}
+
+.indice {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.indice:hover,
+.indice:focus-visible {
+  outline: 3px solid #212529;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   GLOBOS DE LA CONVERSACIÓN
+   ::after dibuja el pico: a la izquierda en la pregunta y a la derecha
+   en la respuesta. inherit le pone el mismo color que su globo, que es
+   una clase de Bootstrap en el HTML.
+   ------------------------------------------------------------------ */
+.globo {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+}
+
+.globo::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 1.75rem;
+  height: 1.5rem;
+  background-color: inherit;
+}
+
+.globo > :last-child {
+  margin-bottom: 0;
+}
+
+.pregunta::after {
+  left: 2rem;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.respuesta::after {
+  right: 2rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+@media (min-width: 992px) {
+  .globo {
+    padding: 2rem 2.25rem;
+  }
+}
