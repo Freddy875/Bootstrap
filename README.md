@@ -13,6 +13,7 @@ Este es un proyecto de práctica: estamos aprendiendo a usar [Bootstrap](https:/
 - `07 - Colores y bordes/`: los apuntes de "Agilidad emocional", de Susan David, con los colores (`text-bg-*`) y bordes (`rounded-*`) de Bootstrap. El fondo es un pez dorado animado que sigue al mouse y suelta burbujas.
 - `08 - Display/`: los apuntes de "Sal", de Mark Kurlansky, con `d-none`, `d-flex`, `d-block` y `d-inline-block`. Cae sal que se acumula abajo; al barrerla con el mouse, el fondo cambia a rojo.
 - `09 - Embebidos/`: los apuntes de "Ellos preguntan, tú respondes", de Marcus Sheridan, en forma de conversación, con contenido embebido que conserva su proporción (`ratio`).
+- `10 - Posiciones y tamaños/`: los apuntes de "Hábitos atómicos", de James Clear, con las clases de posición (`position-relative`, `absolute`, `sticky` y `fixed`) y de tamaño (`w-*`, `h-*` y `min-vh-100`). El fondo tiene 365 puntos que se llenan al avanzar en la lectura.
 
 ## Cómo verlo
 
@@ -66,6 +67,12 @@ Bootstrap no está incluido en el repositorio, así que primero hay que descarga
    ├── index.html
    ├── estilos.css
    ├── globos.svg
+   └── favicon.svg
+   10 - Posiciones y tamaños/
+   ├── index.html
+   ├── estilos.css
+   ├── puntos.js
+   ├── circulo.svg
    └── favicon.svg
    bootstrap-5.3.9-dist/
    └── bootstrap-5.3.9-dist/

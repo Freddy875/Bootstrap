@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: POSICIONES Y TAMAÑOS
+     Objetivo: colocar elementos con las clases de posición de Bootstrap
+     (relative, absolute, sticky y fixed) y darles medida con las de
+     tamaño (w-*, h-*, vw-100 y min-vh-100).
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hábitos atómicos | Posiciones y tamaños con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       FONDO
+       position-fixed lo deja quieto mientras la página se mueve y z-n1 lo
+       manda atrás. El círculo se centra con top-50, start-50 y
+       translate-middle. puntos.js dibuja los puntos azules.
+       ------------------------------------------------------------------ -->
+  <canvas class="position-fixed top-0 start-0 w-100 h-100 z-n1" id="puntos" aria-hidden="true"></canvas>
+  <img class="circulo position-fixed top-50 start-50 translate-middle z-n1" src="circulo.svg" alt="">
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       min-vh-100 ocupa por lo menos el alto de la pantalla. La órbita es
+       position-relative, así que cada emoji (position-absolute) se acomoda
+       respecto a ella: top-0, top-50 y top-100 con start-0, 50 y 100.
+       ------------------------------------------------------------------ -->
+  <header class="min-vh-100 position-relative" id="inicio">
+    <div class="orbita position-absolute top-50 start-50 translate-middle">
+      <div class="position-absolute top-50 start-50 translate-middle w-50 text-center text-white">
+        <h1 class="titulo">Hábitos atómicos</h1>
+        <p class="mb-0">Apuntes del libro de James Clear</p>
+      </div>
+      <span class="emoji position-absolute top-0 start-0 translate-middle" aria-hidden="true">🌱</span>
+      <span class="emoji position-absolute top-0 start-50 translate-middle" aria-hidden="true">📚</span>
+      <span class="emoji position-absolute top-0 start-100 translate-middle" aria-hidden="true">⏰</span>
+      <span class="emoji position-absolute top-50 start-0 translate-middle" aria-hidden="true">💧</span>
+      <span class="emoji position-absolute top-50 start-100 translate-middle" aria-hidden="true">🏃</span>
+      <span class="emoji position-absolute top-100 start-0 translate-middle" aria-hidden="true">😴</span>
+      <span class="emoji position-absolute top-100 start-50 translate-middle" aria-hidden="true">⚛️</span>
+      <span class="emoji position-absolute top-100 start-100 translate-middle" aria-hidden="true">🏆</span>
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       ÍNDICE
+       h-100 iguala el alto de las etiquetas de cada fila. El emoji se sube
+       a la esquina con position-absolute, top-0 y start-0.
+       ------------------------------------------------------------------ -->
+  <nav class="container py-5" aria-label="Índice de capítulos">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 text-bg-primary" href="#capitulo-1">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">📈</span>
+          1. Los buenos hábitos generan resultados que se multiplican rápidamente como el dinero que crece a través del interés compuesto
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 text-bg-warning" href="#capitulo-2">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🚭</span>
+          2. Abandonar un mal hábito no es una tarea complicada
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 text-bg-success" href="#capitulo-3">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🦋</span>
+          3. Cambiar cómo eres es más importante que centrarte en lo que quieres conseguir porque hace que el cambio sea duradero
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 text-bg-info" href="#capitulo-4">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🔁</span>
+          4. Comprender el concepto de hábitos basado en tu identidad y utilizar el bucle de hábitos
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 text-bg-danger" href="#capitulo-5">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">👀</span>
+          5. Debes ser consciente de tus hábitos porque el proceso de cambio de comportamiento comienza con la conciencia
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 text-bg-secondary" href="#capitulo-6">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🧱</span>
+          6. La intención de implementación y el apilamiento de hábitos son técnicas para crear y mantener los hábitos deseados
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 bg-warning-subtle text-warning-emphasis" href="#capitulo-7">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🎁</span>
+          7. Cada ser vivo comprende el mundo a su manera y ama las recompensas inmediatas
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 bg-primary-subtle text-primary-emphasis" href="#capitulo-8">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🧠</span>
+          8. La respuesta del cerebro a las oportunidades tentadoras es inmediata
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <a class="indice position-relative d-block w-100 h-100 rounded-3 text-bg-dark" href="#capitulo-9">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🏁</span>
+          9. Conclusión
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         sticky-lg-top: en computadora el título se queda pegado arriba
+         mientras se lee su capítulo. Tamaños: los párrafos usan w-100, las
+         citas w-75 y las notas w-100 con su emoji en la esquina.
+         ------------------------------------------------------------------ -->
+    <!-- Capítulo 1 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-1">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 text-bg-primary">
+          <span class="emoji d-block" aria-hidden="true">📈</span>
+          <h2 class="capitulo-titulo mb-0">1. Los buenos hábitos generan resultados que se multiplican rápidamente como el dinero que crece a través del interés compuesto</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-primary">
+          <p>Ya sean buenos o malos, los hábitos se acumulan. La fusión positiva se produce en términos de productividad, conocimiento y relaciones. La manifestación negativa se presenta en forma de estrés, pensamientos negativos e indignación.</p>
+          <p>Puedes aplicar la acumulación en muchas cosas, como la productividad. Cuando se realiza una tarea extra en un día determinado, parece pequeña en ese día. Pero cuando se considera de toda una carrera, cuenta. Al automatizar algunas tareas tu cerebro gana libertad para pensar en cosas más importantes.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Si te conviertes en un aprendiz permanente, aprovecharás la capacidad de acumulación de conocimientos.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-primary">
+          <p>Hay varias formas de aplicar la acumulación. Por ejemplo, la lectura te reta a pensar de forma diferente e introduce nuevas ideas. Una mayor amabilidad también mejora tus relaciones. La gente está predispuesta a ayudar a una persona que ha sido amable con ella.</p>
+          <p>Las cosas negativas también son propensas a acumularse. Pequeños factores pueden parecer aislados al principio, pero se convierten en graves problemas de salud. Sentirse estresado se convierte en un problema mayor.</p>
+          <p>Los pensamientos negativos también pueden acumularse. Tener más y más pensamientos que no mejoran la vida creará una realidad negativa para ti. Sé consciente de lo que piensas de ti mismo y de los demás. Lo mismo ocurre con la indignación. A menudo es una combinación de microagresiones la que estalla en protestas y disturbios civiles. Pero nos gusta atribuirlo a un solo evento como si fuera aislado.</p>
+          <p>Los pequeños cambios parecen insignificantes hasta que alcanzan un punto de inflexión o umbral. Este umbral se llama meseta del potencial latente. Para obtener los resultados que buscas necesitas paciencia.</p>
+        </div>
+        <div class="bloque position-relative w-100 mt-5 rounded-4 text-bg-dark">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">💡</span>
+          <p>¿Sabías que…? Según Clear, una mejora o regresión diaria del 1% te dejará 37 veces mejor o peor al final del año.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 2 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-2">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 text-bg-warning">
+          <span class="emoji d-block" aria-hidden="true">🚭</span>
+          <h2 class="capitulo-titulo mb-0">2. Abandonar un mal hábito no es una tarea complicada</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-warning">
+          <p>Es extremadamente complicado originar buenos hábitos y quizás más difícil aún romper los malos. Sin embargo, no es imposible. De hecho, existe un truco: en lugar de centrarse en el resultado final u objetivo que pretendes alcanzar, que puede parecer muy lejano, dedica tiempo a crear una estrategia eficaz que te permita avanzar hacia tu objetivo. Los objetivos te dicen hacia dónde quieres ir y las estrategias te muestran cómo llegar a ellos. Cualquiera puede fijarse objetivos, pero los que logran esas ambiciones son los que han trazado una buena estrategia para alcanzarlos.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Lo que diferencia a los ganadores de los perdedores es la estrategia de pequeñas mejoras continuas que implementan los ganadores y que los ayudan a alcanzar su objetivo. James Clear.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-warning">
+          <p>Los objetivos son transitorios, pues todo el mundo quiere resultados, pero los problemas pueden reaparecer con ese tipo de mentalidad. Un cambio duradero se consigue creando el proceso adecuado y automatizando los procedimientos. El entusiasmo que produce la consecución de los objetivos suele ser temporal. Además, las personas que se centran en objetivos tienden a posponer el ser felices. Con una mentalidad que dé prioridad a las estrategias disfrutarás cada paso que te lleve al objetivo. Si las cosas que haces te gustan, disfrutas volver a hacerlas. Una mentalidad que ponga primero a las estrategias te permitirá actuar de una manera libre para alcanzar tus metas. A veces la vida pasa y tienes que desviarte en tu camino hacia el éxito. Una buena estrategia se adapta fácilmente a las nuevas situaciones sin perder de vista el objetivo.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Los objetivos a menudo se interponen en la creación de procesos sostenibles.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-warning">
+          <p>Los antiguos hábitos vuelven cuando no hay nada que sostenga más allá de la consecución de un objetivo. Si tu objetivo es perder peso, existen varias formas de conseguir lo que quieres. Sin embargo, existe la posibilidad de que vuelvas a los viejos hábitos después de adelgazar porque no habrás creado un sistema eficaz que te ayude a controlar tu peso. No estás jugando simplemente para ganar un partido, sino para convertirte en un verdadero campeón. Cuando se juntan los átomos pequeños se forman las moléculas, mientras que los hábitos atómicos generan sistemas enteros que funcionan.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-0 rounded-4 text-bg-dark">Recuerda la cita de la película Ratatouille, de Ego: no cualquiera puede convertirse en un gran artista, pero un gran artista puede provenir de cualquier lado.</blockquote>
+      </div>
+    </section>
+
+    <!-- Capítulo 3 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-3">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 text-bg-success">
+          <span class="emoji d-block" aria-hidden="true">🦋</span>
+          <h2 class="capitulo-titulo mb-0">3. Cambiar cómo eres es más importante que centrarte en lo que quieres conseguir porque hace que el cambio sea duradero</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-success">
+          <p>Existen 2 razones que explican las dificultades que tenemos para cambiar nuestros hábitos.</p>
+          <ol>
+            <li>Intentamos cambiar las cosas equivocadas.</li>
+            <li>Intentamos cambiar de forma equivocada.</li>
+          </ol>
+          <p>Existen 3 niveles de desarrollo del comportamiento: resultados, procesos e identidad.</p>
+          <ol>
+            <li>Los resultados son el fruto del cambio.</li>
+            <li>Los procesos son las acciones que realizamos para obtener el cambio.</li>
+            <li>La identidad son tus creencias.</li>
+          </ol>
+          <p>La cuestión que se plantea al desarrollar hábitos duraderos es la dirección del cambio.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">El cambio de carácter debe ser tu objetivo, no los logros.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-success">
+          <p>La modificación de las creencias debe preceder a la modificación del comportamiento. Quién eres es más importante que lo que haces. Si un hábito se convierte en parte de tu personalidad, las probabilidades de que lo mantengas son mucho mayores.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Quienes somos nunca cambia, quienes creemos que somos sí.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-success">
+          <p>Tómate un tiempo para pensar en quién eres. Luego pregúntate qué debes hacer para convertirte en esa persona. El comportamiento suele ser una respuesta o una manifestación externa de la identidad.</p>
+          <p>El sueño cognitivo sucede cuando sigues las normas que has conseguido durante tu infancia sin cuestionarlas. Cambiarás en la medida en que seas consciente de los guiones que estás representando en tu vida y los cambies. Por ejemplo, no eres malo en matemáticas, pero tu experiencia te ha condicionado a creer que las matemáticas no son para ti. Con el tiempo, has reunido pruebas de tus notas que han reforzado la creencia de que se te da mal esta materia. Cambiar tus pensamientos o creencias sobre las matemáticas creará una nueva realidad para ti.</p>
+          <p>Tus creencias se forman a lo largo de tu vida. No tienes mucho poder sobre tus valores en la infancia y adolescencia. Tu entorno los determina, incluidos tus padres, la escuela, los amigos y los medios de comunicación que consumes a diario. Esta influencia puede ser beneficiosa, proporcionándote creencias útiles y perspicaces, o perjudicial, dañando tu visión del mundo y tu actitud general. Una vez que eres adulto, puedes desmantelar conscientemente esas creencias y conservar las que te benefician.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-0 rounded-4 text-bg-dark">Tus actividades pueden ayudarte a cambiar tu identidad para mejor.</blockquote>
+      </div>
+    </section>
+
+    <!-- Capítulo 4 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-4">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 text-bg-info">
+          <span class="emoji d-block" aria-hidden="true">🔁</span>
+          <h2 class="capitulo-titulo mb-0">4. Comprender el concepto de hábitos basado en tu identidad y utilizar el bucle de hábitos</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-info">
+          <p>Los hábitos y la identidad se alimentan mutuamente; es una calle de doble sentido. Sin embargo, es importante pensar más tiempo del lado de la identidad que de los resultados. Si pones tus valores en el asiento del conductor del vehículo de tu vida, tus resultados se alinearán con tus creencias.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">El beneficio más significativo de los hábitos es que pueden alterar la percepción que uno tiene de sí mismo.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-info">
+          <p>Si un hábito te hace sentir bien, conviértelo en parte de tu rutina. Pero si el hábito y sus resultados te disgustan, probablemente evitarás repetirlo.</p>
+          <p>El cerebro automatiza los hábitos porque los encuentra satisfactorios. Los hábitos son una forma de ayudarte a ahorrar energía.</p>
+          <p>Steve Jobs automatizó su forma de vestirse, con su icónico cuello de tortuga, sus jeans y sneakers, para enfocarse más en su poder cerebral.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-0 rounded-4 text-bg-dark">Los hábitos son atajos mentales aprendidos por la experiencia. A medida que se crean los hábitos, el nivel de actividades del cerebro disminuye. Se aprende a fijarse en las señales que predicen el éxito y a desconectar de todo lo demás. James Clear.</blockquote>
+      </div>
+    </section>
+
+    <!-- Capítulo 5 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-5">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 text-bg-danger">
+          <span class="emoji d-block" aria-hidden="true">👀</span>
+          <h2 class="capitulo-titulo mb-0">5. Debes ser consciente de tus hábitos porque el proceso de cambio de comportamiento comienza con la conciencia</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-danger">
+          <p>La práctica entrena al cerebro para que identifique las señales con facilidad. Muchos de nosotros no somos conscientes de la cantidad de actividades que nuestro cerebro ya automatiza. El crecimiento del cabello, el flujo sanguíneo, la respiración, la digestión, etc., son órdenes automáticas del cerebro a las diferentes partes del cuerpo.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Hay más cosas sucediendo en ti que tu “yo” consciente.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-danger">
+          <p>Puedes entrenar a tu cerebro para que automatice los buenos hábitos y no tengas que prestar atención a lo que haces. Después de un tiempo, la señal inicial se vuelve innecesaria. Tu cerebro ha aprendido a hacer el hábito automáticamente.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Cuando algo es un hábito, lo haces sin necesidad de prestar atención.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-danger">
+          <p>La conciencia es el primer paso para el cambio de comportamiento. Piensa en aprender a conducir. Al principio, eres consciente de cada pequeño detalle y es difícil hacer varias cosas a la vez. Pero con la práctica, conducir se convierte en algo automático y puedes ejecutar múltiples órdenes al mismo tiempo. Por ejemplo, “señalar y llamar” es una estrategia que el sistema ferroviario japonés emplea para minimizar los errores que pueden provocar accidentes. Los operarios señalan los objetivos y emiten órdenes al hacerlo. Señalan cada objeto y dicen lo que hay que hacer con él. Esta actividad, aparentemente mundana, reduce el riesgo al hacer conscientes cosas de las que antes no se era consciente.</p>
+          <p>Otro paso importante para el cambio de comportamiento sería tener un cuaderno de notas de hábitos. Este cuaderno contendría una lista de patrones que practicas a diario, ya sean buenos, neutros o malos. Los hábitos neutros reciben el signo de =, mientras que los buenos reciben el signo + y los malos el signo -. En general, si obtienes una puntuación positiva al sumar todos tus hábitos, tendrás más hábitos positivos, pero una puntuación neta negativa indicará que tienes más patrones negativos.</p>
+          <p>No tengas prisa por cambiar tus hábitos al principio. Observa y aprende de las consecuencias de tus elecciones antes de decidir qué hacer con ellas.</p>
+        </div>
+        <div class="bloque position-relative w-100 mt-5 rounded-4 text-bg-dark">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">🚆</span>
+          <p>¿Sabías que…? La estrategia de señalar y llamar disminuye el número de errores hasta en un 85% y reduce los accidentes en un 30%.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 6 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-6">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 text-bg-secondary">
+          <span class="emoji d-block" aria-hidden="true">🧱</span>
+          <h2 class="capitulo-titulo mb-0">6. La intención de implementación y el apilamiento de hábitos son técnicas para crear y mantener los hábitos deseados</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-secondary">
+          <p>Una intención de implementación es una estrategia que requiere que indiques la hora y el lugar de la actividad que quieres realizar. La fórmula es sencilla y dice así: “Procederé (comportamiento) a las (hora) en (lugar)”. Aunque existen muchas señales para tus acciones, las dos más comunes son el tiempo y el lugar. Las intenciones de implementación se basan en estos dos recordatorios.</p>
+          <p>El apilamiento de hábitos es una técnica que te anima a combinar rutinas. Puedes juntar tu jugo en la mañana con la lectura de las noticias.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Es más fácil aprender un nuevo hábito cuando lo apilas con uno ya existente.</blockquote>
+        <div class="bloque w-100 rounded-4 text-bg-secondary">
+          <p>Se puede formar toda una cadena de patrones a partir de la asimilación de los fundamentos del apilamiento de hábitos. Así no te sentirás abrumado por hacer algo completamente distinto y averiguar tu camino desde cero. En lugar de eso, tus rutinas existentes te proporcionarán la comodidad necesaria, y las complementarás con pequeños cambios.</p>
+          <p>La eficacia del apilamiento depende de la señal fundamental que inicia tu cadena. Con esta técnica no tienes que preocuparte por el tiempo y el lugar. El patrón existente ha incorporado esos detalles.</p>
+          <p>Las estrategias discutidas en este punto clave son formas efectivas de aplicar la primera ley del cambio de comportamiento. Las señales que crean son vívidas y una aplicación correcta facilitará la obtención de un nuevo comportamiento.</p>
+          <p>Tu entorno a menudo te llevará a tomar ciertas decisiones que traicionarán tu identidad. De forma sutil, tu entorno puede hacer que te comportes de formas específicas. Kurt Lewin sugirió que el comportamiento es una función que realiza una persona en las condiciones de su entorno. Deberías ser más consciente de ello y saber cuándo no sucumbir a los impulsos que el mundo exterior ocasiona. Por ejemplo, si quieres dejar de fumar y tus amigos fuman con frecuencia, deberías darte cuenta de cuándo aparece el impulso de fumar solo porque no quieres quedarte fuera del grupo.</p>
+          <p>Menos de veinte años después, un economista descubrió que el mismo principio se aplicaba a la publicidad. Su nombre es Hawkins Stern y descubrió que ver un producto por primera vez puede hacer que se origine una necesidad del producto en la mente de los compradores. Llamó a este fenómeno “Compra por Impulso de Sugerencias”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 7 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-7">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 bg-warning-subtle text-warning-emphasis">
+          <span class="emoji d-block" aria-hidden="true">🎁</span>
+          <h2 class="capitulo-titulo mb-0">7. Cada ser vivo comprende el mundo a su manera y ama las recompensas inmediatas</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 bg-warning-subtle text-warning-emphasis">
+          <p>El principal medio de percepción del ser humano es su sistema nervioso sensorial. De los once millones de receptores, la vista es el que más contiene: once millones. Lo bueno es que puedes crear un entorno en el que veas lo que quieres ver.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Un hábito puede resultar tentador si va acompañado de las señales visuales.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 bg-warning-subtle text-warning-emphasis">
+          <p>Es más probable que se forme un hábito cuando hay múltiples desencadenantes en su entorno para que se consolide.</p>
+          <p>Los científicos han descubierto que las personas que supuestamente tienen un alto autocontrol son personas que han diseñado sus vidas para evitar las señales que pueden hacerles perder el control. Reorganiza tu entorno para producir los resultados que buscas en tu vida.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">El autocontrol funciona cuando te encuentras en una situación comprometida de forma inesperada.</blockquote>
+        <div class="bloque w-100 rounded-4 bg-warning-subtle text-warning-emphasis">
+          <p>Cuando tienes que esforzarte a diario para resistir las tentaciones, es solo cuestión de tiempo para que caigas en ellas. Optimiza tu entorno para ahorrarte energía para cuando realmente la necesites. Este entorno incluye el mundo online actual.</p>
+          <p>También queremos repetir las actividades que nos producen alegría. El cerebro humano aprecia las recompensas inmediatas. Un compañero de responsabilidad puede ayudar a imponerte sanciones por los buenos hábitos que quieres abandonar. Los seres humanos tendemos a buscar la aprobación de los demás. Así, queremos mantener los contactos sociales que hacemos.</p>
+          <p>Es más fácil progresar cuando el hábito que estás formando se alinea con tus valores y no requiere que hagas cosas que no tienes ni idea. Este reto es importante porque tendemos a perder interés por las cosas aburridas y rutinarias. La satisfacción viene de superar algún tipo de obstáculo. La práctica deliberada te mantiene alerta y te abre los ojos a errores que la rutina puede no distinguir.</p>
+          <p>Por ejemplo, una persona que ha aprendido a conducir puede tener dificultades para seguir viendo aspectos de su conducción que necesitan mejorar después de un tiempo. Pero la intención hace que te esfuerces constantemente por tener un sentido de conciencia que te señala posibles puntos ciegos. Puedes alcanzar la maestría mediante hábitos y acciones intencionadas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 8 -->
+    <section class="row g-3 align-items-start mb-5 pb-5" id="capitulo-8">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 bg-primary-subtle text-primary-emphasis">
+          <span class="emoji d-block" aria-hidden="true">🧠</span>
+          <h2 class="capitulo-titulo mb-0">8. La respuesta del cerebro a las oportunidades tentadoras es inmediata</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 bg-primary-subtle text-primary-emphasis">
+          <p>El cambio de los niveles de dopamina está indicado por el segundo en que aparece un anhelo. La dopamina es vital para la formación de hábitos. La mayoría de las sustancias adictivas liberan una alta dosis de dopamina. De ahí que sean difíciles de eliminar. Las actividades habituales, como beber agua, mantener relaciones sexuales y comer, también liberan dopamina.</p>
+          <p>La anticipación de una recompensa tiene más fuerza en el cerebro que la propia recompensa. Es este sentimiento el que provoca cada acción.</p>
+          <p>Hacer algo que te gusta junto con un comportamiento hace que ese comportamiento sea atractivo. Es un proceso que se conoce como “agrupación de tentaciones”. La agrupación de tentaciones es una aplicación del Principio de Premack, que afirma que los comportamientos más probables pueden fomentar otros menos plausibles.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">Nuestros contextos culturales determinarán los comportamientos que nos gustan.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 bg-primary-subtle text-primary-emphasis">
+          <p>Nuestro deseo innato de pertenecer a un grupo o tribu nos hace adoptar comportamientos que el grupo elogia. Este grupo puede ser gente a la que admiramos, personas que comparten los mismos presentes que nosotros o nuestros parientes cercanos.</p>
+          <p>El comportamiento del grupo suele triunfar sobre el comportamiento individual. Si una persona que no es un bully mantiene a los bullies como amigos, puede acabar convirtiéndose en uno para impresionar al grupo. Tienes que ser consciente de cómo te influye el comportamiento exterior. También es una buena idea rodearte de personas que te hagan sentir bien y no te obliguen a hacer algo que te incomode.</p>
+        </div>
+        <blockquote class="bloque cita w-75 ms-auto mb-3 rounded-4 text-bg-dark">La frecuencia es más importante que la duración cuando hablamos de la formación de hábitos.</blockquote>
+        <div class="bloque w-100 mb-3 rounded-4 bg-primary-subtle text-primary-emphasis">
+          <p>La práctica repetida es mejor que la planificación y ejecución elaboradas cuando se quiere desarrollar un hábito. Mantener la sencillez es el tercer principio del cambio de comportamiento.</p>
+          <p>Hacer algo muchas veces significa que debes hacer un poco cada vez. Para asegurarte de que sigues por el camino de la formación de un nuevo hábito, elimina el mayor número posible de obstáculos para su práctica, asegurándote de que es algo que puedes completar en poco tiempo.</p>
+        </div>
+        <div class="bloque position-relative w-100 mt-5 rounded-4 text-bg-dark">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">⏱️</span>
+          <p>Aplica la regla de los 2 minutos: Cada nuevo hábito no debería llevar más de dos minutos en practicarlo. El tiempo debe de aumentar solo cuando lo domines. Haz lo contrario con los hábitos que quieres dejar. Dificulta la práctica. Si restringes tu acceso a las señales del hábito, acabarás por eliminarlas de tu vida.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 9 -->
+    <section class="row g-3 align-items-start" id="capitulo-9">
+      <div class="col-12 col-lg-4 sticky-lg-top">
+        <div class="bloque rounded-4 text-bg-dark">
+          <span class="emoji d-block" aria-hidden="true">🏁</span>
+          <h2 class="capitulo-titulo mb-0">9. Conclusión</h2>
+        </div>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="bloque w-100 mb-3 rounded-4 text-bg-dark">
+          <p>Los hábitos cambian cuando te comprometes a mejorar un 1% diariamente durante un largo periodo de tiempo. Como los átomos, estas mejoras se acumulan para formar una molécula completa. Por lo tanto, concéntrate en crear sistemas que permitan acumular estos átomos. Centrarte en las estrategias te garantiza que seguirás mejorando después de haber alcanzado ciertos objetivos que te has fijado.</p>
+          <p>Antes de que algo se convierta en una señal, es necesario asignarle un significado. Si no eres consciente de una señal, será imposible que la desees. Estar contento con la situación actual es la clave de la felicidad. La felicidad desaparece en el momento en que aparece un nuevo deseo. Anhelamos la representación del placer creada en nuestra mente.</p>
+          <p>La fuerza motriz del comportamiento es el deseo. Si alimentas el deseo del hábito necesario, lo mantendrás. Las emociones impulsan la acción. Las razones lógicas no son tan poderosas como las emociones a la hora de hacer algo, y el anhelo precede a la respuesta. Son los sentimientos los que determinan lo que hacemos, ya que evaluamos las acciones solo después de haberlas llevado a cabo. Cuando estas acciones son satisfactorias para nuestro cerebro, recibimos recordatorios en un momento posterior para repetir estas acciones, hasta el punto en el que llegamos a hacerlas casi de forma automática. En ese instante sabrás que has formado un nuevo hábito.</p>
+        </div>
+        <div class="bloque position-relative w-100 mt-5 rounded-4 text-bg-warning">
+          <span class="insignia position-absolute top-0 start-0 translate-middle-y" aria-hidden="true">✍️</span>
+          <p>Prueba esto: Escribe en un cuaderno de notas tus hábitos para ver si tienes un conjunto de patrones positivos o negativos. Identifica una rutina que quieres dejar y otra que quieres desarrollar, aplica los métodos respectivos mencionados en este resumen.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ------------------------------------------------------------------
+       BOTÓN PARA SUBIR
+       position-fixed con bottom-0 y end-0: siempre en la misma esquina.
+       Solo aparece en computadora; en celular taparía el texto.
+       ------------------------------------------------------------------ -->
+  <a class="subir btn btn-dark d-none d-xl-block position-fixed bottom-0 end-0 m-3 rounded-circle" href="#inicio" aria-label="Volver arriba">⬆️</a>
+
+  <script src="puntos.js"></script>
+</body>
+</html>
