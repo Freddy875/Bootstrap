@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: COLUMNAS ANIDADAS
+     Objetivo: poner una fila (row) dentro de una columna (col). Esa
+     fila nueva vuelve a tener 12 columnas, aunque la columna que la
+     contiene sea más angosta. También usa los colores y los bordes
+     redondeados de Bootstrap.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Las empresas sociales | Columnas anidadas con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Patrick+Hand&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       7 columnas para el título y 5 para la planta. align-items-end las
+       alinea abajo para que la planta toque la tierra.
+       ------------------------------------------------------------------ -->
+  <header class="container pt-5">
+    <div class="row align-items-end g-4">
+      <div class="col-12 col-md-7 pb-md-5">
+        <h1 class="titulo">Las empresas sociales</h1>
+        <p class="lead">Una nueva dimensión del capitalismo para atender las necesidades más apremiantes de la humanidad</p>
+        <p class="mb-0">Apuntes del libro de Muhammad Yunus</p>
+      </div>
+      <div class="col-12 col-md-5">
+        <img class="planta" src="planta.svg" alt="">
+      </div>
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       ÍNDICE
+       Un cuadro por capítulo, con el mismo color que el capítulo. col, sin
+       número, reparte el ancho en partes iguales.
+       ------------------------------------------------------------------ -->
+  <nav class="text-bg-dark py-4" aria-label="Índice de capítulos">
+    <div class="container">
+      <div class="row g-2">
+        <div class="col"><a class="indice text-bg-primary rounded-start-4" href="#capitulo-1" aria-label="1. Introducción">1</a></div>
+        <div class="col"><a class="indice text-bg-success" href="#capitulo-2" aria-label="2. Social Business es más una solución a los problemas de hoy que un enriquecimiento">2</a></div>
+        <div class="col"><a class="indice text-bg-warning" href="#capitulo-3" aria-label="3. Para crear tu propia empresa social, encuentra un problema en la sociedad y elabora un buen plan de negocios">3</a></div>
+        <div class="col"><a class="indice text-bg-danger" href="#capitulo-4" aria-label="4. El capitalismo tal y como lo tenemos es incompleto porque deja atrás a las personas">4</a></div>
+        <div class="col"><a class="indice text-bg-info rounded-end-4" href="#capitulo-5" aria-label="5. Conclusión">5</a></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         Nivel 1: la fila principal se divide en 4 + 8 = 12.
+         Nivel 2: dentro de la columna de 8 hay otra row, con sus propias 12
+         columnas. Ahí van los párrafos.
+         Nivel 3: en el capítulo 2, una columna del nivel 2 tiene adentro
+         otra row más, con los dos tipos de empresa social.
+         En celular todos los bloques ocupan 12 y se apilan.
+
+         text-bg-primary, text-bg-success, etc. ponen el color de fondo y el
+         color de letra que se lee bien encima. white usa bg-white text-dark.
+
+         Bordes según el lugar de cada bloque:
+           rounded-start-4  izquierda     rounded-end-4     derecha
+           rounded-top-4    arriba        rounded-bottom-4  abajo
+           rounded-circle   números       rounded-0         sin redondear
+         ------------------------------------------------------------------ -->
+    <!-- Capítulo 1: primary afuera y light adentro -->
+    <section class="row g-4 mb-5" id="capitulo-1">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-primary">1</span>
+        <h2 class="capitulo-titulo">Introducción</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-primary">
+          <div class="row g-3">
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">¿Eres un emprendedor que también quiere hacer el bien en el mundo, en lugar de sólo hacerse rico? Mucha gente te dirá que deberías fundar una organización sin ánimo de lucro o una ONG. ¿Pero qué pasaría si no quieres funcionar con donaciones? ¿Y si quieres tener un negocio rentable por sí mismo y que ayude a los necesitados?</p>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Karla Berman, tiburona en Shark Tank México, menciona en un capítulo que la filantropía se debe tratar igual de serio que las inversiones en dinero.</p>
+            </div>
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">La respuesta es una empresa social, cuyo objetivo es ayudar a resolver problemas sociales, medioambientales o económicos, siendo al mismo tiempo autosuficiente. ¿Suena demasiado bueno para ser verdad? El profesor de economía Muhammad Yunus fundó en Bangladesh el exitoso Banco Grameen, que concede pequeños préstamos a los pobres.</p>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">En este libro nos orienta sobre cómo nosotros también podemos dirigir un negocio que retribuya a la comunidad. Comparte su nueva visión del capitalismo que cambiará el mundo beneficiando a todos en lugar de unos pocos.</p>
+            </div>
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">Empieza tu negocio social encontrando un problema que creas que puedes solucionar en la sociedad y construye un plan de negocios sólido.</p>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Prepárate para cambiar el mundo a mejor, porque estás a punto de aprender a hacerlo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 2: success afuera y white adentro, con secondary en el tercer nivel -->
+    <section class="row g-4 mb-5" id="capitulo-2">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-success">2</span>
+        <h2 class="capitulo-titulo">Social Business es más una solución a los problemas de hoy que un enriquecimiento</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-success">
+          <div class="row g-3">
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-start-4 bg-white text-dark">La mayor diferencia entre un negocio social y uno normal es que no se trata de hacerse lo más rico posible. Normalmente, una empresa pagará a los inversores cuando sea muy rentable. Pero en cambio, una empresa social devolverá a los inversores sólo lo que hayan aportado y el resto de los beneficios extra se devolverá a la empresa, ayudándola a alcanzar su objetivo social.</p>
+            </div>
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-end-4 bg-white text-dark">Recuerda que Arturo Elías Ayub dice que ser un emprendedor no tiene que ver con hacerte millonario, sino hacer lo que te apasiona sin importar qué.</p>
+            </div>
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-top-4 bg-white text-dark">Yunus se asegura de separarlos de otros tipos de negocios, como las organizaciones sin ánimo de lucro y las ONG. Aunque hacen mucho bien al mundo, ninguna de ellas es autosuficiente, porque las sin ánimo de lucro necesitan subvenciones y las ONG funcionan gracias a las donaciones filantrópicas. El objetivo de los negocios sociales es seguir proporcionando un producto o servicio valioso que genere beneficios, pero dándolos a una causa en lugar de a los inversores.</p>
+            </div>
+            <div class="col-12">
+              <div class="brote rounded-0 bg-white text-dark">
+                <p>Yunus las clasifica en dos tipos.</p>
+                <!-- Tercer nivel: otra fila anidada, 6 + 6 -->
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <p class="hoja h-100 mb-0 rounded-start-4 text-bg-secondary">En el tipo 1, la empresa obtiene beneficios y no reparte dividendos a los inversores de forma regular.</p>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <p class="hoja h-100 mb-0 rounded-end-4 text-bg-secondary">El tipo 2 es también como una típica empresa con ánimo de lucro, pero en lugar de ser propiedad de los ejecutivos, es propiedad de los pobres. Esto permite que los beneficios de la empresa se destinen a lograr el objetivo de ayudar a la pobreza.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-bottom-4 bg-white text-dark">Un ejemplo de ello es el Banco Grameen de Bangladesh. Está dirigido por los pobres y les ayuda proporcionándoles un puesto de trabajo, y también ayuda a los de la comunidad permitiéndoles pedir préstamos y poner en marcha sus propios pequeños negocios que antes no podrían.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 3: warning afuera y dark adentro -->
+    <section class="row g-4 mb-5" id="capitulo-3">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-warning">3</span>
+        <h2 class="capitulo-titulo">Para crear tu propia empresa social, encuentra un problema en la sociedad y elabora un buen plan de negocios</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-warning">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-dark">Lo que la mayoría de la gente te dirá que hagas cuando inicies un negocio es encontrar un problema y tratar de solucionarlo con un producto o servicio. Tu negocio social debe hacer lo mismo, pero debe buscar resolver un problema social en el mundo actual.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-dark">Puedes preguntarte qué se necesita en tu comunidad o qué es lo que más te molesta del mundo actual. A continuación, pregúntate si las habilidades y los talentos que tienes pueden ayudar a resolver estos problemas.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-dark">Yunus dice que hay que empezar de forma sencilla. Puede que haya muchas cosas en el mundo que quieras arreglar, pero elige una en la que tengas más posibilidades de ayudar, basándote en tu experiencia.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-dark">Una vez que tengas una idea, es el momento de conseguir inversores. Elabora un plan razonable y detallado de los próximos cinco años de la empresa, que incluya planes para los altibajos normales.</p>
+            </div>
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-bottom-4 text-bg-dark">Tu presupuesto debe mostrar ingresos que cubran todos los costes y un día de lluvia. La conclusión es que tu empresa debe seguir el modelo de una empresa lucrativa de éxito medio porque quieres que sea autosuficiente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 4: danger afuera y light adentro -->
+    <section class="row g-4 mb-5" id="capitulo-4">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-danger">4</span>
+        <h2 class="capitulo-titulo">El capitalismo tal y como lo tenemos es incompleto porque deja atrás a las personas</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-danger">
+          <div class="row g-3">
+            <div class="col-12 col-md-5">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">Después de la aparición del capitalismo tras la Segunda Guerra Mundial, la gente estaba mucho mejor económicamente.</p>
+            </div>
+            <div class="col-12 col-md-7">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Pero la mejora no se ha repartido uniformemente por todo el mundo. En Europa y América del Norte, millones de personas vieron mejorar considerablemente su calidad de vida y su riqueza. Desgraciadamente, más personas se quedaron atrás y se empobrecieron.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-start-4 text-bg-light">Para hacer frente a una brecha de riqueza, las Naciones Unidas propusieron los Objetivos de Desarrollo del Milenio, cuya meta era acabar con la pobreza en el mundo. Se han producido grandes mejoras, pero el número de personas que viven en la pobreza en todo el mundo es demasiado elevado.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="brote h-100 mb-0 rounded-end-4 text-bg-light">Aquí es donde las empresas sociales son tan esenciales. No descartan la importancia del capitalismo y tratan de sustituirlo simplemente ofreciendo un espacio para mejorarlo y llenar los vacíos.</p>
+            </div>
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-bottom-4 text-bg-light">Yunus nos anima a ver el gran potencial sin explotar en la base de la pirámide. Si podemos ayudar a los que están atascados en la base, el mundo será un lugar mejor para todos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 5: info afuera y dark adentro -->
+    <section class="row g-4" id="capitulo-5">
+      <div class="col-12 col-lg-4">
+        <span class="numero rounded-circle text-bg-info">5</span>
+        <h2 class="capitulo-titulo">Conclusión</h2>
+      </div>
+      <div class="col-12 col-lg-8">
+        <div class="columna-grande rounded-4 text-bg-info">
+          <div class="row g-3">
+            <div class="col-12">
+              <p class="brote h-100 mb-0 rounded-4 text-bg-dark">Una idea que comparte con Mark Manson sobre el tema de la felicidad: el verdadero camino hacia la felicidad en la vida es primero asegurar tu propio bienestar, y luego centrarte en elevar a los demás, tal y como este libro enseña a hacer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

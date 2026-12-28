@@ -1,0 +1,97 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE COLUMNAS ANIDADAS
+   Objetivo: dar tipografía y tamaños. Las columnas, los colores y los
+   bordes redondeados los pone Bootstrap desde el HTML.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   TIPOGRAFÍA
+   Letra a mano en los títulos y una sencilla para leer.
+   ------------------------------------------------------------------ */
+body {
+  background-color: #e0e0e0; /* gris de la portada */
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.titulo,
+.capitulo-titulo,
+.indice,
+.numero {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+}
+
+.titulo {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.capitulo-titulo {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------------
+   BANNER
+   La planta se apoya en la franja oscura que está debajo.
+   ------------------------------------------------------------------ */
+.planta {
+  display: block;
+  width: clamp(13rem, 30vw, 22rem);
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------------
+   ÍNDICE
+   Los cuadros numerados que llevan a cada capítulo.
+   ------------------------------------------------------------------ */
+.indice {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.indice:hover,
+.indice:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   CAPÍTULOS
+   Aquí solo van los tamaños: los colores y los bordes redondeados son
+   clases de Bootstrap en el HTML.
+   ------------------------------------------------------------------ */
+.numero {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+  line-height: 3rem;
+  text-align: center;
+}
+
+.columna-grande {
+  padding: 1rem;
+}
+
+.brote {
+  padding: 1.25rem;
+}
+
+/* Tercer nivel: columnas dentro de una columna ya anidada */
+.hoja {
+  padding: 1rem;
+}
+
+@media (min-width: 992px) {
+  .columna-grande,
+  .brote {
+    padding: 1.5rem;
+  }
+}

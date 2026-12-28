@@ -9,6 +9,9 @@ Este es un proyecto de práctica: estamos aprendiendo a usar [Bootstrap](https:/
 - `03 - Contenedor fluido/`: los apuntes de "La sabiduría del Bhagavad-Gita" en franjas de ancho completo (`container-fluid`), con los títulos alineados verticalmente (`align-self`).
 - `04 - Alineación horizontal/`: los apuntes de "Mi primer millón" en bloques lado a lado, alineados al centro con `justify-content-center`.
 - `05 - Offset con Sass/`: una investigación de siete animales famosos con mi estilo de cuaderno de campo. Combina Sass y Bootstrap, y separa las columnas con `offset`.
+- `06 - Columnas anidadas/`: los apuntes de "Las empresas sociales", de Muhammad Yunus, con filas dentro de columnas (hasta tres niveles), los colores de Bootstrap y bordes redondeados.
+- `07 - Colores y bordes/`: los apuntes de "Agilidad emocional", de Susan David, con los colores (`text-bg-*`) y bordes (`rounded-*`) de Bootstrap. El fondo es un pez dorado animado que sigue al mouse y suelta burbujas.
+- `08 - Display/`: los apuntes de "Sal", de Mark Kurlansky, con `d-none`, `d-flex`, `d-block` y `d-inline-block`. Cae sal que se acumula abajo; al barrerla con el mouse, el fondo cambia a rojo.
 
 ## Cómo verlo
 
@@ -42,6 +45,22 @@ Bootstrap no está incluido en el repositorio, así que primero hay que descarga
        ├── _variables.scss
        ├── _mixins.scss
        └── estilos.scss
+   06 - Columnas anidadas/
+   ├── index.html
+   ├── estilos.css
+   ├── favicon.svg
+   └── planta.svg
+   07 - Colores y bordes/
+   ├── index.html
+   ├── estilos.css
+   ├── pez.js
+   └── favicon.svg
+   08 - Display/
+   ├── index.html
+   ├── estilos.css
+   ├── sal.js
+   ├── salero.svg
+   └── favicon.svg
    bootstrap-5.3.9-dist/
    └── bootstrap-5.3.9-dist/
        ├── css/
