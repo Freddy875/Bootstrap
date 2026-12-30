@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: FLEXBOX
+     Objetivo: acomodar elementos con las clases de Flexbox de Bootstrap.
+     Cada capítulo usa una distinta: flex-wrap, flex-grow, justify-content,
+     flex-row-reverse, align-items, align-self, flex-column y order.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38 formas de ganar una discusión | Flexbox con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Permanent+Marker&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       En celular flex-column apila todo; desde 992px flex-lg-row pone el
+       título entre los dos caballos. align-items-center los alinea.
+       ------------------------------------------------------------------ -->
+  <header class="verde">
+    <div class="container min-vh-100 d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-between gap-4 py-5">
+      <img class="caballo" src="caballo-negro.svg" alt="">
+      <div class="text-center">
+        <h1 class="titulo"><span class="cifra d-block">38</span> formas de ganar una discusión</h1>
+        <p class="lead mb-0">Apuntes del libro de Arthur Schopenhauer</p>
+      </div>
+      <img class="caballo" src="caballo-blanco.svg" alt="">
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       ÍNDICE
+       flex-fill reparte el ancho entre los 7 capítulos. Al pasar el mouse,
+       estilos.css aumenta el flex-grow de uno y los demás se encogen.
+       ------------------------------------------------------------------ -->
+  <nav class="indice d-flex flex-column flex-lg-row" aria-label="Índice de capítulos">
+    <a class="etiqueta negro d-flex flex-lg-column align-items-center align-items-lg-start gap-3" href="#capitulo-1">
+      <span class="numero flex-shrink-0">1</span>
+      <span>Exagerar para ganar</span>
+    </a>
+    <a class="etiqueta verde d-flex flex-lg-column align-items-center align-items-lg-start gap-3" href="#capitulo-2">
+      <span class="numero flex-shrink-0">2</span>
+      <span>Palabras afinadas</span>
+    </a>
+    <a class="etiqueta negro d-flex flex-lg-column align-items-center align-items-lg-start gap-3" href="#capitulo-3">
+      <span class="numero flex-shrink-0">3</span>
+      <span>Contraataques, o cómo responder las objeciones de tus oponentes</span>
+    </a>
+    <a class="etiqueta verde d-flex flex-lg-column align-items-center align-items-lg-start gap-3" href="#capitulo-4">
+      <span class="numero flex-shrink-0">4</span>
+      <span>Usar la fuerza del adversario</span>
+    </a>
+    <a class="etiqueta negro d-flex flex-lg-column align-items-center align-items-lg-start gap-3" href="#capitulo-5">
+      <span class="numero flex-shrink-0">5</span>
+      <span>El que se enoja pierde</span>
+    </a>
+    <a class="etiqueta verde d-flex flex-lg-column align-items-center align-items-lg-start gap-3" href="#capitulo-6">
+      <span class="numero flex-shrink-0">6</span>
+      <span>Argumentar con sencillez y elegancia</span>
+    </a>
+    <a class="etiqueta negro d-flex flex-lg-column align-items-center align-items-lg-start gap-3" href="#capitulo-7">
+      <span class="numero flex-shrink-0">7</span>
+      <span>El orden de los factores sí altera el producto</span>
+    </a>
+  </nav>
+
+  <main>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 1
+         flex-wrap pasa a otra línea lo que no cabe y flex-grow-1 hace
+         crecer las tarjetas hasta llenar la fila: exagerar es crecer.
+         ------------------------------------------------------------------ -->
+    <section class="verde py-5" id="capitulo-1">
+      <div class="container py-lg-4">
+        <h2 class="capitulo-titulo">1. Exagerar para ganar</h2>
+        <p class="entrada">Los debates son como un juego de ajedrez verbal. En este módulo vamos a aprender una jugada magistral: la exageración y la distorsión de las palabras del oponente. Schopenhauer nos enseña a llevar las afirmaciones del adversario al extremo, haciendo que parezcan ridículamente exageradas, y otras estrategias para producir un efecto similar:</p>
+        <div class="d-flex flex-wrap gap-3">
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1">
+            <span class="numero flex-shrink-0">1</span>
+            <div>
+              <h3 class="jugada-titulo">Amplificación desmedida, elevando la apuesta</h3>
+              <p class="mb-0">Es una estratagema en la que llevamos las afirmaciones del adversario más allá de sus límites naturales, exagerándolas hasta que se vuelvan insostenibles. Imagina un simple argumento: “Hacer ejercicio es importante para la salud”. Aburrido, ¿verdad? Ahora apliquemos la exageración desmedida: “Por supuesto, la única forma de estar saludable es hacer ejercicio durante 24 horas al día, los 7 días de la semana”.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1">
+            <span class="numero flex-shrink-0">2</span>
+            <div>
+              <h3 class="jugada-titulo">Cambios de sentido, otra manera de refutar al adversario</h3>
+              <p class="mb-0">Descartar la propuesta específica de tu oponente, que se dirigía a un tema en particular. En cambio, interpreta su declaración de una manera considerablemente diferente y luego contrarréstala. Dirige tu crítica hacia algo distinto de lo que se está afirmando. Por ejemplo, en lugar de aceptar la propuesta del oponente sobre reducción de impuestos, enfoquémonos en la importancia de invertir en programas sociales para promover la equidad económica.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1">
+            <span class="numero flex-shrink-0">3</span>
+            <div>
+              <h3 class="jugada-titulo">Homonimia engañosa, cambiando las reglas del juego</h3>
+              <p class="mb-0">¿Alguna vez has escuchado la frase “jugar con las palabras”? En este caso, jugaremos con palabras que suenan igual pero tienen significados diferentes. Si el adversario menciona “banco” refiriéndose a una institución financiera, podríamos interpretarlo como un banco del parque, creando así una confusión deliberada. Creamos un giro inesperado que puede desconcertar al adversario, quien podría verse obligado a retroceder y aclarar su afirmación.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1">
+            <span class="numero flex-shrink-0">4</span>
+            <div>
+              <h3 class="jugada-titulo">Mareos semánticos</h3>
+              <p class="mb-0">Otra estrategia implica desorientar el problema al modificar las palabras del oponente o su objetivo de demostración, apuntando hacia otro tema.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1">
+            <span class="numero flex-shrink-0">5</span>
+            <div>
+              <h3 class="jugada-titulo">El silogismo falso, engañando con la lógica</h3>
+              <p class="mb-0">Esta técnica implica presentar ideas que suenan lógicas pero son incorrectas, haciendo que las propuestas del oponente parezcan conducir a conclusiones absurdas sin abordarlas directamente. Por ejemplo, si tu adversario dice “Creo que es fundamental hacer ejercicio para mantener una buena salud y bienestar”, le puedes responder con el silogismo falso: “Entonces, según tu lógica, ¿todas las personas que no hacen ejercicio están condenadas a una vida de enfermedad y miseria?”.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1">
+            <span class="numero flex-shrink-0">6</span>
+            <div>
+              <h3 class="jugada-titulo">La ironía: un ataque elegante</h3>
+              <p class="mb-0">Si el oponente presenta un argumento ante el cual no tenemos una respuesta, siempre podemos declarar que no sabemos del tema, de forma irónica.</p>
+            </div>
+          </article>
+        </div>
+        <blockquote class="cita mt-4 mb-0">Exagerar o distorsionar las palabras de nuestros oponentes para después refutarles es una estrategia útil para ganar discusiones en cualquier contexto. Nuestras armas serán la ironía, la lógica y el juego con las palabras.</blockquote>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 2
+         justify-content-between manda cada tarjeta a una orilla y deja el
+         espacio en medio, como dos rivales en un duelo.
+         ------------------------------------------------------------------ -->
+    <section class="negro py-5" id="capitulo-2">
+      <div class="container py-lg-4">
+        <h2 class="capitulo-titulo">2. Palabras afinadas</h2>
+        <p class="entrada">Los debates también pueden adoptar la forma de un duelo verbal, donde en vez de espadas se usan las palabras. Veremos a continuación técnicas de esgrima: cómo usar las palabras para ganar las discusiones, y cómo emplearlas para generar una buena imagen de nosotros y una mala de nuestro oponente.</p>
+        <div class="d-flex flex-wrap justify-content-between row-gap-4">
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 col-12 col-lg-5">
+            <span class="numero flex-shrink-0">7</span>
+            <div>
+              <h3 class="jugada-titulo">Metáforas, un arma de seducción</h3>
+              <p class="mb-0">Schopenhauer propone utilizar el lenguaje positivo o esperanzador para conquistar al público. Por ejemplo, en un debate político, en lugar de decir “necesitamos un cambio”, se podría usar la metáfora del “amanecer” para pintar una imagen de un nuevo comienzo lleno de oportunidades y esperanzas renovadas.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 col-12 col-lg-5">
+            <span class="numero flex-shrink-0">8</span>
+            <div>
+              <h3 class="jugada-titulo">La categorización odiosa, una puñalada para el oponente</h3>
+              <p class="mb-0">Una forma de utilizar la terminología a nuestro favor es colocar al oponente en alguna categoría odiosa para el público para dejarlo en evidencia, o asociarlo con ideas negativas o cuestionables. Por ejemplo, en el medio ambiente, se podría llamar al oponente “detractor ambiental” al defender la explotación de recursos naturales, generando así una imagen negativa.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 col-12 col-lg-5">
+            <span class="numero flex-shrink-0">9</span>
+            <div>
+              <h3 class="jugada-titulo">La grandilocuencia. Deslumbra con grandes palabras</h3>
+              <p class="mb-0">Utilizar términos técnicos, poco comunes o de apariencia culta; quizás podemos impresionar a la gente e imponer nuestros argumentos.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 col-12 col-lg-5">
+            <span class="numero flex-shrink-0">10</span>
+            <div>
+              <h3 class="jugada-titulo">La sutileza lingüística, un escudo sólido</h3>
+              <p class="mb-0">Las palabras cuidadosas también pueden salvarnos ante un ataque. Si presentan pruebas en nuestra contra, podemos refutarlas mostrando alguna diferencia sutil de vocabulario, o bien encontrando algún segundo significado o ambigüedades en lo que nuestro oponente nos diga. Por ejemplo, en un debate sobre la viabilidad financiera de un proyecto, se pueden reinterpretar las “pérdidas” como una inversión a largo plazo, cambiando la percepción negativa.</p>
+            </div>
+          </article>
+        </div>
+        <blockquote class="cita mt-4 mb-0">La discusión es un duelo y las palabras son espadas. Nuestros golpes deben incluir metáforas que conquisten al público, términos grandilocuentes, categorizaciones odiosas y sutilezas lingüísticas que nos den la oportunidad de ganar.</blockquote>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 3
+         flex-row-reverse invierte la fila: el número va primero en el HTML
+         pero se ve a la derecha. Es devolver el golpe.
+         ------------------------------------------------------------------ -->
+    <section class="verde py-5" id="capitulo-3">
+      <div class="container py-lg-4">
+        <h2 class="capitulo-titulo">3. Contraataques, o cómo responder las objeciones de tus oponentes</h2>
+        <p class="entrada">Schopenhauer también pensó estrategias que podemos aplicar cuando quieren refutarnos, y no solo para defendernos, sino para devolver el golpe, y también para cuando estamos por perder el debate:</p>
+        <div class="d-flex flex-column gap-3">
+          <article class="jugada negro rounded-4 d-flex flex-row-reverse justify-content-between gap-3">
+            <span class="numero flex-shrink-0">11</span>
+            <div>
+              <h3 class="jugada-titulo">Contraataques inteligentes</h3>
+              <p class="mb-0">Implica responder a objeciones del oponente no solo para defenderte, sino también para devolver el golpe y persuadir, utilizando estrategias que minen su posición o demuestren inconsistencias en su argumento.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-row-reverse justify-content-between gap-3">
+            <span class="numero flex-shrink-0">12</span>
+            <div>
+              <h3 class="jugada-titulo">No dar el brazo a torcer</h3>
+              <p class="mb-0">Esta estrategia es útil cuando estamos por perder una discusión. Cuando tu oponente te pide que admitas algo que, si lo aceptas, automáticamente implicaría que él tiene razón en el punto de discusión, puedes negarte a admitirlo. Al hacerlo, no solo evitas ceder el punto específico, sino que también rediriges la discusión hacia el contexto general y pruebas acumuladas.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-row-reverse justify-content-between gap-3">
+            <span class="numero flex-shrink-0">13</span>
+            <div>
+              <h3 class="jugada-titulo">Desvíos, un atajo victorioso</h3>
+              <p class="mb-0">Si ves que estás perdiendo la discusión puedes cambiar de tema de repente, como si estuviera relacionado con la conversación. Esto se llama crear una distracción. Puedes hacerlo de manera natural si el cambio de tema tiene algo que ver en general con la discusión. Imagina que estás debatiendo sobre la importancia de la educación en línea y tu oponente presenta argumentos sólidos a favor de esta modalidad. Sin embargo, te das cuenta de que sus argumentos son más convincentes que los tuyos. En ese caso podrías crear una distracción diciendo algo como: “Hablando de educación, ¿has notado cómo las nuevas tecnologías están cambiando la forma en que trabajamos?”.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-row-reverse justify-content-between gap-3">
+            <span class="numero flex-shrink-0">14</span>
+            <div>
+              <h3 class="jugada-titulo">Análisis de pruebas</h3>
+              <p class="mb-0">Refuta argumentos destacando debilidades de las pruebas presentadas por tu oponente, incluso si su argumento principal es válido.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-row-reverse justify-content-between gap-3">
+            <span class="numero flex-shrink-0">15</span>
+            <div>
+              <h3 class="jugada-titulo">Desbarata generalizaciones</h3>
+              <p class="mb-0">Encuentra un contraejemplo válido que contradiga una generalización hecha por tu oponente para debilitar su argumento.</p>
+            </div>
+          </article>
+        </div>
+        <blockquote class="cita mt-4 mb-0">Aunque estés perdiendo una discusión, no te des por vencido: existen formas de devolver el golpe, incluso de ganar. Estas incluyen negarse a admitir un punto, desviar el tema, volver a analizar las pruebas y demoler las generalizaciones.</blockquote>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 4
+         align-items-stretch iguala el alto de las tarjetas de cada fila:
+         todas usan la fuerza de la más alta.
+         ------------------------------------------------------------------ -->
+    <section class="negro py-5" id="capitulo-4">
+      <div class="container py-lg-4">
+        <h2 class="capitulo-titulo">4. Usar la fuerza del adversario</h2>
+        <p class="entrada">En los debates hay formas de lograr que las palabras del oponente lo perjudiquen.</p>
+        <div class="d-flex flex-wrap align-items-stretch gap-3">
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">16</span>
+            <div>
+              <h3 class="jugada-titulo">La jugada maestra, invertir los argumentos del oponente</h3>
+              <p class="mb-0">En ciertos debates, la astucia radica en convertir las armas del oponente en su contra. Por ejemplo, en un debate sobre políticas educativas, donde el oponente aboga por reducir fondos, podríamos contraatacar utilizando sus propios argumentos, al destacar el riesgo de limitar el potencial futuro al recortar la inversión en educación.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">17</span>
+            <div>
+              <h3 class="jugada-titulo">Utiliza los valores del oponente, la mejor persuasión</h3>
+              <p class="mb-0">Otra estrategia efectiva es emplear las creencias del adversario a nuestro favor. En un debate sobre el medio ambiente, si el oponente apoya la libertad empresarial, podríamos utilizar sus creencias a nuestro favor, al sugerir que adoptar prácticas sostenibles podría mejorar la reputación de las empresas.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">18</span>
+            <div>
+              <h3 class="jugada-titulo">Hacer preguntas, llevar al oponente por nuestro camino</h3>
+              <p class="mb-0">El hacer preguntas estratégicas puede llevar al oponente a conclusiones distintas. Por ejemplo, en un debate sobre la eficacia de políticas gubernamentales, si el oponente destaca la falta de aumentos salariales, podríamos utilizar sus palabras para sugerir que la reducción del desempleo es un primer paso positivo, llevándolo a considerar el potencial aumento gradual de los salarios.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">19</span>
+            <div>
+              <h3 class="jugada-titulo">Preguntas amplias, conclusiones nuestras</h3>
+              <p class="mb-0">Hacer preguntas amplias al oponente sobre nuestra propuesta para revelar nuestro argumento.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">20</span>
+            <div>
+              <h3 class="jugada-titulo">Contrapropuestas, una forma fácil de ganar una discusión</h3>
+              <p class="mb-0">Ofrecer contrapropuestas divergentes suele ser una estrategia eficaz. Al debatir sobre el horario de clase, sugerir clases más cortas pero más frecuentes y, al mismo tiempo, presentar la alternativa de clases más largas pero menos frecuentes, podría llevar al oponente a aceptar la propuesta original para evitar contradicciones evidentes.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">21</span>
+            <div>
+              <h3 class="jugada-titulo">Lograr que el adversario nos dé la razón por la negativa</h3>
+              <p class="mb-0">Si tu oponente responde de manera negativa a tus preguntas y se niega a dar concesiones, solicita que acepte lo opuesto a sus premisas. Esto puede generar confusión. Por ejemplo, si tu oponente rechaza la idea de aumentar el presupuesto educativo, pídele que acepte la importancia de invertir en el futuro de la sociedad.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">22</span>
+            <div>
+              <h3 class="jugada-titulo">Menciona a los ídolos de tu adversario para guiarlo hacia nuestro camino</h3>
+              <p class="mb-0">Una estrategia retórica muy habitual suele ser el argumento de autoridad, que consiste en apoyar una idea mencionando que alguien importante o famoso la sostuvo antes para darle más valor.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column gap-3 flex-grow-1 angosta">
+            <span class="numero flex-shrink-0">23</span>
+            <div>
+              <h3 class="jugada-titulo">Invertir la respuesta</h3>
+              <p class="mb-0">Aprovecha las respuestas de tu contrincante a tus preguntas para llegar a conclusiones que puedan ser distintas e incluso opuestas a sus planteamientos.</p>
+            </div>
+          </article>
+        </div>
+        <blockquote class="cita mt-4 mb-0">Es posible ganar discusiones con poco esfuerzo, usando como impulso la propia fuerza del adversario. Utiliza sus valores, ejemplos y pruebas para robustecer tus propios argumentos.</blockquote>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 5
+         align-self mueve cada tarjeta por su cuenta: start arriba, center en
+         medio y end abajo. El que se enoja pierde el lugar.
+         ------------------------------------------------------------------ -->
+    <section class="verde py-5" id="capitulo-5">
+      <div class="container py-lg-4">
+        <h2 class="capitulo-titulo">5. El que se enoja pierde</h2>
+        <p class="entrada">Es sabido que las emociones juegan un papel fundamental en todas las tareas. Incluso, de acuerdo con las neurociencias, afectan a nuestros procesos mentales más elevados, como el pensamiento y la comunicación. Por eso Schopenhauer sugiere fomentar las situaciones que hagan que nuestro adversario se vea dominado por emociones fuertes como la ira.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1 align-self-start">
+            <span class="numero flex-shrink-0">24</span>
+            <div>
+              <h3 class="jugada-titulo">Desata el enojo</h3>
+              <p class="mb-0">El filósofo propone abiertamente hacer enojar al oponente, ya que así verá mermada su capacidad para responder con coherencia o percibir sus ventajas. Además, sugiere alimentar los temas o argumentos que más hacen enojar a tu contrincante, para sacarlo de sus casillas y vencerlo en sus puntos más débiles.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1 align-self-center">
+            <span class="numero flex-shrink-0">25</span>
+            <div>
+              <h3 class="jugada-titulo">La falacia ad hominem, un clásico</h3>
+              <p class="mb-0">Schopenhauer plantea enfadar a nuestro contrincante haciendo uso de recursos como insultos directos o comentarios groseros y rencorosos. Al volverse personales, las discusiones ya no tendrán sentido.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1 align-self-end">
+            <span class="numero flex-shrink-0">26</span>
+            <div>
+              <h3 class="jugada-titulo">Contradecir al oponente</h3>
+              <p class="mb-0">Las disputas hacen que alguien se moleste y exagere en lo que dice; por ende, el filósofo indica que contradecir a tu oponente puede hacer que amplíe su declaración más allá de lo que originalmente dijo. Luego, critica la exageración, para que parezca como si hubieras refutado la declaración original. Supongamos que estás discutiendo sobre la dieta vegetariana con alguien que cree que todos los vegetarianos tienen deficiencias nutricionales. Al contradecir a tu oponente, podrías exagerar su posición diciendo: “¿Estás sugiriendo que cualquier persona que elige no comer carne está condenada a tener deficiencias nutricionales graves?”.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1 align-self-start">
+            <span class="numero flex-shrink-0">27</span>
+            <div>
+              <h3 class="jugada-titulo">Desacreditar al adversario</h3>
+              <p class="mb-0">Cuando tu oponente haga una propuesta, busca inconsistencias con sus declaraciones previas, creencias, acciones o falta de acción. Un ejemplo podría ser el de un político que presenta un nuevo plan económico, y que se le responda que su propuesta no es válida porque en el pasado estuvo acusado de corrupción.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1 align-self-center">
+            <span class="numero flex-shrink-0">28</span>
+            <div>
+              <h3 class="jugada-titulo">Una objeción falsa</h3>
+              <p class="mb-0">En esta técnica, presentas una objeción que parece vencer a tu oponente ante los ojos de la audiencia, incluso si la objeción no es válida. El impacto es mayor si hace que el oponente parezca ridículo o si la audiencia se divierte. Si el oponente necesita ofrecer una explicación larga y compleja para corregirte, es probable que el público no esté dispuesto a prestar atención.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1 align-self-end">
+            <span class="numero flex-shrink-0">29</span>
+            <div>
+              <h3 class="jugada-titulo">Reducir al silencio al oponente</h3>
+              <p class="mb-0">Cuando planteas una pregunta o argumento y tu oponente evade con una respuesta indirecta o intenta cambiar de tema, significa que has identificado un punto débil. Has dejado a tu oponente en silencio. En este caso es crucial persistir en el tema y no permitir que el oponente lo evite.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column gap-3 flex-grow-1 align-self-start">
+            <span class="numero flex-shrink-0">30</span>
+            <div>
+              <h3 class="jugada-titulo">Cuestionar las motivaciones de tu adversario</h3>
+              <p class="mb-0">En lugar de desafiar las ideas de tu oponente, enfócate en comprender sus motivaciones. Si logras demostrar que la opinión del oponente, incluso si es correcta, se alinea claramente con sus propios intereses, es probable que la abandone rápidamente, ya que quedará al descubierto cómo sus propias motivaciones pueden afectar su posición en el debate.</p>
+            </div>
+          </article>
+        </div>
+        <blockquote class="cita mt-4 mb-0">En las discusiones, las emociones suelen exaltarse. Mantén la calma y desata el enojo de tu oponente. Haz preguntas que sabes que no tiene cómo responder, cuestiona sus motivaciones, contradice sus argumentos con exageraciones.</blockquote>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 6
+         flex-column pone una debajo de otra y align-items-center las centra:
+         lo más sencillo de Flexbox.
+         ------------------------------------------------------------------ -->
+    <section class="negro py-5" id="capitulo-6">
+      <div class="container py-lg-4">
+        <h2 class="capitulo-titulo">6. Argumentar con sencillez y elegancia</h2>
+        <p class="entrada">A Schopenhauer no le interesaba la verdad objetiva y comprobable de nuestros argumentos, sino si eran aceptados o no por el común de las personas. Por eso, usar ideas simples y presentarlas gradualmente es una buena estrategia de persuasión.</p>
+        <div class="d-flex flex-column align-items-center gap-3">
+          <article class="jugada verde rounded-4 d-flex flex-column flex-sm-row gap-3 col-12 col-lg-8">
+            <span class="numero flex-shrink-0">31</span>
+            <div>
+              <h3 class="jugada-titulo">Presentar primero una solución fácil, luego la verdadera propuesta</h3>
+              <p class="mb-0">Cuando enfrentes la dificultad de demostrar una idea, una estrategia efectiva es presentar temporalmente una posición fácilmente aceptada o rechazada por tu oponente como base de tu argumento. Si el oponente la rechaza, puedes resaltar la falta de consideración hacia una propuesta genuina. Si la acepta, puedes luego intentar demostrar tu idea original o sostener que ya está respaldada por la aceptación previa.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column flex-sm-row gap-3 col-12 col-lg-8">
+            <span class="numero flex-shrink-0">32</span>
+            <div>
+              <h3 class="jugada-titulo">Rebatir argumentos sin esfuerzo</h3>
+              <p class="mb-0">Los argumentos no tienen que ser ciertos ni profundos para persuadir. Cuando tu oponente dé un argumento simple, contrarréstalo mostrando que es básico. Es más efectivo responder con otro argumento sencillo para desacreditarlo. Imaginemos una discusión sobre la importancia de hacer ejercicio. El oponente presenta un argumento superficial, tal como: “Hacer ejercicio es aburrido”. En lugar de entrar en detalles complejos, podrías contraargumentar de manera igualmente simple: “No es aburrido si encuentras una actividad que disfrutes, como bailar, escuchar música o tu podcast favorito, el Podcast del Jaguar Negro”.</p>
+            </div>
+          </article>
+          <article class="jugada verde rounded-4 d-flex flex-column flex-sm-row gap-3 col-12 col-lg-8">
+            <span class="numero flex-shrink-0">33</span>
+            <div>
+              <h3 class="jugada-titulo">Una respuesta general también es efectiva</h3>
+              <p class="mb-0">Cuando tu oponente te desafíe a que objetes algo específico en su argumento y no tengas mucho para decir al respecto, trata de hacer que su argumento sea menos detallado o específico.</p>
+            </div>
+          </article>
+        </div>
+        <blockquote class="cita mt-4 mb-0">Para persuadir al otro, es mejor comunicar de forma gradual ideas simples. Apelar al sentido común, aunque sepamos que está equivocado, resulta aceptable, sencillo de entender y difícil de refutar sin argumentos complejos que pierden el interés de una audiencia.</blockquote>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULO 7
+         order-last manda la conclusión hasta abajo, aunque en el HTML está
+         escrita antes que las tarjetas. El orden sí altera el producto.
+         ------------------------------------------------------------------ -->
+    <section class="verde py-5" id="capitulo-7">
+      <div class="container py-lg-4">
+        <h2 class="capitulo-titulo">7. El orden de los factores sí altera el producto</h2>
+        <p class="entrada">Fiel a la retórica griega y romana, Schopenhauer destacaba la importancia del orden en nuestro discurso, sobre todo de la conclusión que se puede extraer de nuestras premisas.</p>
+        <div class="d-flex flex-column gap-3">
+          <blockquote class="cita order-last mb-0">Si no revelamos nuestra conclusión o posición hasta el final del debate, podemos persuadir lentamente a nuestro adversario a través de pequeños argumentos en los que encontramos acuerdos comunes. Esta estrategia confunde al oponente.</blockquote>
+          <article class="jugada negro rounded-4 d-flex flex-column flex-sm-row gap-3">
+            <span class="numero flex-shrink-0">34</span>
+            <div>
+              <h3 class="jugada-titulo">Aceptar los argumentos del oponente, pero no sus conclusiones</h3>
+              <p class="mb-0">Schopenhauer nos aconseja entender el razonamiento de nuestro oponente, aunque no estemos de acuerdo con sus conclusiones. Esto significa que en un debate podemos reconocer la lógica que hay detrás de lo que dice la otra persona, aun cuando no compartimos su punto final. Por ejemplo, si discutimos sobre cómo manejar la economía, y el otro argumenta que es crucial ser cuidadosos con el gasto, podemos aceptar su lógica. Sin embargo, en lugar de apoyar recortes drásticos, podríamos proponer maneras más equitativas de manejar las finanzas públicas, tratando de encontrar el equilibrio entre la responsabilidad fiscal y el bienestar social.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column flex-sm-row gap-3">
+            <span class="numero flex-shrink-0">35</span>
+            <div>
+              <h3 class="jugada-titulo">Presenta tus argumentos, pero no tus conclusiones</h3>
+              <p class="mb-0">No le digas a tu adversario directamente que acepte tu idea final. Mejor, presenta la conclusión como si ya la hubiera aceptado.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column flex-sm-row gap-3">
+            <span class="numero flex-shrink-0">36</span>
+            <div>
+              <h3 class="jugada-titulo">Deja tu conclusión para el final</h3>
+              <p class="mb-0">Guarda la conclusión hasta el final y entrelaza las premisas en la conversación. Así puedes mantener oculta la estrategia hasta que hayas obtenido todas las concesiones para lograr tu objetivo. Por ejemplo, en una discusión sobre la importancia de la tecnología en la educación, podrías comenzar destacando las ventajas de la accesibilidad a la información y el aprendizaje interactivo. Luego, podrías introducir la idea de que la tecnología en el aula ha demostrado mejorar las habilidades de resolución de problemas entre los estudiantes. A medida que tu oponente concuerda con estas premisas, retienes la conclusión de que la integración de la tecnología en la educación es crucial para preparar a los estudiantes para el mundo moderno.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column flex-sm-row gap-3">
+            <span class="numero flex-shrink-0">37</span>
+            <div>
+              <h3 class="jugada-titulo">Otra variante, dar por sentada tu conclusión</h3>
+              <p class="mb-0">Si tu adversario ha reconocido la totalidad o la mayoría de tus premisas, evita solicitarle directamente que acepte tu conclusión. En su lugar, extrae la conclusión tú mismo como si también hubiera sido aceptada.</p>
+            </div>
+          </article>
+          <article class="jugada negro rounded-4 d-flex flex-column flex-sm-row gap-3">
+            <span class="numero flex-shrink-0">38</span>
+            <div>
+              <h3 class="jugada-titulo">Confusión en las premisas</h3>
+              <p class="mb-0">Inducir a error a tu oponente. Si ha respondido a varias de tus preguntas sin beneficiar tu conclusión, avanza hacia ella, incluso si no es lógico. Si tu oponente es reservado o carece de astucia, y tú tienes confianza y elocuencia, esta estrategia podría tener éxito fácilmente. Por ejemplo, si tu oponente no respalda la idea de aumentar el presupuesto de salud, destaca sus respuestas anteriores para afirmar que está de acuerdo en mejorar la atención médica, incluso si no lo ha expresado claramente.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ------------------------------------------------------------------
+       GLOSARIO
+       d-flex con flex-column flex-lg-row: apilado en celular, en fila en
+       computadora.
+       ------------------------------------------------------------------ -->
+  <footer class="negro py-5" id="glosario">
+    <div class="container d-flex flex-column flex-lg-row gap-3 gap-lg-5">
+      <h2 class="capitulo-titulo">Glosario</h2>
+      <div>
+        <h3 class="jugada-titulo">Concesión</h3>
+        <p>Es el acto de otorgar o permitir algo a alguien como un derecho, un permiso o un beneficio, generalmente por parte de una autoridad o institución. También puede referirse a un contrato mediante el cual una empresa obtiene el derecho de explotar un servicio o recurso público (por ejemplo, una autopista o una cafetería en un parque).</p>
+        <p class="mb-0">Ejemplo: “El ayuntamiento dio una <strong>concesión</strong> a una empresa para administrar los estacionamientos del centro de la ciudad.”</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
