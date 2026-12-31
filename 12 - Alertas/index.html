@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: ALERTAS
+     Objetivo: usar los tipos de alerta de Bootstrap. Al terminar de leer
+     un capítulo, su alerta cambia de pendiente a completado.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Implacable | Alertas con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Mulish:wght@400;700&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       En celular se apila; desde 992px la canasta queda a la derecha.
+       ------------------------------------------------------------------ -->
+  <header class="banner" id="inicio">
+    <div class="container d-flex flex-column flex-lg-row align-items-center justify-content-between gap-4">
+      <div>
+        <p class="autor">Tim S. Grover <span>y Shari Lesser Wenk</span></p>
+        <h1 class="titulo">Implacable</h1>
+        <p class="subtitulo">De bueno a excelente y a imparable</p>
+      </div>
+      <img class="canasta" src="canasta.svg" alt="">
+    </div>
+  </header>
+
+  <!-- ------------------------------------------------------------------
+       MARCADOR
+       sticky-top lo deja pegado arriba. alertas.js cambia el número y el
+       ancho de la barra (progress-bar) con cada capítulo completado.
+       ------------------------------------------------------------------ -->
+  <div class="marcador sticky-top">
+    <div class="container d-flex align-items-center gap-3 py-2">
+      <span class="puntos"><span id="puntos">0</span> / 10</span>
+      <div class="progress flex-grow-1" role="progressbar" aria-label="Capítulos completados" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <div class="progress-bar" id="barra"></div>
+      </div>
+      <button class="btn btn-sm btn-outline-light" id="reiniciar" type="button">Empezar de nuevo</button>
+    </div>
+  </div>
+
+  <main class="container py-5">
+
+    <!-- ------------------------------------------------------------------
+         ALERTA QUE SE CIERRA
+         alert-dismissible deja lugar para el botón y data-bs-dismiss la cierra
+         (necesita el JavaScript de Bootstrap). fade y show la desvanecen.
+         ------------------------------------------------------------------ -->
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+      <h2 class="alert-heading">Cómo funciona</h2>
+      <p class="mb-0">Cada capítulo termina con una alerta. Cuando llegues a ella, se marcará como completado y sumarás un punto.</p>
+      <button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+
+    <!-- ------------------------------------------------------------------
+         ÍNDICE
+         alertas.js pone la clase completado en los capítulos terminados.
+         ------------------------------------------------------------------ -->
+    <nav class="row row-cols-1 row-cols-md-2 g-3 mb-5" aria-label="Índice de capítulos">
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-1"><span class="etiqueta-numero">1</span><span>La grandeza se define por lo intrépido que eres ante la negatividad</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-2"><span class="etiqueta-numero">2</span><span>Aspira a ser un cleaner porque te enseña a crear nuevas metas cada vez que alcanzas tu mejor marca personal</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-3"><span class="etiqueta-numero">3</span><span>Tener confianza en ti mismo es bueno cuando estás seguro de tu capacidad para obtener los resultados adecuados</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-4"><span class="etiqueta-numero">4</span><span>Los cleaners siempre aspiran al máximo nivel, y lanzan sus tiros, estén o no bajo presión</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-5"><span class="etiqueta-numero">5</span><span>El fracaso solo se convierte en algo malo cuando te niegas a aprender de él</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-6"><span class="etiqueta-numero">6</span><span>La toma de decisiones es una parte fundamental de lo que te convierte en un triunfador porque te ayuda a conseguir más en menos tiempo</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-7"><span class="etiqueta-numero">7</span><span>Lo que te convierte en un ganador es tu capacidad para seguir comprometido y dedicado incluso cuando estás en la cima</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-8"><span class="etiqueta-numero">8</span><span>Cuando estés en la cima de tu carrera, la gente te temerá más de lo que te quiere</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-9"><span class="etiqueta-numero">9</span><span>Tu determinación de no retroceder fácilmente es lo que te define como ganador</span></a></div>
+      <div class="col"><a class="etiqueta h-100" href="#capitulo-10"><span class="etiqueta-numero">10</span><span>Conclusión</span></a></div>
+    </nav>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         alert-primary  frases importantes      alert-warning  consejos
+         alert-secondary  capítulo pendiente    alert-success  completado
+         ------------------------------------------------------------------ -->
+    <section class="capitulo" id="capitulo-1">
+      <h2 class="capitulo-titulo"><span>1</span> La grandeza se define por lo intrépido que eres ante la negatividad</h2>
+      <p>La gente que gana es la que no abandona cuando las cosas se ponen difíciles. Los ganadores ven el abandono como la última opción; e incluso en ese caso, se aseguran de no llegar nunca a la fase en la que tengan que abandonar. Los mayores líderes del mundo son los que fracasaron varias veces. Lo que distingue a estos líderes de la persona media es que aprenden de sus errores. Mientras que los que abandonan se dan por vencidos, los ganadores se meten de lleno en la tormenta con la firme determinación de salir por el otro lado.</p>
+      <blockquote class="alert alert-primary">No todo es alcanzable, pero no hay límites a lo que puedes conseguir si eres decidido y hábil respecto a tus objetivos.</blockquote>
+      <p>Muchas cosas que existen hoy en día parecen improbables; sin embargo, con la fuerza de voluntad y la determinación de algunas personas, se han hecho realidad. Un ganador implacable no deja de intentar ganar en ningún momento. No importa si tiene una buena ventaja o si va perdiendo por mucho; seguirá luchando por la victoria. No se distrae fácilmente, y para él, ganar no es una elección, es una necesidad.</p>
+      <p>En este resumen se explican las diferencias y similitudes entre los 3 comportamientos humanos que se mencionan a continuación, de forma que te resulte fácil pasar de bueno a excelente, y de excelente a implacable. Cada individuo pertenece a una de estas 3 categorías. Lo que tienes que hacer es identificar a cuál perteneces y ver si necesitas un cambio.</p>
+      <p>Este resumen examina la diferencia entre un cleaner, un closer y un cooler. Estos 3 términos explican los rasgos humanos, y te ayudarán a distinguir entre ser un ganador o un fracasado.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 1 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-2">
+      <h2 class="capitulo-titulo"><span>2</span> Aspira a ser un cleaner porque te enseña a crear nuevas metas cada vez que alcanzas tu mejor marca personal</h2>
+      <p>3 personalidades que definen a todo ser humano.</p>
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-4"><div class="tipo h-100"><h3>Cooler</h3><p class="mb-0">Esta es la categoría de individuos que no se valoran lo suficiente como para conseguir nada. Se rinden al menor inconveniente y siempre se apresuran a culpar a los demás. Es lo que Covey llamaría una persona reactiva.</p></div></div>
+        <div class="col-12 col-lg-4"><div class="tipo h-100"><h3>Closer</h3><p class="mb-0">Los de este grupo se debaten entre rendirse y ser valientes. Parece que nunca son capaces de dar ese gran salto de fe por miedo.</p></div></div>
+        <div class="col-12 col-lg-4"><div class="tipo h-100"><h3>Cleaner</h3><p class="mb-0">Son los más valientes de todos. Nunca se dejan intimidar por una situación, y encuentran la manera de prosperar incluso cuando las cosas son difíciles.</p></div></div>
+      </div>
+      <p>Para vivir una vida mejor, deberías intentar ser un cleaner. Ser inquebrantable implica serlo. Los cleaners no piensan mucho más allá de la fama y el crédito; no consideran solo el presente, ya que nunca están satisfechos con lo que han logrado. Ser excelente es admirable y agradable, pero no se acerca ni de lejos a ser el mejor. Ser el mejor te convierte en un icono, y ser el más grande te convierte en leyenda.</p>
+      <p>Los cleaners son persistentes en sus búsquedas porque no solo tienen talento: también son trabajadores y perspicaces sobre el siguiente paso a dar. Como cleaner, tu energía te proporciona un impulso que te permite seguir adelante incluso cuando los demás van más despacio. Te has fijado un objetivo y harás todo lo posible por alcanzarlo.</p>
+      <p>Actúa sin perder el tiempo, sin caos y con cuidado de no permitir que tus emociones saquen lo mejor de ti.</p>
+      <p>Cada cleaner tiene una zona que solo le pertenece a él. Es un espacio personal que no está abierto a ninguna otra persona. Crear esta zona es el primer paso para convertirse en un cleaner. Al entrenar en ella y excluir todo lo demás, puedes controlar lo incontrolable. Como cleaner debes acceder a un lugar donde solo estás tú y no te afectan las distracciones. Este lugar es donde las mentes creativas intentan cosas que a los demás les pueden parecer estúpidas. Necesitas estar solo; cualquiera que intente entrar en tu lugar debe ser expulsado. Quédate allí y consigue lo que te propongas.</p>
+      <p>Tu capacidad para manejar tu entorno y la vida de los demás determina tu éxito o fracaso en la vida. No tienes miedo ni ansiedades mientras estás en tu zona.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 2 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-3">
+      <h2 class="capitulo-titulo"><span>3</span> Tener confianza en ti mismo es bueno cuando estás seguro de tu capacidad para obtener los resultados adecuados</h2>
+      <p>Los humanos nacen inflexibles y son entrenados para ceder por los valores y tradiciones de la sociedad. Piensa en los bebés, que reconocen instintivamente sus deseos fundamentales y gritan o lloran hasta que los satisfacen. No tiene sentido pelearse con los recién nacidos o intentar persuadirlos de que hagan algo; siempre harán lo que quieran. Los bebés son intrínsecamente obstinados. Como no se dan cuenta de lo tiernos y frescos que son, la gente se empeña en bloquear sus emociones. En estos momentos se entrena a los recién nacidos para que sean buenos. Debes ser consciente de quién eres y no reprimir tu energía e intuiciones naturales a fin de ser amable.</p>
+      <blockquote class="alert alert-primary">No puedes ser grande sin instintos que agudicen tus reflejos. Aprende a construir sobre lo que ya tienes, y busca siempre en tu interior lo que es real.</blockquote>
+      <p>Hay partes oscuras en tu mente y en tu espíritu que no pueden ver la luz ni ser amables. Estos aspectos oscuros te ayudan a convertirte en quien realmente eres, en la persona que tu intuición quiere que seas. Hay un poder irrefutable que alimenta los actos y te impulsa a ser extraordinario en lo más profundo de ti. Cueste lo que cueste, no podrás cambiar este aspecto. Necesitas este lado oscuro para alcanzar el éxito y la prosperidad.</p>
+      <p>El lado oscuro es tu fuente de combustible y energía, que te impulsa a hacer más. Sin embargo, es crucial que tengas en cuenta que este lado oscuro no consiste en correr riesgos tontos y meterse en líos. Para mantenerlo a raya, tendrás que ejercer mucho autocontrol. Porque eres un ganador y nada más, canaliza este lado para impulsarte hacia las siguientes etapas de la vida.</p>
+      <div class="alert alert-warning">
+        <p class="mb-0">Sé como un Jedi: equilibra la luz y la oscuridad.</p>
+      </div>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 3 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-4">
+      <h2 class="capitulo-titulo"><span>4</span> Los cleaners siempre aspiran al máximo nivel, y lanzan sus tiros, estén o no bajo presión</h2>
+      <p>Los coolers siempre tienen miedo a estar al mando, por lo que no se preparan adecuadamente para un escenario en el que deban ser los mejores. Por otra parte, los closers son inestimables en situaciones de mucha presión. Los cleaners suelen ser salvavidas.</p>
+      <blockquote class="alert alert-primary">La presión no afecta a los ganadores. Es una situación en la que prosperan.</blockquote>
+      <p>Recuerda cómo Kojiro Sasaki, un espadachín japonés, decía que siempre brillaba más cuando perdía un combate; aprendía de este, por eso era llamado el primero bajo el sol.</p>
+      <p>Nadie nace con la capacidad inherente de llegar y encontrar la solución en el último minuto. La preparación y la oportunidad sustituyen a lo que la gente cree que es una capacidad innata para llegar a tiempo.</p>
+      <p>Un competidor siempre está bajo presión para atacar y conquistar. Los cleaners prosperan bajo presión porque esta alimenta su deseo de hacer más. A diferencia de los closers, que llegan justo cuando una crisis los requiere, los cleaners viven cada momento como una fuente de estrés. Se juegan el todo por el todo. Ser persistente implica esforzarse constantemente para conseguir un resultado positivo, independientemente de las circunstancias. Es muy duro lanzar el último tiro, no porque vayan a fallar, sino porque la gente quiere que sigan dando en el blanco. El problema de los closers es que cuando empiezan a un nivel muy alto, corren el peligro de caer muy rápidamente.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 4 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-5">
+      <h2 class="capitulo-titulo"><span>5</span> El fracaso solo se convierte en algo malo cuando te niegas a aprender de él</h2>
+      <p>Cuando se trata de una crisis, los cleaners son las personas ideales a las que dirigirse. Es a quienes se llama para hacer frente a situaciones que están a punto de descontrolarse. El deber del cleaner es dar la vuelta a negocios problemáticos, reunir un equipo ganador y poner en marcha cosas que no funcionan. El trabajo lo expone a escrutinio y duras críticas, por lo que debe tener confianza en su trabajo. La confianza no implica necesariamente exactitud.</p>
+      <p>Cuando ves algo que no funciona, pero tienes la flexibilidad y la experiencia para hacer los cambios y correcciones necesarios, tienes confianza.</p>
+      <p>Un cleaner no se ahoga, se ajusta con rapidez, construye y planifica con antelación.</p>
+      <blockquote class="alert alert-primary">Los coolers se despreocupan de la competencia. Lo único que les importa es ganar.</blockquote>
+      <p>Cuando eres un cleaner todos los partidos son importantes. Querrás jugar y ganar por sencillo o difícil que sea. Aunque tengas un competidor o adversario poderoso, tu entusiasmo de cleaner siempre te impulsará a ser mejor que él. No porque te fascine tu adversario, sino porque te obsesiona convertirte en el más grande.</p>
+      <p>Los cleaners vigilan de cerca a sus adversarios sin ser demasiado evidentes al respecto. Buscan y aprovechan los defectos y carencias de su oponente.</p>
+      <p>Las cosas tienden a desmoronarse cuando no controlas tus emociones. Por eso debes actuar con cautela. Los cleaners realizan sus tareas de manera que animan al resto del equipo. Tienen un sentido natural para saber quién está preparado y quién no. Observan a sus oponentes sin dejarse sorprender desprevenidos. Los cleaners son observadores agudos que pueden calcular rápidamente las situaciones.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 5 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-6">
+      <h2 class="capitulo-titulo"><span>6</span> La toma de decisiones es una parte fundamental de lo que te convierte en un triunfador porque te ayuda a conseguir más en menos tiempo</h2>
+      <p>El mejor enfoque para lograr un progreso significativo es creer en ti mismo. Ten siempre fe en tu capacidad de tomar decisiones. El tiempo no espera a nadie, y si pierdes demasiado tiempo reflexionando sobre los problemas, ya los estará resolviendo otra persona. Si no tomas una decisión, se tomará una por ti. Un cleaner toma sus propias decisiones porque no le gusta que otros lo hagan por él. No le preocupa lo que los demás piensan de sus elecciones: un cleaner toma una decisión y la lleva a cabo.</p>
+      <blockquote class="alert alert-primary">No le des demasiadas vueltas a tu problema, ya que solo aumentarás tus dudas y te preocuparás innecesariamente.</blockquote>
+      <p>Recuerda lo que dice Mark Manson sobre el bucle de retroalimentación del infierno. Lo que quiere decir sentirse mal por sentirse mal.</p>
+      <p>Como cleaner, enfrenta y toma decisiones cuando los demás se hagan preguntas y no sepan qué hacer. Debes comportarte constantemente como un líder porque lo eres. Estás fuera de tu zona cuando piensas demasiado; vuelve a ella tomando decisiones.</p>
+      <p>Como a tu energía no le gusta seguir las decisiones de los demás, deben seguir las tuyas. Esto no quiere decir que no seas receptivo a las ideas u opiniones ajenas, pero implica que no debes demorarte demasiado en una situación hipotética.</p>
+      <p>Lo que diferencia a los cleaners de los closers y los coolers es que son rápidos a la hora de tomar decisiones calculadas. Estas decisiones los ayudan a hacer sentir que su presencia es lo que los hace importantes en situaciones difíciles. Mientras los demás siguen pensando, ellos ya están actuando.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 6 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-7">
+      <h2 class="capitulo-titulo"><span>7</span> Lo que te convierte en un ganador es tu capacidad para seguir comprometido y dedicado incluso cuando estás en la cima</h2>
+      <p>Hay una diferencia significativa entre llegar a la cima y mantenerse en ella. Muchas personas cometen el error de aceptar cualquier cosa que les ofrezcan porque la recompensa parece merecer la pena. Según la regla del cleaner: si tu oponente indica que has tenido suerte, indica que estás haciendo algo correctamente.</p>
+      <blockquote class="alert alert-primary">Conseguir un trabajo no garantiza que lo conserves. Debes seguir ganando porque un triunfo momentáneo no tiene sentido.</blockquote>
+      <p>En este mundo no hay atajos ni golpes de suerte. Muchos deportistas cobran grandes cantidades de dinero porque sus equipos, empresas o patrocinadores reconocen la valía de lo que tienen que dar. No importa lo que te hayan dado: es el valor del trabajo que realizas como cleaner lo que te produce placer.</p>
+      <blockquote class="alert alert-primary">La grandeza te convierte en leyenda. Ser el mejor te convierte en icono. Si quieres ser grande, ofrece lo inesperado. Si quieres ser el mejor, haz un milagro. Tim S. Grover.</blockquote>
+      <p>El camino más sencillo o rápido no es necesariamente el más seguro. No debes pensar que solo por haber llegado a la cima debes dejarlo. Esta mentalidad solo te llevará a la zona cero, que es el último lugar a donde quieres ir.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 7 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-8">
+      <h2 class="capitulo-titulo"><span>8</span> Cuando estés en la cima de tu carrera, la gente te temerá más de lo que te quiere</h2>
+      <p>Cuando eres el mejor, siempre hay alguien que quiere adelantarte y ocupar tu lugar en el trono. Nadie podrá jamás desplazar a un cleaner. Defienden su trono con todo lo que tienen, por eso son más temidos que queridos. A un cooler se le quiere, a un closer se le aprecia, pero a un cleaner se le teme, y luego se le admira por lograr precisamente lo que todos pensaban que haría.</p>
+      <p>Cuando se trata de planificar, un cleaner suele ser tranquilo. Se retiran tranquilamente a sus zonas y construyen meticulosamente un tsunami masivo que lo aniquilará todo cuando lo liberen. Los demás no son conscientes de lo que va a ocurrir y, cuando se dan cuenta, es demasiado tarde para intervenir.</p>
+      <blockquote class="alert alert-primary">No te preocupes por si gustas o no a los demás: en lugar de eso, céntrate en hacerlo tan brillantemente que te envidien y te apoyen.</blockquote>
+      <p>Los cleaners solo confían en unos pocos individuos, porque la persona equivocada puede derribarlos rápidamente de su trono. Como siempre están alerta por si alguien intenta usurpar su reino, les cuesta confiar en muchas personas a la vez. En cambio, la gente con la que trabajan debe poder confiar en ellos y ellos deben poder confiar en su gente.</p>
+      <blockquote class="alert alert-primary">Ser el mejor significa diseñar tu vida de modo que nunca te detengas hasta que consigas lo que quieres, y luego sigas hasta que consigas lo siguiente. Y entonces vas por más. Tim S. Grover.</blockquote>
+      <p>Debes rodearte de personas que puedan alcanzar tu nivel como cleaner. Los cleaners tienen tanta energía que desprecian la energía negativa. Si confían en ti, quieren poder contar contigo en todo momento, y no debes defraudarlos. Para tomar grandes decisiones, rodéate de personas excelentes en todo momento.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 8 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-9">
+      <h2 class="capitulo-titulo"><span>9</span> Tu determinación de no retroceder fácilmente es lo que te define como ganador</h2>
+      <p>A menos que decidan lo contrario, los cleaners siempre encuentran la forma de recuperarse tras una caída. Cuando un cleaner dice que está acabado, lo dice en serio. No reconoce el fracaso, por eso nadie le dice que está acabado. Lo que otros perciben como fracaso, un cleaner lo ve como una oportunidad de hacerse con el control de una situación. Asume el riesgo independientemente de la probabilidad de éxito. Cuando un método falla, intenta otro hasta conseguir los resultados deseados. A un cleaner no le importa el tiempo que tarde: al final encontrará un método para tomar el control del asunto.</p>
+      <blockquote class="alert alert-primary">El fracaso solo se produce cuando reconoces que has fracasado y no aprendes de tus errores.</blockquote>
+      <p>El fracaso, como el éxito, es un estado mental: el logro para una persona puede ser el fracaso de otra. Debes construir tu visión como una fuerza imparable que se niega a rendirse. Un cooler reconoce sus limitaciones y abandona, mientras que un closer conoce sus limitaciones pero persevera. Un cleaner sabe de lo que es capaz y se atiene a ello hasta que decide probar algo nuevo.</p>
+      <blockquote class="alert alert-primary">La gente no cambia. Quiero que confíes en quien ya eres, y que llegues a esa zona en la que puedes dejar fuera todo el ruido, toda la negatividad y el miedo y las distracciones y las mentiras, y conseguir lo que quieres, en lo que sea que hagas. Tim S. Grover.</blockquote>
+      <p>Como te esfuerzas constantemente por conseguir más, no reconoces tus logros. Un cleaner espera constantemente el siguiente paso. Como nunca está contento, no pasa mucho tiempo celebrando. Un cleaner busca constantemente más. Todo lo que haces como cleaner es por ti, por tu energía y por tu deseo, no por el bien de los demás.</p>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 9 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <section class="capitulo" id="capitulo-10">
+      <h2 class="capitulo-titulo"><span>10</span> Conclusión</h2>
+      <p>Los cleaners tienen emociones fugaces de “es suficiente” seguidas de una oleada de entusiasmo que grita “más”. Reconoce que los días dorados se han acabado y que hay que preparar y lograr un nuevo triunfo. Los cleaners auténticos suelen estar en su punto más bajo cuando alcanzan el éxito. No pueden esperar para volver a trabajar, así que están listos para dejar atrás la fiesta y ponerse manos a la obra. Tienen una actitud de nunca rendirse que les permite buscar la perfección y exigir más.</p>
+      <blockquote class="alert alert-primary">Para los humanos mucho nunca es suficiente.</blockquote>
+      <p>Cuando un cleaner hace las cosas bien, todos se benefician. Prospera en el espacio entre lo casi perfecto y lo perfecto. Acortará la distancia, por mucho que lleve o por muy difícil que sea. Los cleaners son líderes orientados a objetivos que harán todo lo posible por alcanzarlos.</p>
+      <p>El éxito no llega a los que esperan, sino a los que actúan. Tu capacidad para identificarte como cleaner es crucial para tu deseo de ser el más grande, ser el mejor, mejor que nadie más. Los cleaners son victoriosos, y solo los victoriosos pueden llegar a ser imparables. Tu elección ahora decidirá la ruta que tomarás en el futuro. Los cleaners prosperan cuando las cosas se ponen difíciles. No te rebajas al nivel de nadie, sino que animas a los demás a ponerse a tu altura. Nunca más tendrás que competir contra nadie. Ellos se verán obligados a competir contigo.</p>
+      <div class="alert alert-warning">
+        <h3 class="alert-heading">Prueba esto</h3>
+        <p class="mb-0">Realiza una introspección para saber si eres un cooler, closer o cleaner. Describe tus ambiciones, evalúa tu posición y sigue las directrices que darán forma a un auténtico cleaner.</p>
+      </div>
+      <div class="final alert alert-secondary d-flex align-items-center gap-3 mb-0" role="status">
+        <svg class="aro" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="4" width="40" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle class="balon" cx="32" cy="34" r="8"/>
+          <path d="M18 34H46M22 35L27 56M42 35L37 56M32 35V56M25 45H39" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="mensaje mb-0">Capítulo 10 pendiente.</p>
+        <button class="btn btn-sm ms-auto" type="button">Marcar</button>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         ALERTA FINAL
+         Empieza oculta con d-none; aparece al completar todos los capítulos.
+         ------------------------------------------------------------------ -->
+    <div class="alert alert-success d-none text-center" id="ganaste" role="status">
+      <h2 class="alert-heading">10 de 10: libro completado</h2>
+      <p class="mb-0">Terminaste Implacable. <a class="alert-link" href="#inicio">Volver al inicio</a></p>
+    </div>
+
+  </main>
+
+  <!-- El JavaScript de Bootstrap cierra las alertas; alertas.js es de esta práctica -->
+  <script src="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="alertas.js"></script>
+</body>
+</html>
