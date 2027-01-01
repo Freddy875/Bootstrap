@@ -1,0 +1,238 @@
+/* ==================================================================
+   ESTILOS DE LA PRÁCTICA DE BOTONES
+   Objetivo: crear botones con los colores de la portada a partir de las
+   variables de Bootstrap.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   PALETA
+   El atardecer de la portada, del sol hacia el cielo.
+   ------------------------------------------------------------------ */
+:root {
+  --amarillo: #f8ce46;
+  --miel: #efaf4b;
+  --naranja: #ec762e;
+  --rojo: #cf4b36;
+  --negro: #000000;
+  --blanco: #ffffff;
+}
+
+/* ------------------------------------------------------------------
+   TIPOGRAFÍA
+   Letra alta en los títulos y una sencilla para leer.
+   ------------------------------------------------------------------ */
+body {
+  background-color: var(--negro);
+  color: var(--blanco);
+  font-family: "Mulish", system-ui, sans-serif;
+  line-height: 1.75;
+}
+
+.titulo,
+.subtitulo,
+.boton-capitulo {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+}
+
+.titulo {
+  max-width: 4.6em;
+  margin: 0;
+  font-size: clamp(4.5rem, 12vw, 9.25rem);
+  line-height: 1;
+}
+
+.subtitulo {
+  margin: 1rem 0 0;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.1;
+}
+
+/* ------------------------------------------------------------------
+   BANNER
+   El cielo es rojo arriba y se aclara hacia el horizonte. El cerro negro
+   de lobo.svg se une con el fondo de la página.
+   ------------------------------------------------------------------ */
+.banner {
+  position: relative;
+  min-height: min(44rem, 92vh);
+  padding-top: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  background: linear-gradient(
+    var(--rojo) 67%,
+    var(--naranja) 67% 79%,
+    var(--miel) 79%
+  );
+}
+
+.banner .container {
+  position: relative; /* el título va delante del paisaje */
+}
+
+.paisaje {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: max(100%, 60rem);
+}
+
+/* ------------------------------------------------------------------
+   VARIANTES DE BOTÓN
+   Bootstrap pinta cada botón con variables --bs-btn-*. Cambiarlas crea
+   una variante nueva. --sol es de esta práctica: el color de su sol.
+   ------------------------------------------------------------------ */
+.btn-amarillo {
+  --bs-btn-bg: var(--amarillo);
+  --bs-btn-color: var(--negro);
+  --bs-btn-border-color: var(--amarillo);
+  --bs-btn-hover-bg: #fbdc78;
+  --bs-btn-hover-color: var(--negro);
+  --bs-btn-hover-border-color: #fbdc78;
+  --bs-btn-active-bg: #fbdc78;
+  --bs-btn-active-color: var(--negro);
+  --bs-btn-active-border-color: #fbdc78;
+  --sol: var(--rojo);
+}
+
+.btn-miel {
+  --bs-btn-bg: var(--miel);
+  --bs-btn-color: var(--negro);
+  --bs-btn-border-color: var(--miel);
+  --bs-btn-hover-bg: #f4c478;
+  --bs-btn-hover-color: var(--negro);
+  --bs-btn-hover-border-color: #f4c478;
+  --bs-btn-active-bg: #f4c478;
+  --bs-btn-active-color: var(--negro);
+  --bs-btn-active-border-color: #f4c478;
+  --sol: var(--rojo);
+}
+
+.btn-naranja {
+  --bs-btn-bg: var(--naranja);
+  --bs-btn-color: var(--negro);
+  --bs-btn-border-color: var(--naranja);
+  --bs-btn-hover-bg: #f2955c;
+  --bs-btn-hover-color: var(--negro);
+  --bs-btn-hover-border-color: #f2955c;
+  --bs-btn-active-bg: #f2955c;
+  --bs-btn-active-color: var(--negro);
+  --bs-btn-active-border-color: #f2955c;
+  --sol: var(--amarillo);
+}
+
+.btn-rojo {
+  --bs-btn-bg: var(--rojo);
+  --bs-btn-color: var(--negro);
+  --bs-btn-border-color: var(--rojo);
+  --bs-btn-hover-bg: #dc7061;
+  --bs-btn-hover-color: var(--negro);
+  --bs-btn-hover-border-color: #dc7061;
+  --bs-btn-active-bg: #dc7061;
+  --bs-btn-active-color: var(--negro);
+  --bs-btn-active-border-color: #dc7061;
+  --sol: var(--amarillo);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--blanco);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------
+   BOTÓN DE CAPÍTULO
+   El sol es ::after: un círculo escondido abajo del botón. Se asoma con
+   el mouse y sale completo cuando aria-expanded es true.
+   ------------------------------------------------------------------ */
+.boton-capitulo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 5.5rem;
+  margin-bottom: 3px;
+  padding: 1rem 8rem 1rem 1.5rem;
+  overflow: hidden;
+  border-radius: 0;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  line-height: 1.1;
+  text-align: left;
+}
+
+.numero {
+  flex-shrink: 0;
+  min-width: 1.1em;
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+.boton-capitulo::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 2.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  background-color: var(--sol);
+  border-radius: 50%;
+  transform: translateY(-35%);
+  transition: transform 0.45s ease-out;
+}
+
+.boton-capitulo:hover::after {
+  transform: translateY(-60%);
+}
+
+.boton-capitulo[aria-expanded="true"]::after {
+  transform: translateY(-4.5rem);
+}
+
+/* ------------------------------------------------------------------
+   CONTENIDO
+   ------------------------------------------------------------------ */
+.contenido {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2.5rem 1rem 3.5rem;
+}
+
+.cita {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 3px solid var(--tono);
+  color: var(--tono);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cita-amarillo {
+  --tono: var(--amarillo);
+}
+
+.cita-miel {
+  --tono: var(--miel);
+}
+
+/* El rojo es oscuro para leer sobre negro; esas citas van en naranja */
+.cita-naranja,
+.cita-rojo {
+  --tono: var(--naranja);
+}
+
+@media (max-width: 575px) {
+  .boton-capitulo {
+    padding-right: 5rem;
+  }
+
+  .boton-capitulo::after {
+    right: 1rem;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-capitulo::after {
+    transition: none;
+  }
+}

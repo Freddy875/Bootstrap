@@ -16,6 +16,7 @@ Este es un proyecto de práctica: estamos aprendiendo a usar [Bootstrap](https:/
 - `10 - Posiciones y tamaños/`: los apuntes de "Hábitos atómicos", de James Clear, con las clases de posición (`position-relative`, `absolute`, `sticky` y `fixed`) y de tamaño (`w-*`, `h-*` y `min-vh-100`). El fondo tiene 365 puntos que se llenan al avanzar en la lectura.
 - `11 - Flexbox/`: los apuntes de "38 formas de ganar una discusión", de Arthur Schopenhauer. Cada capítulo usa una clase distinta de Flexbox: `flex-wrap`, `flex-grow-1`, `justify-content-between`, `flex-row-reverse`, `align-items-*`, `align-self-*`, `flex-column` y `order-last`.
 - `12 - Alertas/`: los apuntes de "Implacable", de Tim S. Grover, con los tipos de alerta de Bootstrap (`alert-*`, `alert-dismissible`, `alert-heading`). Al llegar al final de un capítulo, su alerta cambia a completado, suma un punto en la barra de avance y se guarda en el navegador.
+- `13 - Botones/`: los apuntes de "El aullido del éxito", las lecciones de Jordan Belfort, con botones que destapan los capítulos (`btn-*`, `btn-outline-light`, `btn-lg`, `btn-sm`, `btn-group`, `disabled` y `data-bs-toggle="collapse"`). Los colores son variantes propias hechas con las variables `--bs-btn-*`.
 
 ## Cómo verlo
 
@@ -87,6 +88,12 @@ Bootstrap no está incluido en el repositorio, así que primero hay que descarga
    ├── estilos.css
    ├── alertas.js
    ├── canasta.svg
+   └── favicon.svg
+   13 - Botones/
+   ├── index.html
+   ├── estilos.css
+   ├── botones.js
+   ├── lobo.svg
    └── favicon.svg
    bootstrap-5.3.9-dist/
    └── bootstrap-5.3.9-dist/

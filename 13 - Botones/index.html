@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     PRÁCTICA: BOTONES
+     Objetivo: usar los botones de Bootstrap (variantes, tamaños, grupos y
+     estado desactivado) para destapar y tapar los capítulos con collapse.
+     ================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El aullido del éxito | Botones con Bootstrap</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Mulish:wght@400;700&display=swap">
+  <!-- Primero Bootstrap y después estilos.css, para poder personalizarlo -->
+  <link rel="stylesheet" href="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------
+       BANNER
+       lobo.svg se queda pegado abajo a la derecha del cielo.
+       ------------------------------------------------------------------ -->
+  <header class="banner">
+    <img class="paisaje" src="lobo.svg" alt="">
+    <div class="container">
+      <h1 class="titulo">El aullido del éxito</h1>
+      <p class="subtitulo">Las lecciones del lobo de Jordan Belfort</p>
+    </div>
+  </header>
+
+  <main class="container py-5">
+
+    <!-- ------------------------------------------------------------------
+         GRUPO DE BOTONES
+         btn-group junta los dos botones. btn-outline-light solo pinta el
+         contorno y disabled apaga el que no tiene nada que hacer.
+         ------------------------------------------------------------------ -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <p class="mb-0" role="status"><span id="cuenta">0</span> de 9 capítulos destapados</p>
+      <div class="btn-group" role="group" aria-label="Todos los capítulos">
+        <button class="btn btn-outline-light" id="destapar" type="button">Destapar todos</button>
+        <button class="btn btn-outline-light" id="tapar" type="button" disabled>Tapar todos</button>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------
+         CAPÍTULOS
+         Cada botón destapa lo que dice data-bs-target. btn-lg lo hace más
+         grande y w-100 ocupa todo el ancho. Bootstrap cambia aria-expanded a
+         true al destapar; estilos.css lo usa para que salga el sol.
+         Los colores (btn-amarillo, btn-rojo...) se definen en estilos.css.
+         ------------------------------------------------------------------ -->
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-amarillo boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-1" aria-expanded="false" aria-controls="capitulo-1">
+          <span class="numero">1</span>
+          <span>Raíces del éxito: los insólitos inicios de Jordan Belfort en el mundo de las finanzas</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-1">
+        <div class="contenido">
+          <p>La historia de Jordan Belfort, el infame Lobo de Wall Street, es un relato fascinante de altibajos, audacia y resiliencia. Antes de convertirse en uno de los corredores de bolsa más destacados de su tiempo, Belfort tuvo un comienzo poco convencional en el mundo de las finanzas.</p>
+          <p>Nacido el 9 de julio de 1962 en Queens, Nueva York, Belfort creció en un entorno de clase media; mostró talento natural para el comercio, ganándose la vida con la venta de helados en la playa durante el verano. Sin embargo, sus inicios en el mundo de las finanzas llegaron más tarde, cuando consiguió un trabajo como agente de bolsa en una firma de corretaje de Long Island.</p>
+          <p>A pesar de carecer de educación formal en finanzas, Belfort demostró ser un vendedor excepcionalmente hábil y pronto comenzó a destacar en su nuevo papel. Su enfoque agresivo y su habilidad para persuadir a los clientes le valieron rápidamente reconocimiento y éxito en la industria.</p>
+          <p>Sin embargo, el camino de Belfort hacia la cima no estuvo exento de desafíos. En 1987, poco después de comenzar su carrera en Wall Street, el mercado de valores experimentó un colapso masivo conocido como “Black Monday”. Este revés financiero podría haber sido devastador para muchos, pero Belfort lo vio como una oportunidad para reinventarse a sí mismo.</p>
+          <p>Fue entonces cuando decidió fundar su propia firma, Stratton Oakmont, junto con su socio de negocios Danny Porush. A pesar de las críticas y los obstáculos iniciales, lograron hacerla crecer hasta convertirla en una de las firmas más exitosas de Wall Street en la década de 1990.</p>
+          <p>El ascenso meteórico de Belfort en el mundo de las finanzas fue impulsado por su enfoque implacable, su talento para las ventas y su capacidad para superar los contratiempos. Pero su trayectoria también estuvo marcada por la controversia y el escándalo, que finalmente lo llevarían a enfrentar cargos por fraude y lavado de dinero.</p>
+          <p>A pesar de los altibajos, la historia de Belfort sigue siendo un testimonio del poder de la determinación y perseverancia en la búsqueda del éxito en el mundo de las finanzas.</p>
+          <blockquote class="cita cita-amarillo">La historia de Jordan Belfort, el Lobo de Wall Street, es un relato fascinante de audacia y resiliencia. A pesar de un inicio poco convencional, Belfort demostró ser un vendedor excepcionalmente hábil y fundó su propia firma, Stratton Oakmont, que se convirtió en una de las más exitosas de Wall Street en los años 90.</blockquote>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-1" aria-controls="capitulo-1">Tapar</button>
+          <button class="btn btn-sm btn-amarillo siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-amarillo boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-2" aria-expanded="false" aria-controls="capitulo-2">
+          <span class="numero">2</span>
+          <span>El intrigante rol de la Duquesa de Bay Ridge en la vida del Lobo de Wall Street</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-2">
+        <div class="contenido">
+          <p>Conocido como el Lobo de Wall Street, Belfort protagonizó una historia de ascenso meteórico en el mundo financiero, pero detrás de cada gran figura suele haber una influencia determinante. En el caso de Belfort, es la enigmática Duquesa de Bay Ridge.</p>
+          <p>La Duquesa de Bay Ridge fue una presencia constante en la vida de Belfort durante su ascenso en Wall Street. Aunque su identidad sigue siendo un misterio, su impacto en la vida de Belfort es innegable. Según él mismo, la Duquesa fue una figura elegante y misteriosa que le proporcionó apoyo emocional y estabilidad en momentos difíciles.</p>
+          <p>A lo largo de su carrera, Belfort se enfrentó a numerosos desafíos y obstáculos, pero la presencia de la Duquesa en su vida le brindó la fuerza y la determinación para seguir adelante. Durante los momentos de incertidumbre y caos en el mundo financiero, ella fue su ancla, su consejera y su fuente de inspiración.</p>
+          <blockquote class="cita cita-amarillo">La enigmática Duquesa de Bay Ridge tuvo un impacto determinante en la vida de Belfort. Fue su apoyo emocional y estabilidad en momentos difíciles, siendo su confidente, mentora y amiga cercana.</blockquote>
+          <p>A medida que Belfort escalaba peldaños en Wall Street, la relación con la Duquesa se volvió aún más importante. Ella era su confidente, mentora y amiga más cercana. Juntos compartieron momentos de éxito y fracaso, de alegría y dolor, enfrentando juntos cada desafío que se presentaba en su camino.</p>
+          <p>Sin embargo, a medida que Belfort alcanzaba la cima en su carrera, la relación con la Duquesa se desvaneció lentamente, dejando un vacío en su vida que nunca pudo ser llenado. A pesar de ello, su influencia perduró en el tiempo, marcando de manera indeleble su trayectoria en el mundo de las finanzas.</p>
+          <p>En última instancia, la historia del ascenso y caída de Belfort está intrínsecamente ligada a la enigmática Duquesa de Bay Ridge. Su presencia en la vida fue una fuente de fuerza y apoyo, guiándolo en momentos de oscuridad y brindándole la determinación necesaria para enfrentar los desafíos que se presentaban en su carrera.</p>
+          <p>La influencia de la Duquesa sobre Belfort trascendió el mundo financiero, dejando una huella imborrable en su vida e historia. Aunque su identidad sigue siendo un enigma, su legado perdura en la memoria de quienes conocieron su impacto en la vida de uno de los hombres más controvertidos en la historia de Wall Street.</p>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-2" aria-controls="capitulo-2">Tapar</button>
+          <button class="btn btn-sm btn-miel siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-miel boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-3" aria-expanded="false" aria-controls="capitulo-3">
+          <span class="numero">3</span>
+          <span>El desenfreno y el exceso en Wall Street</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-3">
+        <div class="contenido">
+          <p>La creación de Stratton Oakmont marcó un hito en la carrera de Belfort, llevándolo a la cima de Wall Street, marcado por la exuberancia y el exceso. Belfort consolidó la firma con una estrategia audaz: contratar a jóvenes ambiciosos y enseñarles a ser corredores de bolsa agresivos y persuasivos. Así armó un equipo de élite que se ganó rápidamente la reputación por lo implacable de sus tácticas de ventas.</p>
+          <p>Sin embargo, el éxito de Stratton estuvo plagado de escándalos y controversias. Belfort y su equipo fueron acusados de prácticas comerciales fraudulentas y manipulación de los mercados de valores, lo que eventualmente llevó al cierre de la firma y la condena de Belfort a prisión.</p>
+          <p>Pero más allá de los problemas legales, la vida de Belfort estaba marcada por la extravagancia y el derroche. Con una fortuna estimada en cientos de millones de dólares, llevaba un estilo de vida excesivo, caracterizado por lujosas mansiones, fiestas salvajes y un consumo excesivo y desenfrenado de drogas y alcohol.</p>
+          <p>Este estilo de vida no duró mucho. En 1999, fue arrestado, acusado de fraude y lavado de dinero. Tras declararse culpable, pasó casi 2 años en prisión y tuvo que pagar millones de restitución a sus víctimas.</p>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-3" aria-controls="capitulo-3">Tapar</button>
+          <button class="btn btn-sm btn-miel siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-miel boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-4" aria-expanded="false" aria-controls="capitulo-4">
+          <span class="numero">4</span>
+          <span>El ave fénix: el día después de la cárcel</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-4">
+        <div class="contenido">
+          <p>El fracaso de Stratton Oakmont marcó el final de una era tumultuosa en la vida de Belfort. Después de su condena por fraude y lavado de dinero, relacionado con las actividades de la firma, Belfort enfrentó el desafío de reconstruir su vida.</p>
+          <p>Tras casi 2 años en prisión, salió con la determinación de enmendar sus errores y rehacer su reputación. Se comprometió a devolver una parte significativa de las ganancias ilícitas obtenidas durante su tiempo en Wall Street, así como a compartir su historia de advertencia sobre la corrupción en el mundo financiero.</p>
+          <p>Después de salir de la cárcel, Belfort escribió su autobiografía, “El lobo de Wall Street”, en la que resalta sus experiencias en Stratton Oakmont y su posterior caída. El libro se convirtió en un éxito de ventas y llamó la atención de Hollywood.</p>
+          <p>En 2013, la vida de Belfort se inmortalizó en la gran pantalla con la película homónima dirigida por Martin Scorsese y protagonizada por Leonardo DiCaprio en el papel de Belfort. La película, que detalla la extravagante y controvertida vida del Lobo de Wall Street, fue un éxito en crítica y taquilla, consolidando aún más la reputación de Belfort. El film recaudó más de 392 millones de dólares en todo el mundo y recibió múltiples nominaciones a premios de la industria cinematográfica.</p>
+          <p>Sin embargo, más allá de la fama y la fortuna, la vida de Belfort después de la cárcel ha estado marcada por la búsqueda de la redención y rectificación de sus errores. Se ha convertido en un orador motivacional y consultor empresarial, compartiendo su historia como lección de vida.</p>
+          <blockquote class="cita cita-miel">Cuando salió de prisión, Belfort se mostró comprometido con enmendar sus errores, devolvió ganancias ilícitas y compartió su historia como advertencia sobre la avaricia en Wall Street. Su autobiografía, “El lobo de Wall Street”, fue un bestseller e inspiró la exitosa película dirigida por Martin Scorsese con Leonardo DiCaprio como protagonista.</blockquote>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-4" aria-controls="capitulo-4">Tapar</button>
+          <button class="btn btn-sm btn-naranja siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-naranja boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-5" aria-expanded="false" aria-controls="capitulo-5">
+          <span class="numero">5</span>
+          <span>Los 4 primeros segundos: el método del Lobo</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-5">
+        <div class="contenido">
+          <p>Belfort desarrolló un método único para captar la atención y establecer una conexión con cualquier persona en los primeros 4 segundos de una conversación. El experto en finanzas comprendió que, en un mundo lleno de distracciones y competencia constante por la atención, es vital destacarse desde el principio para tener éxito en cualquier situación.</p>
+          <p>Durante esos primeros segundos, las personas tienden a formar opiniones rápidas y subjetivas sobre los demás. Belfort asegura que aprovechar este breve lapso de tiempo para proyectar confianza, seguridad y entusiasmo podría marcar la diferencia entre captar la atención del interlocutor o perderla por completo.</p>
+          <p>El método de Belfort se basa en 4 elementos clave: tono de voz, lenguaje corporal, energía y entusiasmo.</p>
+          <p>Belfort enfatiza la importancia de hablar con confianza y autoridad desde el primer momento. Un tono de voz claro y energético transmite seguridad y captura la atención del interlocutor.</p>
+          <p>Además, Belfort sugiere mantener una postura abierta y segura, con los hombros hacia atrás y la cabeza en alto. El contacto visual también es crucial para establecer una conexión genuina y demostrar interés en la conversación.</p>
+          <p>En tercer lugar, recomienda irradiar una energía positiva y entusiasmo desde el momento en que se inicia la interacción. Esto crea un ambiente dinámico y atractivo que invita a la otra persona a participar activamente en la conversación.</p>
+          <p>Por último, insta a mostrar interés genuino y pasión por el tema de conversación. El entusiasmo contagioso es una poderosa herramienta para generar empatía y crear un vínculo sólido desde el principio.</p>
+          <blockquote class="cita cita-naranja">Belfort desarrolló un método para captar la atención de su interlocutor en los 4 primeros segundos de una conversación, y asegura que, a través del tono de voz, el lenguaje corporal, la energía y el entusiasmo, se puede establecer una conexión profunda y duradera con cualquier persona.</blockquote>
+          <p>Al dominar estos 4 elementos en los primeros 4 segundos de una interacción, Belfort asegura que se puede establecer una conexión profunda y duradera con cualquier persona, lo que brinda una ventaja significativa en el mundo de los negocios y las relaciones interpersonales.</p>
+          <p>Belfort entendió que establecer una conexión sólida desde el principio es fundamental para construir relaciones exitosas y persuadir a otros a tomar acción. Al invertir tiempo y esfuerzo en dominar los primeros 4 segundos de una interacción, Belfort asegura que se puede crear una impresión positiva y duradera que establece el tono para el resto de la conversación o la transacción.</p>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-5" aria-controls="capitulo-5">Tapar</button>
+          <button class="btn btn-sm btn-naranja siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-naranja boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-6" aria-expanded="false" aria-controls="capitulo-6">
+          <span class="numero">6</span>
+          <span>Descifrando el poder del lenguaje corporal</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-6">
+        <div class="contenido">
+          <p>En el vertiginoso mundo de las finanzas, cada gesto, cada mirada y hasta el más mínimo movimiento tiene un significado. Este principio es magistralmente explorado por Belfort en su libro. Más allá de las tácticas de venta, el experto en finanzas revela cómo el tono y el lenguaje corporal pueden ser armas poderosas en el arsenal de un negociador.</p>
+          <p>Según él, el lenguaje corporal es clave para leer a tu interlocutor. Gestos sutiles como cruzar los brazos pueden indicar resistencia o desacuerdo, mientras que una postura abierta sugiere receptividad y confianza. Un tono firme y seguro puede inspirar confianza en tus palabras, mientras que un tono vacilante puede generar dudas en la mente del oyente.</p>
+          <p>En su libro, Belfort ilustra cómo dominar estas habilidades puede abrir puertas en el mundo de las negociaciones. Desde persuadir a un cliente renuente hasta negociar un acuerdo millonario, el dominio del lenguaje corporal puede marcar la diferencia entre el éxito y el fracaso.</p>
+          <blockquote class="cita cita-naranja">El lenguaje corporal y el tono de voz son fundamentales en las negociaciones financieras; dominarlos puede ser la clave del éxito.</blockquote>
+          <p>Belfort sugiere que los individuos deben comenzar por desarrollar una mayor consciencia de su propio lenguaje corporal y tono de voz. Esto implica prestar atención a cómo se mueven, qué gestos hacen y cómo suena su voz en diferentes situaciones. Una vez que se comprende mejor cómo uno mismo se comunica, se puede empezar a trabajar en ajustar estos aspectos para lograr los resultados deseados.</p>
+          <p>Además, Belfort recomienda observar y analizar el lenguaje corporal y el tono de voz de los demás. Esto puede hacerse tanto en la vida cotidiana como en situaciones específicas, como en reuniones de negocios o presentaciones. Al estudiar cómo responden los demás a ciertos gestos o tonos de voz, se puede aprender a adaptar la propia comunicación para influir de manera más efectiva en ellos.</p>
+          <blockquote class="cita cita-naranja">Si quieres ser rico, estudia la riqueza.</blockquote>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-6" aria-controls="capitulo-6">Tapar</button>
+          <button class="btn btn-sm btn-rojo siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-rojo boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-7" aria-expanded="false" aria-controls="capitulo-7">
+          <span class="numero">7</span>
+          <span>El arte de la prospección</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-7">
+        <div class="contenido">
+          <p>La prospección es el alma del negocio. Esta máxima es una lección fundamental extraída del libro de Belfort. Él comparte su visión de la importancia de la prospección y cómo dominar esta habilidad puede ser clave para el éxito en el mundo de las finanzas.</p>
+          <p>La prospección es mucho más que simplemente buscar clientes potenciales; es el proceso de identificar oportunidades, establecer relaciones y cerrar acuerdos. Según Belfort, la prospección efectiva comienza con una mentalidad enfocada y una estrategia clara. Es crucial tener un objetivo definido y saber exactamente a quién se busca y por qué.</p>
+          <p>Para Belfort, la prospección exitosa también implica una actitud positiva y persistente. Se trata de superar el rechazo y la adversidad con determinación y perseverancia. Cada “no” es simplemente una oportunidad para aprender y mejorar en el proceso.</p>
+          <p>Además, destaca la importancia de la creatividad en la prospección. No se trata de seguir un guion preestablecido, sino de pensar creativamente y encontrar nuevas formas de llegar a los clientes potenciales. Esto puede implicar el uso de redes sociales, eventos de networking o cualquier otro medio que permita destacar y captar la atención.</p>
+          <p>En última instancia, la prospección exitosa requiere un enfoque sistemático y disciplinado. Esto implica establecer metas claras, seguir un plan de acción y mantenerse comprometido a lo largo del proceso. Solo aquellos que están dispuestos a invertir tiempo y esfuerzo pueden esperar cosechar los frutos del éxito en el mundo de las finanzas.</p>
+          <blockquote class="cita cita-rojo">La prospección va más allá de buscar clientes potenciales, ya que implica identificar oportunidades, establecer relaciones y cerrar acuerdos. Belfort enfatiza la importancia de tener una mentalidad clara y una actitud positiva persistente.</blockquote>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-7" aria-controls="capitulo-7">Tapar</button>
+          <button class="btn btn-sm btn-rojo siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-rojo boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-8" aria-expanded="false" aria-controls="capitulo-8">
+          <span class="numero">8</span>
+          <span>Dominando la ejecución de ciclo: la clave del éxito</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-8">
+        <div class="contenido">
+          <p>Belfort desglosa el concepto de la ejecución de ciclo como un componente fundamental para alcanzar el éxito en el mundo financiero. Se trata de tener una idea brillante y llevarla a la acción de manera eficiente y efectiva.</p>
+          <p>El ciclo comienza con una planificación meticulosa. Esto implica establecer objetivos claros y detallar los pasos necesarios para alcanzarlos. Sin un plan sólido, incluso la mejor idea puede quedarse en el olvido.</p>
+          <p>Una vez establecido el plan, la ejecución del ciclo requiere una acción rápida y decisiva. Belfort enfatiza la importancia de actuar con determinación y no dejar que la indecisión o el miedo paralicen el progreso. Es necesario estar dispuesto a asumir riesgos calculados y tomar medidas audaces para avanzar hacia los objetivos establecidos.</p>
+          <p>Sin embargo, la ejecución de ciclo no se trata solo de tomar acción, sino también de evaluar y ajustar constantemente el enfoque según sea necesario. Belfort subraya la importancia de la retroalimentación y la adaptación, ya que el camino hacia el éxito rara vez es lineal. Es crucial estar abierto a aprender de los errores y hacer los cambios necesarios para seguir avanzando.</p>
+          <p>Por último, pero no menos importante, la ejecución del ciclo requiere constancia y persistencia. Belfort advierte contra la complacencia o la desmotivación cuando las cosas se ponen difíciles. Mantenerse enfocado en el objetivo final y seguir adelante a pesar de los obstáculos es fundamental para alcanzar el éxito a largo plazo.</p>
+          <p>La ejecución del ciclo es el proceso de convertir una idea en realidad a través de una planificación cuidadosa, acción decisiva, adaptación continua y persistencia inquebrantable.</p>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-8" aria-controls="capitulo-8">Tapar</button>
+          <button class="btn btn-sm btn-rojo siguiente" type="button">Destapar el siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo">
+      <h2 class="mb-0">
+        <button class="btn btn-lg btn-rojo boton-capitulo w-100" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-9" aria-expanded="false" aria-controls="capitulo-9">
+          <span class="numero">9</span>
+          <span>Conclusiones</span>
+        </button>
+      </h2>
+      <div class="collapse" id="capitulo-9">
+        <div class="contenido">
+          <p>Jordan Belfort, conocido como el Lobo de Wall Street, personifica el ascenso y la caída en el vertiginoso mundo de las finanzas. Su historia es una montaña rusa de éxitos y escándalos, revelando lecciones valiosas sobre la vida y la resiliencia. Desde sus humildes comienzos hasta su icónico reinado en Wall Street, Belfort enfrentó desafíos, cometió errores y se levantó una y otra vez.</p>
+          <p>Su carrera estuvo marcada por la audacia, la controversia y el exceso, culminando en el colapso de su firma, Stratton Oakmont, y su posterior condena por fraude y lavado de dinero. Sin embargo, su vida después de la cárcel no terminó en la ruina: se embarcó en un viaje de redención, compartiendo su historia a través de su autobiografía y la película.</p>
+          <p>Hoy, Belfort se dedica a impartir lecciones sobre negociación y motivación, recordándonos que incluso en los momentos más oscuros siempre hay una oportunidad de renacer. Su legado enseña que el éxito no es solo alcanzar la cima, sino también mantenerse fiel a uno mismo y aprender de las adversidades. En última instancia, Jordan Belfort es más que un magnate financiero; es un símbolo de perseverancia y una fuente de inspiración para todos aquellos que buscan alcanzar sus sueños, sin importar los obstáculos que enfrentan en el camino.</p>
+          <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#capitulo-9" aria-controls="capitulo-9">Tapar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- El JavaScript de Bootstrap abre y cierra; botones.js es de esta práctica -->
+  <script src="../bootstrap-5.3.9-dist/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="botones.js"></script>
+</body>
+</html>
